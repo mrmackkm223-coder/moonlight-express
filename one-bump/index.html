@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#100e25">
+  <meta name="description" content="One Bump is an independent 32-second Moonlight Express editing study by Mack Morton.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23100e25'/%3E%3Cpath fill='%23fbc979' d='m16 5 11 11-11 11L5 16z'/%3E%3C/svg%3E">
+  <title>One Bump | Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #100e25;
+      --cream: #fff3de;
+      --quiet: #c1b7d3;
+      --gold: #fbc979;
+      --mint: #9be9d2;
+      --line: #4b4162;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(ellipse at 50% 4%, #2c1b3c, transparent 68%), var(--ink);
+      color: var(--cream);
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(100% - 36px, 860px);
+      margin-inline: auto;
+      padding-block: 16px 34px;
+      display: grid;
+      gap: 16px;
+      justify-items: center;
+    }
+
+    header, section { width: min(100%, 360px); }
+
+    .eyebrow {
+      margin: 0 0 2px;
+      color: var(--gold);
+      font: 700 .75rem/1.3 var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4.8rem);
+      font-weight: 850;
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+
+    .player {
+      width: min(100%, 430px);
+      width: min(100%, 430px, max(205px, calc((100svh - 108px) * .5625)));
+      aspect-ratio: 9 / 16;
+      display: block;
+      background: #141428;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 14px 48px #090719a1;
+    }
+
+    .byline { margin: 0 0 7px; font-weight: 700; }
+
+    .description { margin: 0; color: var(--quiet); font-size: .94rem; }
+
+    nav { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 12px; }
+
+    a {
+      color: var(--mint);
+      padding-block: 4px;
+      text-underline-offset: .22em;
+      text-decoration-thickness: .08em;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    a:focus-visible, video:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    @media (min-width: 740px) {
+      main {
+        min-height: 100svh;
+        grid-template-columns: minmax(240px, 1fr) minmax(0, 1.15fr);
+        grid-template-rows: 1fr 1fr;
+        column-gap: clamp(26px, 6vw, 78px);
+        justify-items: start;
+        align-items: start;
+        padding-block: 24px;
+      }
+
+      header { grid-column: 1; align-self: end; }
+      section { grid-column: 1; }
+      .eyebrow { margin-bottom: 16px; }
+      .player {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        align-self: center;
+        justify-self: center;
+        width: min(100%, 430px, max(205px, calc((100svh - 48px) * .5625)));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Moonlight Express</p>
+      <h1>One Bump</h1>
+    </header>
+    <video class="player" controls playsinline preload="metadata" poster="poster.jpg"
+      aria-label="One Bump, a 32-second Moonlight Express editing study" aria-describedby="study-note">
+      <source src="one-bump.mp4" type="video/mp4">
+      <a href="one-bump.mp4">Open the video file</a>
+    </video>
+    <section aria-label="About the study">
+      <p class="byline">An independent study by Mack Morton</p>
+      <p class="description" id="study-note">The same 12 parcels can earn two different scores. An edit using my original game footage, AI-assisted code and original sound. No narration.</p>
+      <nav aria-label="Study links">
+        <a href="../">Play the game</a>
+        <a href="one-bump.mp4">Open MP4</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
