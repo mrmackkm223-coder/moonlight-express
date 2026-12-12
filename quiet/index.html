@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#141519">
+  <meta name="description" content="Two short gameplay editing studies by Mack Morton, exploring pacing, music, and timed sound effects.">
+  <link rel="icon" href="data:,">
+  <title>Gameplay Editing Studies | Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #141519;
+      --paper: #f1eee7;
+      --muted: #b9b7bc;
+      --rule: #373940;
+      --gold: #efc78e;
+      --mint: #abdbce;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top left, #222226, transparent 44rem), var(--background);
+      color: var(--paper);
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: min(100% - 40px, 1120px);
+      margin-inline: auto;
+      padding-block: clamp(28px, 6vw, 66px) 24px;
+    }
+
+    header { margin-bottom: clamp(32px, 5vw, 57px); }
+
+    .byline, .duration {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .byline {
+      margin: 0 0 13px;
+      color: var(--gold);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 18ch;
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(2.6rem, 7vw, 5.4rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+
+    .intro {
+      max-width: 52ch;
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: clamp(.98rem, 1.7vw, 1.15rem);
+    }
+
+    .studies {
+      display: grid;
+      gap: clamp(28px, 4vw, 46px);
+    }
+
+    article { border-top: 1px solid var(--rule); }
+
+    .study-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block: 12px 10px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2vw, 1.33rem);
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: -.025em;
+    }
+
+    .duration {
+      flex: none;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    article:last-child .duration { color: var(--mint); }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #111522;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+    }
+
+    .description {
+      max-width: 54ch;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 24px;
+      margin-top: clamp(30px, 5vw, 50px);
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+      font-size: .85rem;
+    }
+
+    footer p { margin: 8px 0 0; color: var(--muted); }
+
+    a {
+      color: var(--paper);
+      text-decoration-color: var(--gold);
+      text-underline-offset: .26em;
+    }
+
+    a:hover { color: var(--gold); }
+
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    a:focus-visible, video:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    @media (min-width: 720px) {
+      .page { width: min(100% - 80px, 1120px); }
+      .studies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="byline">Mack Morton</p>
+      <h1>Gameplay editing studies</h1>
+      <p class="intro">Two short gameplay clips exploring how music and timed sound effects shape the pace of play.</p>
+    </header>
+
+    <div class="studies">
+      <article aria-labelledby="moonlight-title">
+        <div class="study-heading">
+          <h2 id="moonlight-title">Moonlight Express</h2>
+          <time class="duration" datetime="PT9.9S">9.9 sec</time>
+        </div>
+        <video controls playsinline preload="none" poster="moonlight.jpg" width="1280" height="720"
+          aria-labelledby="moonlight-title" aria-describedby="moonlight-description">
+          <source src="moonlight.mp4" type="video/mp4">
+          <a href="moonlight.mp4">Open the Moonlight Express video</a>
+        </video>
+        <p class="description" id="moonlight-description">A continuous courier run builds to a ×5 combo. Electric piano and a brushed pulse carry the flight, with chimes timed to score changes.</p>
+      </article>
+
+      <article aria-labelledby="crystal-title">
+        <div class="study-heading">
+          <h2 id="crystal-title">Crystal Pickup Lab</h2>
+          <time class="duration" datetime="PT12S">12 sec</time>
+        </div>
+        <video controls playsinline preload="none" poster="crystal.jpg" width="1600" height="900"
+          aria-labelledby="crystal-title" aria-describedby="crystal-description">
+          <source src="crystal.mp4" type="video/mp4">
+          <a href="crystal.mp4">Open the Crystal Pickup Lab video</a>
+        </video>
+        <p class="description" id="crystal-description">Glass marimba and soft footfalls follow a walk across the lab. Each crystal has a stereo cue, and the shot holds on the completed inventory.</p>
+      </article>
+    </div>
+
+    <footer>
+      <p>Personal gameplay samples with AI-assisted code and audio production.</p>
+      <a href="https://www.fiverr.com/mackmorton1">Contact Mack on Fiverr</a>
+    </footer>
+  </main>
+</body>
+</html>
