@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#f2efe7">
+  <meta name="description" content="A documentary thumbnail concept about Amelia Earhart by Mack Morton.">
+  <link rel="icon" href="data:,">
+  <title>Documentary Thumbnail | Mack Morton</title>
+  <style>
+    @font-face {
+      font-family: "Barlow Condensed";
+      src: url("BarlowCondensed-Black.woff2") format("woff2");
+      font-weight: 900;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #f2efe7;
+      --ink: #22201a;
+      --muted: #57524a;
+      --rule: #c9c2b5;
+      --yellow: #ffd044;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem / 1.55 system-ui, sans-serif;
+    }
+
+    .page {
+      width: min(1080px, 100% - clamp(36px, 8vw, 96px));
+      margin-inline: auto;
+      padding-block: clamp(12px, 2.5vw, 32px) clamp(32px, 6vw, 75px);
+    }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 16px;
+      min-height: 49px;
+      border-bottom: 1px solid var(--rule);
+      font-size: .875rem;
+    }
+
+    .masthead p {
+      margin: 0;
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    a {
+      color: var(--ink);
+      text-underline-offset: .24em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #874017;
+      outline-offset: 4px;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    .masthead a {
+      display: inline-flex;
+      align-items: center;
+      gap: .46em;
+      min-height: 44px;
+    }
+
+    .intro {
+      display: grid;
+      gap: 12px 24px;
+      align-items: end;
+      padding-block: clamp(26px, 4.5vw, 50px) clamp(23px, 3vw, 34px);
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -.06em;
+      text-wrap: balance;
+    }
+
+    h1 { font-size: clamp(2.5rem, 6.3vw, 4.5rem); }
+
+    .intro p, .offer p {
+      max-width: 46ch;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    figure { margin: 0; }
+
+    .cover {
+      position: relative;
+      isolation: isolate;
+      container-type: inline-size;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: linear-gradient(155deg, #292c24, #151913 65%);
+    }
+
+    .portrait {
+      position: absolute;
+      top: -6%;
+      right: 0;
+      width: 46%;
+      height: 112%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .chart {
+      position: absolute;
+      inset: auto auto 0 0;
+      width: 54%;
+      height: 36%;
+      color: #b3b299;
+    }
+
+    .cover-type {
+      position: absolute;
+      inset: 0 auto 0 4.8%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      color: #fff8ed;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .date {
+      margin-bottom: 1.35cqw;
+      font: 700 max(9px, 1.75cqw) / 1 var(--mono);
+      letter-spacing: .14em;
+    }
+
+    .name, .status {
+      font-family: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+      font-weight: 900;
+    }
+
+    .name {
+      color: var(--yellow);
+      font-size: 14.2cqw;
+      line-height: .8;
+      letter-spacing: -.029em;
+    }
+
+    .status {
+      margin-top: 2.1cqw;
+      padding: .7cqw 1.75cqw 1cqw;
+      background: #b51f27;
+      color: #fff;
+      font-size: 6.4cqw;
+      line-height: .9;
+      letter-spacing: .015em;
+    }
+
+    figcaption {
+      display: grid;
+      gap: 7px 24px;
+      align-items: start;
+      padding-top: 12px;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    figcaption p { margin: 0; }
+
+    .credit { font-size: .8125rem; }
+
+    .offer {
+      display: grid;
+      gap: 18px 24px;
+      justify-items: start;
+      align-items: center;
+      margin-top: clamp(28px, 5vw, 56px);
+      padding-top: clamp(22px, 3vw, 35px);
+      border-top: 1px solid var(--rule);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+    }
+
+    .offer p { max-width: 56ch; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 9px 18px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: #3d382e;
+      text-decoration: underline;
+    }
+
+    @media (min-width: 760px) {
+      .intro { grid-template-columns: 1fr minmax(15rem, 27%); }
+      .intro p { padding-bottom: 2px; }
+      figcaption, .offer { grid-template-columns: 1fr auto; }
+      .credit { text-align: right; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <p>Mack Morton</p>
+      <a href="#paid-test">US$10 paid test <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main>
+      <header class="intro">
+        <h1>Documentary thumbnail</h1>
+        <p>A personal concept for a French-language documentary on Amelia Earhart’s disappearance.</p>
+      </header>
+
+      <figure>
+        <div class="cover" id="cover">
+          <img class="portrait" src="earhart.jpg" width="766" height="956" alt="Black-and-white portrait of Amelia Earhart.">
+          <svg class="chart" viewBox="0 0 680 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor">
+              <path d="M0 38h680M0 96h680M0 154h680M0 212h680M88 0v240M198 0v240M308 0v240M418 0v240M528 0v240M638 0v240" opacity=".14"/>
+              <path d="M49 207C164 208 220 190 317 179S484 160 555 121" stroke-width="2" stroke-dasharray="6 8" opacity=".64"/>
+              <circle cx="49" cy="207" r="4" fill="currentColor" opacity=".64"/>
+              <circle cx="555" cy="121" r="19" opacity=".72"/>
+              <path d="M555 93v16m0 24v16m-28-28h16m24 0h16" opacity=".72"/>
+            </g>
+          </svg>
+          <div class="cover-type" lang="fr">
+            <time class="date" datetime="1937-07-02">2 juillet 1937</time>
+            <span class="name">Earhart</span>
+            <span class="status">Disparue</span>
+          </div>
+        </div>
+        <figcaption>
+          <p>I kept the portrait tight and the lettering large for a quick read at thumbnail size.</p>
+          <p class="credit">
+            <a href="https://commons.wikimedia.org/wiki/File:Face_detail,_Earhart_(cropped).jpg">Underwood &amp; Underwood, c. 1928</a><br>
+            Library of Congress cph.3a22092 · Public domain
+          </p>
+        </figcaption>
+      </figure>
+
+      <section class="offer" id="paid-test" aria-labelledby="offer-title">
+        <div>
+          <h2 id="offer-title">US$10 paid test</h2>
+          <p>Send me a photo and I’ll create one 1280 × 720 PNG within two days. The custom Fiverr order includes one revision.</p>
+        </div>
+        <a class="button" href="https://www.fiverr.com/mackmorton1">Contact Mack on Fiverr <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
