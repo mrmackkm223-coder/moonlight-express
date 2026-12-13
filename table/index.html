@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#141411">
+  <meta name="description" content="An interactive three-camera tabletop OBS layout study by Mack Morton.">
+  <link rel="icon" href="data:,">
+  <title>Tabletop Stream Layout | Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #141411;
+      --well: #1e1c17;
+      --paper: #f5ecd9;
+      --muted: #c0b7a5;
+      --brass: #e2bf80;
+      --rule: #585044;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 68% 0, #29241b, transparent 45rem), var(--ink);
+      color: var(--paper);
+      font: 1rem / 1.5 system-ui, sans-serif;
+    }
+
+    .page {
+      width: min(1080px, 100% - clamp(28px, 7vw, 82px));
+      margin-inline: auto;
+      padding-block: clamp(12px, 2.5vw, 30px) clamp(30px, 6vw, 62px);
+    }
+
+    h1, h2, p { margin: 0; }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 16px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--rule);
+      font-size: .85rem;
+    }
+
+    .masthead p:first-child { font-weight: 700; }
+    .masthead p:last-child { color: var(--brass); }
+
+    .intro {
+      display: grid;
+      align-items: end;
+      gap: 7px 24px;
+      padding-block: clamp(19px, 3.5vw, 39px) clamp(15px, 2.6vw, 27px);
+    }
+
+    h1, h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -.047em;
+      line-height: 1.02;
+    }
+
+    h1 { font-size: clamp(2.25rem, 5.7vw, 4.35rem); }
+    h2 { font-size: clamp(1.65rem, 3.6vw, 2.65rem); }
+    .intro p { max-width: 35ch; }
+    .intro p, .offer p { color: var(--muted); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px 12px;
+      padding: 7px;
+      border: 1px solid var(--rule);
+      background: var(--well);
+    }
+
+    .presets, .directions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    button, select {
+      min-height: 44px;
+      padding: 5px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: var(--ink);
+      color: var(--paper);
+      font: 650 .85rem / 1.25 system-ui, sans-serif;
+    }
+
+    button, select, a { cursor: pointer; }
+    button:hover { border-color: var(--brass); }
+
+    button[aria-pressed="true"] {
+      border-color: var(--brass);
+      background: var(--brass);
+      color: var(--ink);
+    }
+
+    :is(a, button, select, .stage):focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+    }
+
+    .stage {
+      position: relative;
+      container-type: inline-size;
+      aspect-ratio: 16 / 9;
+      isolation: isolate;
+      margin-top: 8px;
+      border: 1px solid var(--brass);
+      background:
+        radial-gradient(ellipse at 50% 38%, #28231a, transparent 76%),
+        repeating-linear-gradient(133deg, #191812 0 3px, #1b1912 3px 4px);
+    }
+
+    .overline {
+      position: absolute;
+      inset: 3.1% 4.1667% auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 7px;
+      min-height: 9.1%;
+      padding-bottom: .6cqw;
+      border-bottom: 1px solid #af9062;
+      color: var(--brass);
+    }
+
+    .show-title {
+      font: 400 clamp(15px, 4cqw, 46px) / 1 Georgia, serif;
+      letter-spacing: -.035em;
+    }
+
+    .stage-note, .camera-id, .frame-name {
+      font-family: var(--mono);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stage-note {
+      color: var(--muted);
+      font-size: clamp(7px, 1.1cqw, 12px);
+      letter-spacing: .1em;
+    }
+
+    .source {
+      position: absolute;
+      inset: calc(var(--y) * 100% / 16) auto auto calc(var(--x) * 100% / 24);
+      width: calc(var(--w) * 100% / 24);
+      height: calc(var(--h) * 100% / 16);
+      border: 1px solid #c1a574;
+      box-shadow: inset 0 0 0 2px #211b13, inset 0 0 0 3px #826943;
+    }
+
+    .source[data-selected="true"] { border-color: #ffe1a2; }
+
+    .source::after {
+      position: absolute;
+      z-index: 1;
+      inset: -1px;
+      background:
+        linear-gradient(var(--brass), var(--brass)) top left / 8px 2px,
+        linear-gradient(var(--brass), var(--brass)) top left / 2px 8px,
+        linear-gradient(var(--brass), var(--brass)) bottom right / 8px 2px,
+        linear-gradient(var(--brass), var(--brass)) bottom right / 2px 8px;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      content: "";
+    }
+
+    .source > .art {
+      position: absolute;
+      z-index: -1;
+      inset: 3px;
+      overflow: hidden;
+    }
+
+    .camera .art {
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(90deg, transparent calc(50% - .5px), #e7dac440 50%, transparent calc(50% + .5px)),
+        linear-gradient(transparent calc(50% - .5px), #e7dac440 50%, transparent calc(50% + .5px)),
+        repeating-linear-gradient(0deg, #0000 0 4px, #07070548 4px 5px),
+        radial-gradient(ellipse at center, var(--glow), var(--shadow) 84%);
+    }
+
+    .camera .art::before {
+      width: min(44%, 12cqw);
+      max-height: 72%;
+      aspect-ratio: 1;
+      border: 1px solid #fff4d867;
+      border-radius: 50%;
+      box-shadow: 0 0 0 .85cqw #14141138, 0 0 0 calc(.85cqw + 1px) #fff4d84c;
+      content: "";
+    }
+
+    #gm { --glow: #45645d; --shadow: #101f1b; --x: 1; --y: 3; --w: 12; --h: 7; }
+    #left { --glow: #764a35; --shadow: #2e1b14; --x: 1; --y: 11; --w: 10; --h: 4; }
+    #right { --glow: #544b6b; --shadow: #1e182a; --x: 12; --y: 11; --w: 11; --h: 4; }
+    #map { --x: 14; --y: 3; --w: 9; --h: 7; }
+
+    .camera-id, .frame-name {
+      position: absolute;
+      padding: 2px 4px;
+      background: #15130f;
+      line-height: 1.15;
+    }
+
+    .camera-id {
+      top: clamp(3px, .8cqw, 9px);
+      right: clamp(3px, .8cqw, 9px);
+      color: var(--brass);
+      font-size: clamp(6px, 1.05cqw, 12px);
+    }
+
+    .frame-name {
+      bottom: clamp(3px, .8cqw, 9px);
+      left: clamp(3px, .8cqw, 9px);
+      color: var(--paper);
+      font-size: clamp(7px, 1.27cqw, 14px);
+      white-space: nowrap;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(8, minmax(0, 1fr));
+      background:
+        linear-gradient(90deg, #b89d6540 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
+        linear-gradient(#b89d6540 1px, transparent 1px) 0 0 / 100% calc(100% / 8),
+        radial-gradient(ellipse, #55452a, #272218);
+    }
+
+    .room {
+      z-index: 0;
+      border: 1px solid #c5ab78;
+      background: repeating-linear-gradient(135deg, #cdb47e22 0 2px, transparent 2px 5px), #2c251866;
+    }
+
+    .gate { grid-area: 2 / 2 / 5 / 6; }
+    .court { grid-area: 3 / 6 / 7 / 11; }
+    .walk { grid-area: 5 / 3 / 6 / 6; }
+
+    .token {
+      z-index: 1;
+      align-self: center;
+      justify-self: center;
+      width: clamp(4px, 1.15cqw, 13px);
+      aspect-ratio: 1;
+      border: 1px solid #f8e9c9;
+      border-radius: 50%;
+      background: #9d5a3d;
+      box-shadow: 0 0 0 2px #20170f9c;
+    }
+
+    .token-a { grid-area: 3 / 3; }
+    .token-b { grid-area: 4 / 7; background: #466c5d; }
+    .token-c { grid-area: 5 / 9; background: #466c5d; }
+
+    .stage[data-mode="frames"] {
+      background: repeating-conic-gradient(#3c3a3a 0 25%, #2d2b2b 0 50%) 0 0 / 18px 18px;
+    }
+
+    .stage[data-mode="frames"] .art { visibility: hidden; }
+    .stage[data-mode="frames"] .overline { background: #15130f; padding-inline: .6cqw; }
+
+    .move-toolbar {
+      justify-content: flex-start;
+      margin-top: 8px;
+      padding-inline: 9px;
+    }
+
+    .source-picker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 9px;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    .directions button {
+      width: 44px;
+      font-size: 1rem;
+    }
+
+    .status {
+      flex: 1 1 16rem;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .offer {
+      display: grid;
+      gap: 13px 26px;
+      align-items: center;
+      justify-items: start;
+      margin-top: clamp(26px, 5vw, 55px);
+      padding-top: clamp(18px, 3vw, 33px);
+      border-top: 1px solid var(--rule);
+    }
+
+    .offer p {
+      max-width: 62ch;
+      margin-top: 8px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 8px 15px;
+      background: var(--brass);
+      color: var(--ink);
+      font-size: .91rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .cta:hover { text-decoration: underline; }
+
+    @media (min-width: 740px) {
+      .intro { grid-template-columns: 1fr minmax(12rem, 25%); }
+      .offer { grid-template-columns: 1fr auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="masthead"><p>Mack Morton</p><p>OBS overlay study</p></div>
+      <div class="intro">
+        <h1>Tabletop stream layout</h1>
+        <p>Independent interactive demo with three simulated camera feeds and a separate map.</p>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="presets" role="group" aria-label="Layout presets">
+        <button type="button" data-preset="talk" aria-pressed="true">Table talk</button>
+        <button type="button" data-preset="map" aria-pressed="false">Map focus</button>
+      </div>
+      <button type="button" id="frames-only" aria-pressed="false">Frames only</button>
+    </div>
+
+    <div class="stage" id="scene" role="group" tabindex="0" aria-label="Nightwatch scene preview" aria-describedby="move-help">
+      <div class="overline">
+        <p class="show-title">Nightwatch</p>
+        <p class="stage-note">Simulated scene</p>
+      </div>
+      <div class="source camera" id="gm">
+        <div class="art" aria-hidden="true"></div>
+        <span class="camera-id">CAM 01</span><span class="frame-name">Game master</span>
+      </div>
+      <div class="source camera" id="left">
+        <div class="art" aria-hidden="true"></div>
+        <span class="camera-id">CAM 02</span><span class="frame-name">Left table</span>
+      </div>
+      <div class="source camera" id="right">
+        <div class="art" aria-hidden="true"></div>
+        <span class="camera-id">CAM 03</span><span class="frame-name">Right table</span>
+      </div>
+      <div class="source" id="map">
+        <div class="art map-grid" aria-hidden="true">
+          <span class="room gate"></span><span class="room court"></span><span class="room walk"></span>
+          <span class="token token-a"></span><span class="token token-b"></span><span class="token token-c"></span>
+        </div>
+        <span class="frame-name">Map</span>
+      </div>
+    </div>
+
+    <div class="toolbar move-toolbar">
+      <div class="source-picker">
+        <label for="move-source">Move source</label>
+        <select id="move-source">
+          <option value="gm">Game master</option>
+          <option value="left">Left table</option>
+          <option value="right">Right table</option>
+          <option value="map">Map</option>
+        </select>
+      </div>
+      <div class="directions" role="group" aria-label="Move selected source">
+        <button type="button" data-move="ArrowLeft" aria-label="Move left">←</button>
+        <button type="button" data-move="ArrowUp" aria-label="Move up">↑</button>
+        <button type="button" data-move="ArrowDown" aria-label="Move down">↓</button>
+        <button type="button" data-move="ArrowRight" aria-label="Move right">→</button>
+      </div>
+      <p class="status" id="move-help" role="status">Use these buttons or the arrow keys when the preview is focused.</p>
+    </div>
+
+    <section class="offer" aria-labelledby="offer-title">
+      <div>
+        <h2 id="offer-title">Custom tabletop overlay</h2>
+        <p>Starting at US$65 for three camera borders and one map frame as individual transparent PNGs. One revision included. More elements quoted separately.</p>
+      </div>
+      <a class="cta" href="https://www.fiverr.com/mackmorton1">Request a custom offer on Fiverr <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <script>
+    const stage = document.querySelector("#scene");
+    const sourcePicker = document.querySelector("#move-source");
+    const status = document.querySelector("#move-help");
+    const framesOnly = document.querySelector("#frames-only");
+    const presetButtons = [...document.querySelectorAll("[data-preset]")];
+    const sourceIds = ["gm", "left", "right", "map"];
+    const sourceElements = Object.fromEntries(sourceIds.map(id => [id, document.getElementById(id)]));
+    const presets = {
+      talk: { gm: [1, 3, 12, 7], left: [1, 11, 10, 4], right: [12, 11, 11, 4], map: [14, 3, 9, 7] },
+      map: { gm: [17, 3, 6, 4], left: [17, 8, 6, 3], right: [17, 12, 6, 3], map: [1, 3, 15, 12] }
+    };
+    const moves = {
+      ArrowLeft: [-1, 0, "left"], ArrowUp: [0, -1, "up"],
+      ArrowDown: [0, 1, "down"], ArrowRight: [1, 0, "right"]
+    };
+    let positions = { ...presets.talk };
+
+    function place(id) {
+      const [x, y, width, height] = positions[id];
+      const frame = sourceElements[id];
+      frame.style.setProperty("--x", x);
+      frame.style.setProperty("--y", y);
+      frame.style.setProperty("--w", width);
+      frame.style.setProperty("--h", height);
+    }
+
+    function selectSource() {
+      for (const id of sourceIds) {
+        sourceElements[id].dataset.selected = String(id === sourcePicker.value);
+      }
+    }
+
+    function setActivePreset(preset) {
+      for (const button of presetButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.preset === preset));
+      }
+    }
+
+    function applyPreset(preset, label) {
+      positions = { ...presets[preset] };
+      sourceIds.forEach(place);
+      setActivePreset(preset);
+      status.textContent = label + " layout loaded.";
+    }
+
+    function moveSource(key) {
+      const [dx, dy, direction] = moves[key];
+      const id = sourcePicker.value;
+      const name = sourcePicker.selectedOptions[0].textContent;
+      const [x, y, width, height] = positions[id];
+      const nextX = x + dx;
+      const nextY = y + dy;
+      if (nextX < 0 || nextY < 3 || nextX + width > 24 || nextY + height > 16) {
+        status.textContent = name + " is at the scene boundary.";
+        return;
+      }
+      const overlapping = sourceIds.some(otherId => {
+        if (otherId === id) return false;
+        const [otherX, otherY, otherWidth, otherHeight] = positions[otherId];
+        return nextX < otherX + otherWidth && nextX + width > otherX &&
+          nextY < otherY + otherHeight && nextY + height > otherY;
+      });
+      if (overlapping) {
+        status.textContent = "Another frame blocks that move.";
+        return;
+      }
+      positions[id] = [nextX, nextY, width, height];
+      place(id);
+      setActivePreset(null);
+      status.textContent = name + " moved " + direction + ".";
+    }
+
+    sourcePicker.addEventListener("change", selectSource);
+    selectSource();
+    for (const button of presetButtons) {
+      button.addEventListener("click", () => applyPreset(button.dataset.preset, button.textContent));
+    }
+    framesOnly.addEventListener("click", () => {
+      const enabled = framesOnly.getAttribute("aria-pressed") !== "true";
+      framesOnly.setAttribute("aria-pressed", String(enabled));
+      stage.dataset.mode = enabled ? "frames" : "scene";
+    });
+    for (const button of document.querySelectorAll("[data-move]")) {
+      button.addEventListener("click", () => moveSource(button.dataset.move));
+    }
+    stage.addEventListener("keydown", event => {
+      if (!Object.hasOwn(moves, event.key)) return;
+      event.preventDefault();
+      moveSource(event.key);
+    });
+  </script>
+</body>
+</html>
