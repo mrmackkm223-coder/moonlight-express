@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d202b">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Harbour Post, an original four-direction pixel courier study by Mack Morton. Inspect the idle and walk cycles at native size and enlarged.">
+  <title>Harbour Post | Mack Morton</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="courier.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="heading">
+        <svg viewBox="0 0 30 20" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#ffc643" d="M0 5h8v2H0zM3 9h5v2H3zM5 13h3v2H5zM10 2h20v16H10z"/>
+          <path fill="#fff8d9" d="M10 2h20v14H10z"/>
+          <path fill="#bf602e" d="M10 4h2v2h3v2h3v2h4V8h3V6h3V4h2v3h-2v1h-3v2h-3v2h-4v-2h-3V8h-3V7h-2z"/>
+          <path fill="#de414c" d="M18 8h4v1h1v4h-1v1h-4v-1h-1V9h1z"/>
+          <path fill="#ff8368" d="M18 9h3v2h-3z"/>
+        </svg>
+        <h1>Harbour <i>Post</i></h1>
+      </div>
+      <p>A Tidebound courier</p>
+    </header>
+
+    <div class="workspace">
+      <figure>
+        <div class="stamp">
+          <div id="window">
+            <canvas id="scene" width="76" height="50" role="img"
+              aria-label="A coastal mail courier in a yellow rain hood with a scarlet satchel on the pier"></canvas>
+          </div>
+        </div>
+        <figcaption>
+          <span id="scale"></span>
+          <span id="pose"></span>
+          <span id="counter" aria-hidden="true"></span>
+        </figcaption>
+      </figure>
+
+      <section id="panel" aria-label="Inspect the courier" hidden>
+        <div class="caption">
+          <h2 id="facing">Facing</h2>
+          <span>1× native size</span>
+        </div>
+        <div class="row directions" role="group" aria-labelledby="facing">
+          <button type="button" data-direction="down" aria-pressed="false" aria-keyshortcuts="ArrowDown">
+            <canvas width="48" height="48" aria-hidden="true"></canvas>Down
+          </button>
+          <button type="button" data-direction="left" aria-pressed="false" aria-keyshortcuts="ArrowLeft">
+            <canvas width="48" height="48" aria-hidden="true"></canvas>Left
+          </button>
+          <button type="button" data-direction="right" aria-pressed="true" aria-keyshortcuts="ArrowRight">
+            <canvas width="48" height="48" aria-hidden="true"></canvas>Right
+          </button>
+          <button type="button" data-direction="up" aria-pressed="false" aria-keyshortcuts="ArrowUp">
+            <canvas width="48" height="48" aria-hidden="true"></canvas>Up
+          </button>
+        </div>
+        <div class="caption">
+          <h2 id="motion">Motion</h2>
+          <span>4 frames per cycle</span>
+        </div>
+        <div class="row modes" role="group" aria-labelledby="motion">
+          <button type="button" data-motion="idle" aria-pressed="false" aria-keyshortcuts="I">Idle</button>
+          <button type="button" data-motion="walk" aria-pressed="true" aria-keyshortcuts="W">Walk</button>
+        </div>
+        <div class="row actions" role="group" aria-label="Playback">
+          <button type="button" id="toggle" aria-keyshortcuts="Space">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path id="symbol" d="M3 2h4v12H3zM10 2h4v12h-4z"/>
+            </svg><span>Pause</span>
+          </button>
+          <button type="button" id="step" aria-label="Step one frame" aria-keyshortcuts="." title="Pause and advance one frame">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2l9 6-9 6zM11 2h3v12h-3z"/></svg>Step
+          </button>
+          <button type="button" id="rest" aria-label="Rest on the first idle frame" aria-keyshortcuts="R" title="Pause on the first idle frame">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3v12H2zM15 2L6 8l9 6z"/></svg>Rest
+          </button>
+        </div>
+        <p class="keys">Arrow keys turn the courier. Space plays or pauses.</p>
+        <p class="sr" id="status" role="status" aria-atomic="true"></p>
+      </section>
+      <p id="loading" role="status">Loading the courier…</p>
+      <noscript>Turn on JavaScript to inspect the animation.</noscript>
+    </div>
+
+    <footer>
+      <p><strong>Mack Morton</strong> · Original study made with AI-assisted code</p>
+      <p>32 frames · 48 × 48 px cells</p>
+    </footer>
+  </main>
+</body>
+</html>
