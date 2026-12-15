@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Mack Morton’s independent Blender study of the S/01 portable speaker. Two short animations and two studio renders, made with AI-assisted code.">
+  <title>S/01 Portable Speaker — Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #162c2e;
+      --muted: #475b5b;
+      --accent: #226266;
+      --gap: clamp(1rem, 1.9vw, 1.5rem);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: auto;
+      max-width: 83rem;
+      padding: 0 clamp(1rem, 4.5vw, 4rem) clamp(2rem, 5vw, 4rem);
+      background: #f4f3ee;
+      color: var(--ink);
+      font: 1rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    figure, h1, p { margin: 0; }
+    header, figcaption, footer { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+    header { margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.125rem, 2.7vw, 2rem); }
+    h1 { font-size: clamp(1.65rem, 4.4vw, 3.625rem); letter-spacing: -.055em; font-weight: 650; line-height: 1.08; }
+    h1 span { margin-right: .3em; font-weight: 400; color: var(--accent); }
+    header p { color: var(--muted); font-size: .975rem; }
+    header strong { color: var(--ink); font-weight: 650; }
+    .grid { display: grid; column-gap: var(--gap); row-gap: 1.5rem; }
+    .motion { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); }
+    .stills { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(1.5rem, 3.4vw, 3rem); }
+    video, img { display: block; width: 100%; height: auto; }
+    video { background: #21343d; }
+    #assembly video { aspect-ratio: 16 / 9; object-fit: cover; }
+    #spin video { aspect-ratio: 1; background: #b4aa9e; }
+    #assembly video:fullscreen { object-fit: contain; background: black; }
+    figure { scroll-margin-block-start: 1.5rem; }
+    figcaption { padding-top: .65rem; font-size: clamp(1rem, 1.45vw, 1.125rem); font-weight: 620; letter-spacing: -.015em; }
+    figcaption span { font-size: .825rem; color: var(--muted); letter-spacing: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    .stills figure { position: relative; }
+    .stills a::before { content: ""; position: absolute; inset: 0; }
+    .stills a::after { content: " ↗"; color: var(--accent); }
+    a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
+    :focus-visible { outline: 3px solid #006c7b; outline-offset: 4px; }
+    footer { color: var(--muted); border-top: 1px solid #c8ccc4; margin-top: 2rem; padding-top: 1rem; font-size: .925rem; }
+    footer p { text-wrap: pretty; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 48rem) {
+      header { align-items: flex-start; flex-direction: column; gap: .45rem; }
+      h1 { font-size: clamp(1.6rem, 7.5vw, 2.8rem); }
+      header p { font-size: .9rem; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      figcaption { padding-top: .5rem; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><span>S/01</span> Portable speaker</h1>
+    <p><strong>Mack Morton</strong> · Independent 3D study</p>
+  </header>
+  <main>
+    <section class="grid motion" aria-label="Product animations">
+      <figure id="assembly">
+        <video src="assembly.mp4" poster="exploded.png" width="1280" height="720" controls playsinline preload="metadata" aria-labelledby="assembly-name" aria-describedby="assembly-description">
+          <a href="assembly.mp4">Open the assembly video</a>
+        </video>
+        <p class="sr-only" id="assembly-description">The grille slides forward, the two drivers separate from the shell and the top controls lift away. The parts pause in midair, then fit back together.</p>
+        <figcaption><a id="assembly-name" href="assembly.mp4">Exploded assembly</a><span>9 sec · Silent</span></figcaption>
+      </figure>
+      <figure id="spin">
+        <video src="spin.mp4" width="1080" height="1080" controls playsinline preload="metadata" aria-labelledby="spin-name" aria-describedby="spin-description">
+          <a href="spin.mp4">Open the turntable video</a>
+        </video>
+        <p class="sr-only" id="spin-description">A teal speaker makes a full turn on a warm grey background. Light moves over the bronze dial, rounded casing, rear port and perforated grille.</p>
+        <figcaption><a id="spin-name" href="spin.mp4">360° turntable</a><span>6 sec · Silent</span></figcaption>
+      </figure>
+    </section>
+    <section class="grid stills" aria-label="Studio renders">
+      <figure id="catalog">
+        <img src="white.png" width="1280" height="769" loading="lazy" alt="Three-quarter view of the teal S/01 speaker on white, with a soft shadow beneath its feet.">
+        <figcaption><a href="white.png">White seamless</a><span>1280 × 769</span></figcaption>
+      </figure>
+      <figure id="detail">
+        <img src="detail.png" width="1280" height="769" loading="lazy" alt="Close-up of the bronze dial, textured teal finish and fine holes in the grille against a warm brown background.">
+        <figcaption><a href="detail.png">Material detail</a><span>1280 × 769</span></figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer>
+    <p>I used AI-assisted code to model, light and animate the S/01 in Blender. The speaker and studio backgrounds are 3D renders.</p>
+  </footer>
+</body>
+</html>
