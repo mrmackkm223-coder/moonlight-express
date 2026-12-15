@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#271523">
+  <meta name="description" content="One Night Away, a 19-second travel vlog cold open. Independent, AI-assisted editing sample by Mack Morton with an original R&B score.">
+  <title>One Night Away — Mack Morton</title>
+  <style>
+    :root { color-scheme:dark; --wine:#271523; --cream:#fffaeb; --pink:#ff9ec3; --gold:#ffeb9d; --line:#765264 }
+    * { box-sizing:border-box }
+    body {
+      margin:0; background:var(--wine); color:var(--cream);
+      font:1rem/1.55 system-ui,sans-serif;
+    }
+    main {
+      min-height:100vh; min-height:100svh; width:min(94%,1040px); margin:auto;
+      display:grid; align-content:center; gap:1.25rem clamp(36px,7vw,100px);
+      grid-template-columns:minmax(300px,min(47vh,43vw,470px)) minmax(0,1fr);
+      grid-template-areas:"video intro" "video tools" "video notes";
+      grid-template-rows:1fr auto 1fr; padding:30px 0;
+    }
+    header { grid-area:intro; align-self:end }
+    p { margin:0 }
+    .category { font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--pink) }
+    h1 {
+      position:relative; width:max-content; margin:.25em 0 .4em;
+      font:italic bold clamp(3.55rem,7.2vw,5.75rem)/.96 Georgia,serif; letter-spacing:-.058em;
+    }
+    h1 span { display:block; color:var(--gold) }
+    h1 svg { position:absolute; left:58%; top:54%; width:19%; height:auto; color:var(--pink) }
+    .credit { max-width:27em; color:#f5dbe6 }
+    .credit strong { color:var(--cream) }
+    video {
+      grid-area:video; align-self:center; display:block; width:100%; height:auto; aspect-ratio:9/16;
+      border-radius:16px; background:#150a10; box-shadow:0 14px 44px #0f061063,0 0 0 1px #fffaeb35;
+    }
+    video::cue { font:600 clamp(13px,3.5vw,16px) sans-serif }
+    .tools { grid-area:tools; display:flex; flex-wrap:wrap; align-items:center; gap:.85rem 1.1rem; font-size:.95rem }
+    button { padding:.8rem 1.4rem; min-height:48px; font:inherit; font-weight:800;
+             border:0; border-radius:99px; color:#22101c; background:var(--pink); cursor:pointer }
+    button:hover { background:var(--gold) }
+    button svg { margin-right:.42em; vertical-align:-.26em }
+    .notes { grid-area:notes; align-self:start }
+    details { border-block:1px solid var(--line); margin:0 0 1.1rem }
+    summary { min-height:48px; padding:.8rem 0; cursor:pointer; color:var(--gold); font-weight:670 }
+    details p { margin:0 0 1.1rem }
+    details strong { display:block; color:var(--pink) }
+    footer { font-size:.91rem; line-height:1.7; color:#e4cfdb }
+    a { color:inherit; text-underline-offset:.22em }
+    a:hover { color:var(--gold) }
+    :focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+    @media(min-width:761px) {
+      /* Keep the player and summary anchored. Long notes extend down the page. */
+      main { height:max(100svh,640px); grid-template-rows:1fr auto minmax(0,1fr) }
+      .notes { padding-bottom:30px }
+    }
+    @media(max-width:760px) {
+      main {
+        width:min(92%,465px); padding:18px 0 30px; grid-template-columns:1fr;
+        grid-template-rows:auto auto auto auto; grid-template-areas:"intro" "video" "tools" "notes";
+        gap:14px;
+      }
+      h1 { margin:.18em 0 .25em; font-size:clamp(2rem,10.65vw,3.1rem) }
+      h1 span { display:inline }
+      h1 svg { display:none }
+      .category { font-size:.68rem }
+      .credit { font-size:.9rem }
+      video { width:min(100%,41svh); min-width:min(100%,260px); justify-self:center; border-radius:10px }
+      .tools { justify-content:space-between; font-size:.9rem; gap:8px }
+      button { padding:.65rem 1.08rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="category">Travel vlog · Cold open</p>
+      <h1 id="title">One Night <span>Away</span>
+        <svg aria-hidden="true" viewBox="0 0 90 89" fill="currentColor">
+          <path d="M32 2Q34 40 62 43Q34 47 32 85Q28 46 2 43Q29 39 32 2M72 3Q74 20 87 21Q74 24 72 41Q70 24 58 21Q70 19 72 3"/>
+        </svg>
+      </h1>
+      <p class="credit" id="credit">An independent, AI-assisted editing sample by <strong>Mack Morton</strong>.</p>
+    </header>
+    <video id="vlog" controls playsinline preload="metadata" width="1080" height="1920"
+           poster="poster.jpg" aria-labelledby="title" aria-describedby="credit duration" aria-details="transcript">
+      <source src="one-night-away.mp4" type="video/mp4">
+      Read the transcript and visual description below if playback is unavailable.
+    </video>
+    <div class="tools">
+      <button type="button" id="replay" aria-controls="vlog" hidden><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 2v6h6M3 8a7.5 7.5 0 1 1 .5 6"/></svg>Replay</button>
+      <p id="duration">19.2 seconds · Original R&amp;B score</p>
+    </div>
+    <section class="notes" aria-label="Transcript and credits">
+      <p role="status" id="notice"></p>
+      <details id="transcript">
+        <summary>Transcript and visual description</summary>
+        <p>All dialogue appears as text. The story and group message are fictional.</p>
+        <p><strong>0–5 seconds</strong>
+          A woman reaches for a packing cube as keys, bass and drums start up.
+          “One night away. Pack with me.” A pink dress pops up beside the words “the dinner outfit.”</p>
+        <p><strong>5–10 seconds</strong>
+          A blue dress marks “the backup dinner outfit.” A pink shoe sparkles above
+          “heels for the walk to the ice machine.” A second cube goes into the suitcase.</p>
+        <p><strong>10–14 seconds</strong>
+          “37 minutes later.” The suitcase lid comes down with a thump. The camera
+          punches in on a gap at the zipper. A squeak and a yellow “?!” punctuate the moment.</p>
+        <p><strong>14–17 seconds</strong>
+          The music slows to a stop. A notification chimes. “The group chat. Now.
+          Wait can we just do pizza in our PJs?” The picture holds on a small smile in silence.</p>
+        <p><strong>17–19.2 seconds</strong>
+          A rewind sound brings the beat back. The lid opens and a packing cube comes out.
+          “Change of plans. Unpack with me.”</p>
+      </details>
+      <footer>
+        Footage by Timur Weber on Pexels ·
+        <a href="https://www.pexels.com/video/a-woman-packing-up-9141851/">Packing up</a> and
+        <a href="https://www.pexels.com/video/a-woman-closing-a-suitcase-9142428/">Closing a suitcase</a>
+        · <a href="https://www.pexels.com/license/">Pexels license</a>
+      </footer>
+    </section>
+  </main>
+  <script>
+    const vlog = document.getElementById('vlog')
+    const notice = document.getElementById('notice')
+    const replay = document.getElementById('replay')
+    replay.hidden = false
+    replay.addEventListener('click', async () => {
+      notice.textContent = ''
+      try {
+        vlog.currentTime = 0
+        await vlog.play()
+      } catch {
+        notice.textContent = 'Try the video controls or read the transcript below.'
+      }
+    })
+    if (window.VTTCue && vlog.addTextTrack) {
+      const track = vlog.addTextTrack('captions', 'English sound captions', 'en')
+      track.mode = 'hidden'
+      for (const [a,b,text] of [
+        [0,2.37,'Keys, bass and drums'],
+        [2.4,4.73,'Chime and soft thump'],
+        [4.82,6.8,'The beat continues'],
+        [6.93,9.4,'Two heels click'],
+        [9.47,11.31,'The lid thumps down'],
+        [11.4,13.52,'Zipper rattles and squeaks'],
+        [13.93,15.02,'Music stops. A ping.'],
+        [15.08,16.49,'Silence'],
+        [16.57,19.16,'Rewind. The beat returns.']
+      ]) {
+        const cue = new VTTCue(a,b,'[' + text + ']')
+        cue.snapToLines = false
+        cue.line = 1
+        track.addCue(cue)
+      }
+      track.mode = 'disabled'
+    }
+  </script>
+</body>
+</html>
