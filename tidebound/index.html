@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d202b">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Tidebound is an independent pixel art study by Mack Morton. Six seaport icons appear enlarged and at their original 24- and 32-pixel sizes.">
+  <title>Tidebound | Pixel icons by Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #0d202b;
+      --cream: #f5e8ce;
+      --copper: #e6ad79;
+      --quiet: #b6c6c7;
+      --rule: #41525a;
+      --book: "Palatino Linotype", Palatino, Georgia, serif;
+      --mono: "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body, h1, h2, p, figure { margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--navy);
+      color: var(--cream);
+      font: 1rem/1.4 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100% - 1.75rem, 65rem);
+      margin: auto;
+      padding-block: clamp(1rem, 2.7vh, 2.75rem);
+    }
+
+    header, footer, h1, .switch, .key, .native {
+      display: flex;
+      align-items: center;
+    }
+    header, footer { justify-content: space-between; gap: .5rem; }
+    header { border-bottom: 1px solid var(--rule); padding-bottom: clamp(.9rem, 2.25vh, 2rem); }
+    h1 {
+      gap: .3em;
+      font: 400 clamp(1.7rem, 9vw, 4.25rem)/1 var(--book);
+      letter-spacing: -.045em;
+    }
+
+    .compass {
+      width: .91em;
+      aspect-ratio: 1;
+      border: 1px solid #ac835c;
+      border-radius: 50%;
+      position: relative;
+    }
+    .compass::before, .compass::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: var(--copper);
+      clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+    }
+    .compass::before { inset: -1%; transform: rotate(45deg); background: #ab754e; }
+    .compass::after {
+      clip-path: polygon(50% 0, 50% 39%, 61% 50%, 100% 50%, 58% 58%, 50% 100%, 50% 61%, 39% 50%, 0 50%, 42% 42%);
+    }
+
+    .choice {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .switch {
+      border: 1px solid #788184;
+      font-size: .8125rem;
+      border-radius: .25rem;
+      flex: none;
+    }
+    .setting { display: none; }
+    label {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-inline: clamp(.69rem, 2.25vw, 1.3rem);
+      color: var(--quiet);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    label:hover { color: var(--cream); }
+    #paper:checked ~ header [for="paper"],
+    #night:checked ~ header [for="night"] { background: var(--cream); color: var(--navy); }
+    #paper:focus-visible ~ header [for="paper"],
+    #night:focus-visible ~ header [for="night"] { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+    section { margin-top: clamp(1.15rem, 2.65vh, 2.25rem); }
+    .key { gap: clamp(.45rem, 1.6vw, 1.25rem); margin-bottom: .7rem; }
+    h2 {
+      font: 400 clamp(1.22rem, 5.4vw, 1.875rem)/1.2 var(--book);
+      letter-spacing: -.015em;
+    }
+    .dimensions, .native {
+      font: 400 clamp(.72rem, 2.8vw, .875rem)/1.4 var(--mono);
+      color: var(--copper);
+    }
+    .rule { flex: 1; height: 1px; background: var(--rule); }
+    .native { gap: clamp(.32rem, 1.5vw, 1rem); color: var(--quiet); }
+    .native span { display: none; }
+    .native img { flex: none; }
+
+    .inventory { --unit: 24px; --scale: 3; }
+    .abilities { --unit: 32px; --scale: 2; }
+    .plates {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.375rem, 1.6vw, 1.375rem);
+    }
+    img {
+      display: block;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+    }
+    .mat {
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding-block: clamp(1rem, 2.7vh, 2.5rem);
+      background: var(--cream);
+      border: 1px solid #e2cba8;
+      color: #a26b43;
+    }
+    .mat img {
+      width: calc(var(--unit) * var(--scale));
+      height: calc(var(--unit) * var(--scale));
+    }
+    #night:checked ~ section .mat { background: #122c33; border-color: #4b6466; color: #cf9869; }
+    .mat::before, .mat::after {
+      content: "";
+      position: absolute;
+      width: clamp(.35rem, 1.35vw, 1rem);
+      aspect-ratio: 1;
+      border: solid currentColor;
+    }
+    .mat::before { inset: 6% auto auto 5%; border-width: 1px 0 0 1px; }
+    .mat::after { inset: auto 5% 6% auto; border-width: 0 1px 1px 0; }
+    figcaption {
+      margin-top: .6rem;
+      font: 400 clamp(.94rem, 2.3vw, 1.25rem)/1.24 var(--book);
+      text-align: center;
+      text-wrap: balance;
+    }
+    .inventory figcaption span { display: block; }
+    footer {
+      margin-top: clamp(1.4rem, 3vh, 2.5rem);
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      flex-direction: column;
+      gap: .25rem;
+      color: var(--quiet);
+      font-size: .8125rem;
+      text-align: center;
+    }
+    footer strong { font-weight: 500; color: var(--cream); }
+
+    @media (min-width: 358px) {
+      .abilities { --scale: 3; }
+    }
+    @media (min-width: 390px) {
+      .inventory { --scale: 4; }
+      .inventory figcaption span { display: inline; }
+    }
+    @media (min-width: 478px) {
+      .inventory { --scale: 5; }
+      .abilities { --scale: 4; }
+      .native span { display: inline; }
+    }
+    @media (min-width: 600px) {
+      main { width: min(92%, 65rem); }
+      .inventory { --scale: 6; }
+      .abilities { --scale: 5; }
+      .switch, footer { font-size: .9rem; }
+      footer { flex-direction: row; }
+    }
+    @media (min-width: 680px) {
+      .setting {
+        display: block;
+        margin-inline: auto .75rem;
+        color: var(--quiet);
+        font: .8125rem/1.4 var(--mono);
+      }
+    }
+    @media (min-width: 600px) and (max-height: 820px) {
+      main { padding-block: 1rem; }
+      header { padding-bottom: .825rem; }
+      h1 { font-size: clamp(2.5rem, 7vh, 3.5rem); }
+      .key { margin-bottom: .6rem; }
+      .mat { padding-block: 1rem; }
+      section { margin-top: 1rem; }
+      footer { margin-top: 1.15rem; padding-top: .825rem; }
+    }
+    @media (min-width: 740px) and (min-height: 810px) {
+      .inventory { --scale: 7; }
+      .abilities { --scale: 6; }
+    }
+    @media (min-width: 860px) and (min-height: 895px) {
+      .inventory { --scale: 8; }
+    }
+    @media (min-width: 950px) and (min-height: 985px) {
+      .inventory { --scale: 9; }
+      .abilities { --scale: 7; }
+    }
+    @media (forced-colors: active) {
+      #paper:checked ~ header [for="paper"],
+      #night:checked ~ header [for="night"] { text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <input class="choice" type="radio" id="paper" name="background" aria-label="Paper background" checked>
+    <input class="choice" type="radio" id="night" name="background" aria-label="Night background">
+    <header>
+      <h1><span class="compass" aria-hidden="true"></span>Tidebound</h1>
+      <p class="setting">Background</p>
+      <div class="switch">
+        <label for="paper">Paper</label>
+        <label for="night">Night</label>
+      </div>
+    </header>
+
+    <section class="inventory" aria-labelledby="inventory">
+      <div class="key">
+        <h2 id="inventory">Inventory</h2>
+        <p class="dimensions">24×24 px</p>
+        <span class="rule" aria-hidden="true"></span>
+        <div class="native" role="img" aria-label="The three inventory icons at their native size">
+          <span>Native size</span>1×
+          <img src="lantern.png" alt="" width="24" height="24">
+          <img src="shell.png" alt="" width="24" height="24">
+          <img src="bottle.png" alt="" width="24" height="24">
+        </div>
+      </div>
+      <div class="plates">
+        <figure>
+          <div class="mat"><img src="lantern.png" width="24" height="24" alt="Brass ship lantern glowing amber"></div>
+          <figcaption><span>Harbor</span> Lantern</figcaption>
+        </figure>
+        <figure>
+          <div class="mat"><img src="shell.png" width="24" height="24" alt="Ridged scallop shell in rose and ivory"></div>
+          <figcaption><span>Dawn</span> Shell</figcaption>
+        </figure>
+        <figure>
+          <div class="mat"><img src="bottle.png" width="24" height="24" alt="Round corked flask of glowing seawater with a golden charm"></div>
+          <figcaption><span>Bottled</span> Tide</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="abilities" aria-labelledby="abilities">
+      <div class="key">
+        <h2 id="abilities">Abilities</h2>
+        <p class="dimensions">32×32 px</p>
+        <span class="rule" aria-hidden="true"></span>
+        <div class="native" role="img" aria-label="The three ability icons at their native size">
+          <span>Native size</span>1×
+          <img src="wave.png" alt="" width="32" height="32">
+          <img src="storm.png" alt="" width="32" height="32">
+          <img src="coral.png" alt="" width="32" height="32">
+        </div>
+      </div>
+      <div class="plates">
+        <figure>
+          <div class="mat"><img src="wave.png" width="32" height="32" alt="Turquoise wave curling into white foam"></div>
+          <figcaption>Breaker</figcaption>
+        </figure>
+        <figure>
+          <div class="mat"><img src="storm.png" width="32" height="32" alt="Plum storm cloud with golden lightning and turquoise rain"></div>
+          <figcaption>Squall</figcaption>
+        </figure>
+        <figure>
+          <div class="mat"><img src="coral.png" width="32" height="32" alt="Pink branching coral and bubbles over a dark reef"></div>
+          <figcaption>Rose Reef</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <p>Independent study by <strong>Mack Morton</strong></p>
+      <p>Made with AI-assisted code</p>
+    </footer>
+  </main>
+</body>
+</html>
