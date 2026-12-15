@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0a1722">
+  <title>Low Water · Mack Morton</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" data-mode="intro" aria-label="Low Water, a first-person sound study">
+    <canvas id="scene" width="528" height="297" aria-label="A moonlit wooden pier crosses the shallows toward a glowing ferry house."></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="tools" role="group" aria-label="Playback settings">
+      <button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Sound (M)" aria-keyshortcuts="M">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18 5a9 9 0 0 1 0 14"/>
+          <path class="off" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+      </button>
+      <button id="cc" type="button" aria-label="Captions" aria-pressed="false" title="Captions (C)" aria-keyshortcuts="C">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+          <path d="M10 10a2.4 2.4 0 0 0-4 2 2.4 2.4 0 0 0 4 2m8-4a2.4 2.4 0 0 0-4 2 2.4 2.4 0 0 0 4 2"/>
+        </svg>
+      </button>
+      <button id="pause" type="button" aria-label="Pause" title="Pause (Escape)" aria-keyshortcuts="Escape" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="bars" d="M8 5v14M16 5v14"/><path class="play" d="M7 5v14l11-7z"/>
+        </svg>
+      </button>
+    </div>
+    <header id="title">
+      <h1>Low Water</h1>
+      <p>Walk a few steps. Stop and listen.</p>
+    </header>
+    <p class="ending" id="ending" aria-live="polite"></p>
+    <div class="action">
+      <div class="readout"><span id="caption" role="status" aria-atomic="true"></span></div>
+      <button type="button" id="walk" aria-describedby="help" aria-keyshortcuts="W ArrowUp Space Enter">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="go" d="m5 14 7-7 7 7m-14 5 7-7 7 7"/>
+          <path class="again" d="M5 9H1.5V5.5M2 9a9 9 0 1 1 2 9"/>
+        </svg><span id="label">Hold to walk</span>
+      </button>
+      <p id="keys" aria-hidden="true">Hold W, ↑ or Space <span>·</span> Drag to look</p>
+      <p id="help" class="sr">Hold the button, the scene, W, Up or Space. Release to stop. Drag or press Left and Right to look. Enter toggles walking. Escape pauses. M toggles sound and C toggles captions.</p>
+    </div>
+    <footer>Mack Morton <span>·</span> Independent study <span>·</span> AI-assisted code</footer>
+    <noscript>Turn on JavaScript to walk the pier.</noscript>
+  </main>
+  <script type="module" src="./walk.js"></script>
+</body>
+</html>
