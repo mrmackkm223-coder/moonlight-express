@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Four independent, AI-assisted thumbnail concepts by Mack Morton for fictional episodes about rumination, sleep and habits.">
+  <title>Podcast thumbnails — Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d1d23;
+      --accent: #ba311a;
+      --rule: #d1cec4;
+      --muted: #555456;
+      --gutter: clamp(1rem, 4.5vw, 4rem);
+    }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 88rem;
+      margin: auto;
+      padding: 0 var(--gutter) 3rem;
+      background: #fbfaf5;
+      color: var(--ink);
+      font: 1rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    h1, h2, p, figure { margin: 0; }
+    header, .byline, .heading, .label, .author { display: flex; align-items: center; }
+    header { justify-content: space-between; padding-block: clamp(1.25rem, 3vw, 2.25rem); gap: 1rem; }
+    h1 { font-size: clamp(1.625rem, 3.6vw, 2.75rem); line-height: 1.04; letter-spacing: -.052em; }
+    .byline { align-items: flex-end; flex-direction: column; gap: .13rem; font-size: .9rem; color: var(--muted); }
+    .author { gap: .55rem; font-size: 1.12rem; font-weight: 700; letter-spacing: -.028em; color: var(--ink); }
+    section { border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+    section + section { margin-top: clamp(2rem, 4vw, 3.75rem); }
+    .heading { gap: .8rem 1.25rem; margin-block: 1.55rem 1.25rem; }
+    .series, .letter {
+      color: var(--accent);
+      font-size: .775rem;
+      font-weight: 750;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .series { flex: none; }
+    h2 { font: 400 clamp(1.5rem, 2.75vw, 2.25rem)/1.14 Georgia, "Times New Roman", serif; letter-spacing: -.028em; text-wrap: balance; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.1rem, 2.4vw, 2.25rem); }
+    figure { position: relative; scroll-margin-top: 1.5rem; }
+    .art { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; background: var(--ink); }
+    img { display: block; width: 100%; height: auto; }
+    /* Original 1280 × 1512 print sheet. Each window measures 1216 × 684. */
+    .sheet { position: absolute; width: calc(100% * 1280 / 1216); left: calc(-100% * 32 / 1216); }
+    .phone { top: calc(-100% * 32 / 684); }
+    .calendar { top: calc(-100% * 736 / 684); }
+    figcaption { margin-top: .8rem; }
+    .label { gap: .8rem; font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.32; }
+    .letter { border-right: 1px solid var(--rule); padding-right: .75rem; }
+    a { color: inherit; text-decoration: none; }
+    figcaption a { font-weight: 650; letter-spacing: -.015em; }
+    figcaption a::before { content: ""; position: absolute; inset: 0; }
+    figcaption a::after { content: " ↗"; color: var(--accent); white-space: pre; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 3px solid #1a64bb; outline-offset: 4px; }
+    .close { display: none; margin-left: auto; font-size: .95rem; color: var(--accent); flex-shrink: 0; }
+    .close:hover { text-decoration: underline; }
+    p { color: var(--muted); margin-top: .24rem; }
+    figure:target { grid-column: 1 / -1; }
+    figure:target figcaption a::after, figure:target figcaption a::before { display: none; }
+    figure:target .close { display: block; }
+    @media (max-width: 46rem) {
+      header, .heading { flex-direction: column; align-items: flex-start; gap: .55rem; }
+      .byline { align-items: baseline; gap: .3rem .65rem; flex-flow: row wrap; }
+      .author { font-size: 1rem; }
+      .heading { margin-block: 1.15rem 1rem; }
+      .grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.65rem; }
+      figcaption { margin-top: .65rem; }
+      figure:target .art { margin-inline: calc(-1 * var(--gutter)); }
+      .close { font-size: .9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Podcast thumbnails</h1>
+    <div class="byline">
+      <span class="author">
+        <svg aria-hidden="true" width="31" height="22" viewBox="0 0 31 22">
+          <path d="M0 5 23 0 26 14 3 19Z" fill="#ba311a"/>
+          <path d="M6 6H31V22H6Z" fill="#1d1d23"/>
+          <path d="M18 8Q19 13 24 14Q19 15 18 20Q17 15 12 14Q17 13 18 8" fill="#fbfaf5"/>
+        </svg>
+        Mack Morton
+      </span>
+      <span>Independent AI-assisted concepts</span>
+    </div>
+  </header>
+  <main>
+    <section id="replay" aria-labelledby="replay-title">
+      <div class="heading">
+        <span class="series">A/B concepts</span>
+        <h2 id="replay-title">Why we replay conversations at bedtime</h2>
+      </div>
+      <div class="grid">
+        <figure id="on-repeat">
+          <div class="art">
+            <img src="on-repeat.svg" alt="On Repeat. A cassette spills a loop of red tape across a moonlit sky." width="1280" height="720">
+          </div>
+          <figcaption>
+            <div class="label">
+              <span class="letter">A</span>
+              <a href="#on-repeat">The visual metaphor</a>
+              <a class="close" href="#replay">Back to pair</a>
+            </div>
+            <p>The tape keeps playing after the lights go out.</p>
+          </figcaption>
+        </figure>
+        <figure id="why-did-i-say-that">
+          <div class="art">
+            <img src="why-did-i-say-that.svg" alt="Why did I say that? A worried face looks up at a giant cut-paper speech bubble." width="1280" height="720">
+          </div>
+          <figcaption>
+            <div class="label">
+              <span class="letter">B</span>
+              <a href="#why-did-i-say-that">The inner monologue</a>
+              <a class="close" href="#replay">Back to pair</a>
+            </div>
+            <p>One awkward sentence takes over the frame.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="habits" aria-labelledby="habits-title">
+      <div class="heading">
+        <span class="series">Two episodes</span>
+        <h2 id="habits-title">Sleep and habits</h2>
+      </div>
+      <div class="grid">
+        <figure id="just-five-minutes">
+          <div class="art">
+            <img class="sheet phone" src="focus.png" width="1280" height="1512" alt="Just 5 Minutes. A glowing phone reads 2:47 AM.">
+          </div>
+          <figcaption class="label">
+            <a href="#just-five-minutes">How late-night scrolling steals sleep</a>
+            <a class="close" href="#habits">Back to series</a>
+          </figcaption>
+        </figure>
+        <figure id="day-three-again">
+          <div class="art">
+            <img class="sheet calendar" src="focus.png" width="1280" height="1512" alt="Day 3 Again. A calendar page tears through the number three.">
+          </div>
+          <figcaption class="label">
+            <a href="#day-three-again">Why a new habit falls apart</a>
+            <a class="close" href="#habits">Back to series</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

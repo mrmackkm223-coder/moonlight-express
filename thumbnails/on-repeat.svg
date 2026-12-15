@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+  <title id="title">On Repeat</title>
+  <desc id="description">Under a crescent moon, a cassette spills a long loop of red tape across a midnight sky.</desc>
+  <defs>
+    <radialGradient id="sky" cx=".78" cy=".43" r=".77">
+      <stop stop-color="#195192"/>
+      <stop offset=".5" stop-color="#103069"/>
+      <stop offset="1" stop-color="#081637"/>
+    </radialGradient>
+    <linearGradient id="shell" x2=".18" y2="1">
+      <stop stop-color="#fff8d8"/>
+      <stop offset=".7" stop-color="#ffe6a4"/>
+      <stop offset="1" stop-color="#ebb568"/>
+    </linearGradient>
+    <linearGradient id="tape" gradientUnits="userSpaceOnUse" x1="610" x2="1150" y1="83" y2="192">
+      <stop stop-color="#fb422d"/>
+      <stop offset=".17" stop-color="#ff7754"/>
+      <stop offset=".35" stop-color="#ff3529"/>
+      <stop offset=".55" stop-color="#a70d26"/>
+      <stop offset=".83" stop-color="#ff7044"/>
+      <stop offset="1" stop-color="#f12f2b"/>
+    </linearGradient>
+    <linearGradient id="loose" gradientUnits="userSpaceOnUse" x1="80" x2="946">
+      <stop stop-color="#bd1423"/>
+      <stop offset=".15" stop-color="#ff5835"/>
+      <stop offset=".35" stop-color="#ff3925"/>
+      <stop offset=".59" stop-color="#b8142d"/>
+      <stop offset=".68" stop-color="#fc4934"/>
+      <stop offset=".88" stop-color="#ff7149"/>
+      <stop offset="1" stop-color="#bc1230"/>
+    </linearGradient>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <circle cx="3" cy="3" r="2.4" fill="#0a1636"/>
+    </pattern>
+    <pattern id="paper" width="23" height="27" patternUnits="userSpaceOnUse">
+      <path d="M0 5h2m11-4h1m3 10h2M6 9h1m5 8h2M2 21h1m6 3h1M21 19h1" stroke="#fffcdb" stroke-opacity=".18" stroke-width="1.3"/>
+      <path d="M6 1h1m14 3h1M2 14h2m7-3h1m7 4h1m-5 8h2M7 19h1m-6 7h2" stroke="#091533" stroke-opacity=".2" stroke-width="1.5"/>
+    </pattern>
+    <path id="spark" d="M0-27C3-5 5-3 21 0C5 3 3 5 0 27C-3 5-5 3-21 0C-5-3-3-5 0-27Z"/>
+    <g id="screw">
+      <circle r="9" fill="#ab693c"/>
+      <circle cy="-1" r="8" fill="#18213a"/>
+      <path d="M-3-4 3 2m-6 0 6-6" stroke="#d19e54" stroke-width="2"/>
+    </g>
+    <g id="reel">
+      <circle r="51" fill="#090e23" stroke="#eeaf5a" stroke-width="2"/>
+      <circle r="43" fill="#bc815a"/>
+      <circle r="39" fill="#fff2cb"/>
+      <circle r="30" fill="#101e3d"/>
+      <path id="tooth" d="M-6-33H6V-21H-6Z" fill="#fff2cb"/>
+      <use href="#tooth" transform="rotate(60)"/>
+      <use href="#tooth" transform="rotate(120)"/>
+      <use href="#tooth" transform="rotate(180)"/>
+      <use href="#tooth" transform="rotate(240)"/>
+      <use href="#tooth" transform="rotate(300)"/>
+    </g>
+    <path id="body" d="M19 0H465Q484 0 484 19V293Q484 312 465 312H19Q0 312 0 293V19Q0 0 19 0Z"/>
+    <path id="loop" d="M1294 204C1145-29 929 52 797 174C651 310 548 228 610 135C684 25 853 94 996 174C1106 236 1169 259 1190 342"/>
+    <path id="crossing" d="M1294 204C1145-29 929 52 797 174C651 310 548 228 610 135"/>
+    <path id="tail" d="M943 562C926 721 691 697 523 606C325 498 79 566-50 774"/>
+    <!-- Lettering in paths keeps the printed shapes intact at any size. -->
+    <g id="on" fill-rule="evenodd">
+      <path d="M0 51Q0-2 55-2Q110-2 110 51V117Q110 170 55 170Q0 170 0 117ZM40 45V123Q40 137 55 137Q70 137 70 123V45Q70 31 55 31Q40 31 40 45Z"/>
+      <path d="M119 168V0H159L191 85V0H227V168H189L156 82V168Z"/>
+    </g>
+    <g id="repeat" fill-rule="evenodd">
+      <path d="M0 168V0H55Q104 0 104 44V59Q104 86 84 96L108 168H66L47 106H40V168ZM40 31V76H49Q65 76 65 59V46Q65 31 49 31Z"/>
+      <path id="e" d="M114 0H202V34H154V65H196V98H154V134H203V168H114Z"/>
+      <path d="M211 168V0H266Q315 0 315 46V64Q315 111 267 111H251V168ZM251 32V79H260Q276 79 276 61V48Q276 32 260 32Z"/>
+      <use href="#e" x="209"/>
+      <path d="M416 168 447 0H502L533 168H492L488 138H460L456 168ZM464 108H484L474 36Z"/>
+      <path d="M518 0H620V35H589V168H549V35H518Z"/>
+    </g>
+  </defs>
+
+  <path d="M0 0H1280V720H0Z" fill="url(#sky)"/>
+  <path d="M687 720 1280 195V720ZM905 0 0 255V0Z" fill="url(#dots)" opacity=".52"/>
+  <g fill="#ffda86">
+    <use href="#spark" transform="translate(79 93) scale(.86)"/>
+    <use href="#spark" transform="translate(537 249) scale(.63)"/>
+    <use href="#spark" transform="translate(816 47) scale(.5)"/>
+    <use href="#spark" transform="translate(1213 53) scale(.86)"/>
+    <use href="#spark" transform="translate(1095 624) scale(.68)"/>
+    <use href="#spark" transform="translate(575 496) scale(.6)"/>
+    <circle cx="158" cy="61" r="4"/><circle cx="286" cy="84" r="3"/>
+    <circle cx="44" cy="267" r="4"/><circle cx="556" cy="134" r="3.5"/>
+    <circle cx="690" cy="166" r="4"/><circle cx="946" cy="151" r="3"/>
+    <circle cx="1233" cy="247" r="3"/><circle cx="1206" cy="589" r="4"/>
+    <circle cx="1024" cy="678" r="3"/><circle cx="454" cy="652" r="3.5"/>
+    <circle cx="276" cy="631" r="4"/>
+  </g>
+  <g id="moon">
+    <path d="M454 92A84 84 0 1 0 526 192C461 215 409 147 454 92Z" fill="#ffcf6b"/>
+    <path d="M375 149Q361 235 459 256Q353 265 375 149" fill="#f59838"/>
+    <use href="#spark" transform="translate(493 133)" fill="#fff4ce"/>
+    <use href="#spark" transform="translate(410 49) scale(.43)" fill="#fff4ce"/>
+  </g>
+
+  <g id="unwinding" fill="none">
+    <use href="#loop" stroke="#091633" stroke-width="42" transform="translate(1 10)"/>
+    <use href="#loop" stroke="#ae132a" stroke-width="37" transform="translate(0 4)"/>
+    <use href="#loop" stroke="url(#tape)" stroke-width="35"/>
+    <path d="M1287 219C1211 97 1125 63 1042 74M666 98C783 52 934 154 1047 215" stroke="#ffa270" stroke-width="3"/>
+    <use href="#crossing" stroke="#9d1228" stroke-width="36" transform="translate(0 4)"/>
+    <use href="#crossing" stroke="url(#tape)" stroke-width="35"/>
+    <use href="#crossing" stroke="#ff9974" stroke-width="3" stroke-dasharray="0 185 131 127 146 800" transform="translate(0 -10)"/>
+    <use href="#tail" transform="translate(3 13)" stroke="#080f29" stroke-width="43"/>
+    <use href="#tail" transform="translate(0 5)" stroke="#b7142e" stroke-width="36"/>
+    <use href="#tail" stroke="url(#loose)" stroke-width="35"/>
+    <use href="#tail" transform="translate(0 -10)" stroke="#ff9974" stroke-width="3" stroke-dasharray="0 139 294 160 343 500"/>
+  </g>
+
+  <g id="headline" transform="translate(94 151) rotate(-5) skewX(-7)">
+    <use href="#on" transform="translate(5 9)" fill="#09112b"/>
+    <use href="#on" fill="#ffce65"/>
+    <use href="#repeat" transform="translate(5 197)" fill="#080f26"/>
+    <use href="#repeat" transform="translate(0 186)" fill="#fff8df"/>
+  </g>
+
+  <g id="cassette" transform="translate(730 261) rotate(-14 242 156)">
+    <use href="#body" transform="translate(6 30)" fill="#071329"/>
+    <use href="#body" transform="translate(1 16)" fill="#ac643d" stroke="#09132d" stroke-width="7"/>
+    <path d="M78 313H404V326H78Z" fill="#442637"/>
+    <use href="#body" fill="url(#shell)" stroke="#10193b" stroke-width="6"/>
+    <rect x="8" y="8" width="468" height="295" rx="13" stroke="#c28756" stroke-width="2" fill="none"/>
+    <rect x="36" y="24" width="412" height="197" rx="14" fill="#bb743f"/>
+    <rect x="36" y="21" width="412" height="197" rx="14" fill="#172540"/>
+    <path d="M36 85H448V54H36Z" fill="#ff4430"/>
+    <path d="M36 99H448V84H36Z" fill="#ff812e"/>
+    <path d="M36 111H448V98H36Z" fill="#ffc85d"/>
+    <path d="M36 111H448V155H36Z" fill="#fff0bd"/>
+    <path d="M36 155H448V168H36Z" fill="#ffc85d"/>
+    <path d="M36 168H448V182H36Z" fill="#ff812e"/>
+    <path d="M36 182H448V198H36Z" fill="#f3422d"/>
+    <path d="M67 38H415" stroke="#ffe1a0" stroke-width="3" stroke-dasharray="92 6 28 6 216"/>
+    <rect x="68" y="65" width="348" height="134" rx="67" fill="#0a1229" stroke="#fff4d2" stroke-width="5"/>
+    <use href="#reel" transform="translate(135 132) rotate(14)"/>
+    <use href="#reel" transform="translate(349 132) rotate(42)"/>
+    <rect x="195" y="115" width="94" height="35" rx="7" fill="#e6b55d"/>
+    <path d="M202 115H226Q231 132 226 150H202Q195 150 195 143V122Q195 115 202 115ZM268 115H282Q289 115 289 122V143Q289 150 282 150H268Q263 132 268 115Z" fill="#733b2c"/>
+    <path d="M204 102H280M202 162H282" stroke="#ffebbd" stroke-width="7" stroke-dasharray="2 7.5"/>
+    <path d="M209 132H275" stroke="#261b2c" stroke-width="2"/>
+    <path d="M66 312 89 244Q91 233 106 233H378Q391 233 395 244L418 312" fill="#a76038"/>
+    <path d="M70 312 94 245Q96 238 106 238H377Q388 238 390 245L414 312" fill="url(#shell)"/>
+    <path d="M72 311 94 245Q96 238 106 238H377Q388 238 390 245L414 311Z" fill="url(#dots)" opacity=".19"/>
+    <g fill="#0c172f" stroke="#ffedb4" stroke-width="3">
+      <circle cx="125" cy="281" r="14"/><circle cx="359" cy="281" r="14"/>
+      <rect x="164" y="263" width="21" height="21" rx="4"/><rect x="299" y="263" width="21" height="21" rx="4"/>
+    </g>
+    <path d="M26 237H77M408 237H459" stroke="#995136" stroke-width="17" stroke-dasharray="2 5"/>
+    <use href="#screw" x="21" y="21"/><use href="#screw" x="463" y="21"/>
+    <use href="#screw" x="21" y="291"/><use href="#screw" x="463" y="291"/>
+    <use href="#screw" x="242" y="259"/>
+  </g>
+  <path d="M0 0H1280V720H0Z" fill="url(#paper)" opacity=".62"/>
+</svg>

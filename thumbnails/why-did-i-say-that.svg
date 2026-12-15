@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+  <title id="title">Why did I say that?</title>
+  <desc id="description">A worried face looks up at a huge cut-paper speech bubble. The word “that” is printed in red.</desc>
+  <defs>
+    <linearGradient id="poster" x2=".2" y2="1">
+      <stop stop-color="#fb4a2a"/>
+      <stop offset="1" stop-color="#e72d1d"/>
+    </linearGradient>
+    <linearGradient id="stock" x2=".8" y2="1">
+      <stop stop-color="#fff6d9"/>
+      <stop offset="1" stop-color="#ffedc6"/>
+    </linearGradient>
+    <pattern id="dot" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(29)">
+      <circle r="2.6" cx="4" cy="4" fill="#1c1520"/>
+    </pattern>
+    <pattern id="lines" patternUnits="userSpaceOnUse" width="11" height="11" patternTransform="rotate(19)">
+      <path d="M2 0V11" stroke="#201621" stroke-width="3.5"/>
+    </pattern>
+    <pattern id="fleck" width="39" height="41" patternUnits="userSpaceOnUse">
+      <path d="M5 18h2m9-12h1M19 34h2M9 8h1m20 23h2M2 32h1m6-4h1m18-8h1m-3-7h2m8-8h1" stroke="#fff1c9" stroke-width="1.4" stroke-opacity=".23"/>
+      <path d="M1 7h2m12 5h1m14-7h2M4 26h1m31-5h2m-14 3h1m-14 14h1m5-13h1m16 12h2" stroke="#180e16" stroke-width="1.7" stroke-opacity=".18"/>
+    </pattern>
+    <path id="bubble" d="M475 55 541 43 557 44 561 42 848 33 896 34 1023 31 1028 33 1035 31 1167 35 1216 55 1244 121 1247 287 1244 307 1246 312 1243 389 1247 494 1244 501 1244 577 1228 626 1192 653 1108 661 1087 659 1083 661 787 667 754 664 748 666 572 660 495 652 470 628 453 581 454 553 376 558 455 466 443 335 445 301 442 290 436 132 447 90Z"/>
+    <!-- Repeated letterforms share paths but each word has its own spacing and tilt. -->
+    <path id="h" d="M2 2 35 0 34 51 57 53 55 3 88 1 90 134 56 136 56 83 34 82 35 136 1 134Z"/>
+    <path id="d" fill-rule="evenodd" d="M0 0 46 2Q94 2 92 64L91 86Q90 133 51 134L3 136ZM35 30 36 107 44 107Q59 107 58 80L58 52Q58 29 43 30Z"/>
+    <path id="i" d="M1 3 41 0 38 135 3 136Z"/>
+    <path id="a" fill-rule="evenodd" d="M-3 136 26 2 71 0 97 135 63 136 59 114 33 114 30 134ZM37 88 56 87 47 38Z"/>
+    <path id="y" d="M0 3 36 0 51 49 66 1 99 3 67 80 67 134 30 136 34 82Z"/>
+    <path id="t" d="M0 4 90 0 89 33 62 33 64 134 27 136 29 34 2 36Z"/>
+    <g id="why-did">
+      <path d="M0 0 34 2 40 76 55 13 75 12 84 78 95 0 123 3 102 136 70 134 62 79 49 135 17 136Z"/>
+      <use href="#h" x="128"/>
+      <use href="#y" transform="translate(225 2) rotate(-1)"/>
+      <use href="#d" transform="translate(360 0) rotate(-1)"/>
+      <use href="#i" transform="translate(462 0) rotate(1)"/>
+      <use href="#d" transform="translate(511 -1) rotate(1)"/>
+    </g>
+    <g id="i-say">
+      <use href="#i" transform="translate(0 1) rotate(-2)"/>
+      <path d="M168 43 137 46Q137 25 126 25Q118 25 118 35Q118 44 135 54L149 62Q170 75 169 99Q168 138 125 138Q82 138 81 95L114 91Q114 112 126 112Q135 112 135 101Q135 93 122 85L106 76Q84 63 84 39Q84-2 127-2Q168-2 168 43Z"/>
+      <use href="#a" transform="translate(177 0) rotate(.5)"/>
+      <use href="#y" transform="translate(265 2) rotate(-2)"/>
+    </g>
+    <g id="that">
+      <use href="#t" transform="translate(0 2) rotate(-2)"/>
+      <use href="#h" transform="translate(98 0) rotate(1)"/>
+      <use href="#a" transform="translate(196 0) rotate(-1)"/>
+      <use href="#t" transform="translate(282 0) rotate(1)"/>
+      <path d="M378 44Q378-5 425-5Q470-5 470 31Q470 48 455 61L441 72Q435 77 434 92L401 94Q399 67 416 52L430 39Q435 35 435 30Q435 21 424 21Q411 21 411 44Z"/>
+      <path d="M399 105 435 101 437 134 401 137Z"/>
+    </g>
+  </defs>
+
+  <path d="M0 0H1280V720H0Z" fill="url(#poster)"/>
+  <path d="M0 0H319L0 294ZM256 720 1280 456V720Z" fill="url(#dot)" opacity=".31"/>
+
+  <g id="portrait">
+    <path d="M-21 248C30 170 135 134 230 170C336 210 359 292 360 357L359 407 406 444 351 464C351 538 327 591 265 611L297 689 101 747-30 755Z" fill="#1c1720"/>
+    <path d="M5 221Q94 105 233 179C143 155 60 170 5 221Z" fill="#1c1720"/>
+    <path d="M-9 237C16 168 102 160 124 189L85 241Z" fill="#1c1720"/>
+    <path d="M233 168Q308 135 305 199Q300 220 276 220Q289 212 290 200Q290 168 249 183Z" fill="#1c1720"/>
+    <path d="M-12 651Q78 712 271 621L307 663 389 715 407 744H-11Z" fill="#fff0cb"/>
+    <path d="M-5 661Q149 727 278 633L297 655Q207 734-16 721Z" fill="#1c1720"/>
+    <path d="M263 696 306 667 323 678 276 715 255 724H210ZM320 723 349 695 367 706 351 722Z" fill="#1c1720"/>
+    <path d="M-36 421Q2 382 43 409Q74 425 63 474Q55 496 35 500L-1 504Z" fill="#fb4a2a"/>
+    <path d="M-2 435C18 411 47 426 44 449C43 458 37 468 24 474Q36 421-2 435Z" fill="#1c1720"/>
+    <path d="M73 313Q116 248 185 238L190 255Q130 261 73 313ZM267 223Q311 226 336 278Q307 248 264 240Z" fill="#fff1cf"/>
+    <g id="eyes" fill="#fff0cf">
+      <path d="M93 391Q105 292 193 278Q250 373 172 403Q137 415 93 391Z"/>
+      <path d="M248 317Q258 272 301 268Q352 294 348 364Q307 387 267 369Q239 356 248 317Z"/>
+      <ellipse cx="181" cy="327" rx="27" ry="39" transform="rotate(14 181 327)" fill="#1c1720"/>
+      <ellipse cx="311" cy="309" rx="23" ry="33" transform="rotate(-11 311 309)" fill="#1c1720"/>
+      <path d="M185 305 194 318 180 321 174 309ZM311 288 322 297 315 306 305 298Z"/>
+    </g>
+    <path d="M83 458 168 423 178 444 91 481ZM312 394 348 383 351 401 320 411Z" fill="#f8462b"/>
+    <path d="M81 457 168 423 178 445 91 482ZM312 394 348 383 351 401 320 411Z" fill="url(#lines)"/>
+    <path d="M153 537C185 485 255 474 310 496L303 531Q216 512 172 556Z" fill="#fff1ce"/>
+    <path d="M181 494 196 547M225 478 231 528M266 473 264 530" stroke="#1c1720" stroke-width="6"/>
+    <path d="M215 562Q237 539 271 554Q239 554 215 562Z" fill="#fff1ce"/>
+    <path d="M165 600 179 649 256 621 250 608Q205 621 165 600Z" fill="#3e2025"/>
+    <path d="M66 264Q79 335 53 351C21 368 9 327 32 305Z" fill="#ffdd86"/>
+    <path d="M148 109 102 51 139 33 164 101ZM199 99 210 25 247 34 216 109ZM245 122 313 65 331 99 257 138Z" fill="#fff2d2"/>
+  </g>
+
+  <g id="thought" transform="rotate(-2 846 349)">
+    <use href="#bubble" fill="#711423" transform="translate(12 18)"/>
+    <use href="#bubble" fill="#d4a778" transform="translate(4 7)"/>
+    <use href="#bubble" fill="url(#stock)"/>
+    <path d="M470 72 479 56 541 44 557 44 561 42 843 34 700 46 504 55ZM442 338 462 459 455 465ZM1226 623 1241 568 1238 604Z" fill="#fffcf1"/>
+    <path d="M450 127 455 324 461 252M1232 393 1235 572 1226 581Z" fill="#d7b88a" opacity=".6"/>
+    <g fill="#1c1720">
+      <use href="#why-did" transform="translate(493 85) scale(1.155 1.01)"/>
+      <use href="#i-say" transform="translate(579 242) rotate(-1) scale(1.42 1.10)"/>
+      <path d="M481 271 558 311 485 296ZM485 343 550 327 496 366ZM1119 306 1181 265 1197 289ZM1120 326 1194 337 1180 363Z"/>
+    </g>
+    <use href="#that" transform="translate(507 427) rotate(-2.1) scale(1.46 1.22)" fill="#db291e"/>
+    <path d="M551 631Q809 572 1134 603Q853 599 646 636L664 622Z" fill="#db291e"/>
+  </g>
+  <path d="M0 0H1280V720H0Z" fill="url(#fleck)"/>
+</svg>
