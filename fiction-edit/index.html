@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>No Blessed Bow · Fiction copyedit by Mack Morton</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper:#fffdf6; --ink:#292425; --plum:#48253a; --pencil:#913634;
+    --line:#d7cec0; --muted:#625854; --sans:"Segoe UI",system-ui,sans-serif;
+  }
+  * {box-sizing:border-box}
+  [hidden] {display:none!important}
+  body {
+    margin:0;background:#f0ede5;color:var(--ink);
+    font:1.215rem/1.55 Georgia,"Times New Roman",serif;
+  }
+  main {
+    max-width:890px;margin:clamp(18px,3vw,44px) auto;
+    background:var(--paper);padding:0 clamp(32px,6vw,72px) 48px;
+    border:1px solid #dcd5c8;box-shadow:0 6px 30px #4224130a;
+  }
+  h1,h2,p,ul {margin:0}
+  header {
+    position:relative;isolation:isolate;padding:36px 0 24px;
+    border-bottom:1px solid var(--plum);
+  }
+  .label {
+    font:700 .75rem/1.4 var(--sans);color:var(--pencil);
+    text-transform:uppercase;letter-spacing:.15em;
+  }
+  h1 {
+    margin:.15em 0 .17em;color:var(--plum);
+    font-weight:normal;font-size:clamp(2.35rem,6vw,3.55rem);line-height:1.06;letter-spacing:-.045em;
+  }
+  .credit,.guide,.keywords {font:.91rem/1.45 var(--sans);color:var(--muted)}
+  .credit b {color:var(--ink);font-weight:600;white-space:nowrap}
+  .flowers {position:absolute;z-index:-1;right:0;bottom:0;width:29%}
+  .toolbar {display:flex;align-items:center;gap:22px;padding:17px 0;border-bottom:1px solid var(--line)}
+  .switch {display:flex;border:1px solid #ac9b9e;border-radius:6px;flex:none}
+  button {
+    position:relative;min-height:43px;padding:0 18px;
+    font:600 .91rem/1.2 var(--sans);cursor:pointer;border:none;background:transparent;color:var(--plum);
+  }
+  button:first-child {border-radius:5px 0 0 5px}
+  button:last-child {border-radius:0 5px 5px 0}
+  button+button {border-left:1px solid #c8babb}
+  button:hover {background:#f3eae6}
+  button[aria-pressed="true"] {background:var(--plum);color:var(--paper)}
+  button:focus-visible {outline:3px solid #0c6674;outline-offset:3px;z-index:1}
+  .guide {font-size:.88rem}
+  .print-version {display:none}
+  article {padding:25px 0 28px}
+  article p+p {margin-top:.83em}
+  article strong {
+    color:var(--pencil);font:700 .87em/1.42 var(--sans);
+  }
+  aside {border-top:1px solid var(--plum);padding-top:22px}
+  aside>p {font-size:1.09rem;line-height:1.52;margin-top:10px}
+  .keywords {margin-top:16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px}
+  .keywords h2 {font:600 .88rem/1.4 var(--sans);color:var(--plum)}
+  .keywords ul {padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px 16px}
+  .keywords li {border-bottom:1px solid #b39988}
+  @media (max-width:910px) {
+    body {background:var(--paper)}
+    main {margin:0 auto;border:none;box-shadow:none}
+  }
+  @media (max-width:720px) {
+    body {font-size:1.14rem}
+    main {padding:0 5.8% 32px}
+    header {padding:27px 0 18px}
+    .credit {font-size:.85rem;max-width:65%}
+    .toolbar {display:block;padding:14px 0 12px}
+    .switch {width:100%}
+    button {flex:1;min-height:44px;padding:0 7px}
+    .guide {font-size:.83rem;margin-top:9px}
+    article {padding:19px 0 22px}
+    article strong {font-size:.88em}
+    .keywords {display:block}
+    .keywords ul {margin-top:6px;gap:6px 14px}
+  }
+  @media (max-width:530px) {
+    .label {font-size:.68rem}
+    h1 {font-size:clamp(1.85rem,8.1vw,2.6rem);margin:.25em 0 .32em}
+    .flowers {width:31%}
+    .credit {max-width:68%}
+  }
+  @media print {
+    @page {margin:15mm 18mm}
+    body {background:white;color:#151515;font-size:12pt;line-height:1.4}
+    main {max-width:none;margin:0;padding:0;background:white;border:none;box-shadow:none}
+    header {padding:0 0 10pt}
+    .label,.credit,.guide,.keywords,.keywords h2 {font-size:9pt}
+    h1 {font-size:27pt;margin:4pt 0}
+    .flowers {width:110pt}
+    .credit {max-width:72%}
+    .toolbar {padding:7pt 0;display:block}
+    .switch {display:none}
+    .guide {margin:0}
+    .print-version {display:inline;font-weight:700}
+    article {padding:14pt 0}
+    article p+p {margin-top:8pt}
+    article strong {font-size:10pt}
+    aside {padding-top:10pt}
+    aside>p {font-size:11pt;margin-top:5pt}
+    .keywords {display:flex;margin-top:9pt}
+    .keywords ul {margin:0}
+    p,aside {break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="label">Original fiction · Copyedit</p>
+    <h1>No Blessed Bow</h1>
+    <p class="credit">An independent, AI-assisted sample by <b>Mack Morton</b></p>
+    <svg class="flowers" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <g id="petal" stroke="#926227" stroke-width=".85">
+          <path fill="#F7D46C" d="M0 0C-4-6-20-13-16-30Q-15-39-4-38C3-44 15-38 16-29Q19-17 0 0Z"/>
+          <path fill="#EBA13E" stroke="none" d="M0 0Q-5-8-9-20L-2-15L3-25L6-14L10-20Q7-9 0 0Z"/>
+          <path d="M-1-4Q-9-20-6-30M1-7L3-32M3-4Q13-21 12-26" opacity=".55" stroke-width=".65"/>
+        </g>
+        <g id="bloom">
+          <use href="#petal" transform="rotate(25) scale(.96 1.03)"/>
+          <use href="#petal" transform="rotate(144) scale(.94 .92)"/>
+          <use href="#petal" transform="rotate(264) scale(1.04 .94)"/>
+          <use href="#petal" transform="rotate(85) scale(.96 .93)"/>
+          <use href="#petal" transform="rotate(207) scale(1.13 .97)"/>
+          <use href="#petal" transform="rotate(326) scale(1.09 .96)"/>
+          <path fill="#C56D25" d="M-7-3L-3-9L0-5L7-8L6 0L10 4L2 6L-2 13L-5 5L-10 2Z"/>
+          <path d="M5 3Q-2 3-7-12M5 3Q-1-2 0-14M5 3Q6-2 7-11" stroke="#FFF3B0" stroke-width="2"/>
+          <path d="M-10-14L-6-11M-2-16L1-14M6-11L9-14" stroke="#78422B" stroke-width="2.5"/>
+        </g>
+        <g id="bud" stroke="#52663E" stroke-width=".85">
+          <path fill="#E9BF56" d="M0 2Q-15-17-3-31L0-35Q12-22 0 2Z"/>
+          <path d="M0-1Q-2-15 0-29" stroke="#A17936"/>
+          <path fill="#869557" d="M0 3Q-8 0-9-19L-2-12Q0-8 6-18Q6-3 0 3Z"/>
+        </g>
+      </defs>
+      <g stroke="#435E49">
+        <path fill="#869461" d="M226 155Q178 81 217 7Q202 68 226 155Z"/>
+        <path fill="#647B50" d="M222 155Q162 105 102 118Q155 120 222 155Z"/>
+        <path fill="#A0A56B" d="M225 156Q175 79 123 81Q161 93 225 156Z"/>
+        <path d="M211 141Q170 92 137 86M221 142Q196 70 212 23M209 146Q157 118 119 118" stroke-width=".8"/>
+        <path d="M224 155Q192 65 151 58Q89 39 49 97M143 57L113 44M178 72L164 47M194 90L187 61" stroke-width="4.2"/>
+        <path d="M224 155Q192 65 151 58Q89 39 49 97M143 57L113 44M178 72L164 47M194 90L187 61" stroke="#9EAA63" stroke-width="2.2"/>
+        <path fill="#647B50" d="M96 57Q73 56 65 71Q88 72 96 57ZM141 55Q135 35 144 25Q150 41 141 55ZM169 65Q162 79 142 71Q153 65 169 65Z"/>
+      </g>
+      <use href="#bud" transform="translate(165 49) rotate(-17) scale(1.17)"/>
+      <use href="#bud" transform="translate(187 62) rotate(-9) scale(.92)"/>
+      <use href="#bloom" transform="translate(106 47) rotate(-26) scale(.86 .77)"/>
+      <use href="#bloom" transform="translate(52 92) rotate(-20) scale(1.1 1.02)"/>
+    </svg>
+  </header>
+  <div class="toolbar">
+    <div id="views" class="switch" role="group" aria-label="Choose a version" hidden>
+      <button type="button" aria-controls="excerpt" aria-pressed="false" data-view="original">Original</button>
+      <button type="button" aria-controls="excerpt" aria-pressed="true" data-view="marked">Marked</button>
+      <button type="button" aria-controls="excerpt" aria-pressed="false" data-view="clean">Clean</button>
+    </div>
+    <p class="guide" role="status" aria-atomic="true"><span id="version" class="print-version">Marked · </span><span id="guide">Three punctuation fixes and two optional notes in bold parentheses.</span></p>
+  </div>
+  <article id="excerpt" aria-label="Original fictional excerpt">
+    <p>If a woman’s spent forty years growing dahlias<span data-before="">,</span> you don’t send her off under a blanket of carnations. I’ve told our Len till I’m blue. He says the dead ain’t fussy.<strong> (I’d keep “ain’t” here. It lets Len’s voice slip into Dot’s.)</strong></p>
+    <p>At ten to six on Thursday, I watched him drive the van over the bridge. I’d just tipped the last bucket down the sink when the order printer gave its little cough.</p>
+    <p>“Leave it be<span data-before="">,</span> Dot<span data-before=".">,</span>” Len called through the letterbox. “It’ll keep.”<strong> (Len’s just driven off. Should his voice surprise us here, or might we hear the van pull up?)</strong></p>
+    <p>Friday, nine sharp. A coffin spray for Moss’s funeral parlour, two doors down from the shop. Forty stems of yellow freesia. No greenery, no blessed bow.</p>
+    <p>In the box marked <em>Name of deceased</em> was my full married name. Dorothy Jean Pym.</p>
+    <p>Well. They’d got the flowers right.</p>
+  </article>
+  <aside aria-labelledby="blurb">
+    <h2 class="label" id="blurb">Back-cover blurb</h2>
+    <p>By the time a death makes the local paper, Dot Pym has usually wired the wreath. Then an order comes in for a funeral nobody’s heard of. The undertaker’s two doors down. Dot’s never had so far to walk.</p>
+    <div class="keywords">
+      <h2>Genre keywords</h2>
+      <ul><li>Small-town mystery</li><li>Supernatural suspense</li><li>Dark humour</li></ul>
+    </div>
+  </aside>
+</main>
+<script>
+  'use strict';
+  const views = document.getElementById('views');
+  const buttons = Array.from(views.querySelectorAll('button'));
+  const edits = Array.from(document.querySelectorAll('#excerpt [data-before]'), node => ({
+    node, before: node.dataset.before, after: node.textContent
+  }));
+  const notes = document.querySelectorAll('#excerpt strong');
+  const descriptions = {
+    original: 'The invented draft, before the copyedit.',
+    marked: document.getElementById('guide').textContent,
+    clean: 'Only the three punctuation fixes. The wording is unchanged.'
+  };
+  function select(button) {
+    const view = button.dataset.view;
+    for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
+    for (const edit of edits) edit.node.textContent = view === 'original' ? edit.before : edit.after;
+    for (const note of notes) note.hidden = view !== 'marked';
+    document.getElementById('version').textContent = button.textContent + ' · ';
+    document.getElementById('guide').textContent = descriptions[view];
+  }
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => select(button));
+    button.addEventListener('keydown', event => {
+      const count = buttons.length;
+      const keys = { ArrowRight:(index+1)%count, ArrowLeft:(index+count-1)%count, Home:0, End:count-1 };
+      const next = buttons[keys[event.key]];
+      if (!next) return;
+      event.preventDefault();
+      next.focus();
+      select(next);
+    });
+  });
+  views.hidden = false;
+</script>
+</body>
+</html>
