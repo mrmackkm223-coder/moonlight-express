@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1c18">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Frond is a self-initiated botanical emblem study by Mack Morton. Compare a detailed fern with its small-size drawing.">
+  <title>Frond | Mack Morton</title>
+  <style>
+    :root {
+      --moss: #0d1c18;
+      --paper: #f3eedd;
+      --brass: #c5a06e;
+      --muted: #c1c7b9;
+      --line: #b5aa913d;
+      --book: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font: 1rem/1.5 system-ui, sans-serif;
+      color: var(--paper);
+      background: var(--moss);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, p { margin: 0; }
+    svg { display: block; fill: currentColor; }
+    .drawings { position: absolute; }
+    .wrap { width: min(88%, 71rem); margin-inline: auto; }
+
+    header, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+    }
+
+    header { padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
+    .name { color: var(--paper); font: 1.375rem/1.2 var(--book); }
+    header p + p, footer { font-size: .875rem; }
+    footer { padding-block: 1rem; }
+
+    main { flex: 1; display: flex; flex-direction: column; }
+    .hero {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      grid-template-rows: auto auto;
+      column-gap: clamp(2rem, 8vw, 8rem);
+      padding-block: clamp(2rem, 5vh, 4rem);
+      align-content: center;
+      align-items: center;
+    }
+
+    .intro { grid-area: 1 / 2; align-self: end; }
+    .category {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      color: var(--brass);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .category::before { content: ""; width: 2.2rem; height: 1px; background: currentColor; }
+
+    h1 {
+      font: italic 400 clamp(5rem, 10.4vw, 9.75rem)/1.06 var(--book);
+      letter-spacing: -.06em;
+      margin: .11em 0 .15em -.04em;
+    }
+
+    .intro p:last-child {
+      max-width: 22em;
+      font: clamp(1.15rem, 1.8vw, 1.55rem)/1.45 var(--book);
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .art {
+      grid-area: 1 / 1 / 3 / 2;
+      width: min(100%, 29rem);
+      width: min(100%, clamp(17rem, 50svh, 34rem));
+      justify-self: center;
+    }
+    .art svg { width: 100%; }
+    .compact { display: none; }
+    #small:checked ~ .art .compact { display: block; }
+    #small:checked ~ .art .primary { display: none; }
+
+    .switch {
+      grid-area: 2 / 2;
+      align-self: start;
+      display: flex;
+      gap: 1.8rem;
+      margin-top: 1.45rem;
+    }
+    .choice {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      min-height: 44px;
+      padding-block: .4rem;
+      cursor: pointer;
+      font-size: .9375rem;
+      color: var(--muted);
+    }
+    label::before {
+      content: "";
+      width: .75rem;
+      height: .75rem;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+    }
+    label:hover,
+    #full:checked ~ .switch [for="full"],
+    #small:checked ~ .switch [for="small"] { color: var(--paper); }
+    #full:checked ~ .switch [for="full"]::before,
+    #small:checked ~ .switch [for="small"]::before {
+      border-color: var(--brass);
+      background: var(--brass);
+      box-shadow: inset 0 0 0 2px var(--moss);
+    }
+    #full:focus-visible ~ .switch [for="full"],
+    #small:focus-visible ~ .switch [for="small"] {
+      outline: 2px solid var(--brass);
+      outline-offset: 4px;
+    }
+
+    .proof { background: var(--paper); color: var(--moss); }
+    .proof-inner {
+      display: grid;
+      grid-template-columns: auto 1fr minmax(17rem, 33%);
+      gap: clamp(1.2rem, 4vw, 4rem);
+      align-items: center;
+      padding-block: clamp(1.5rem, 4vh, 2.5rem);
+    }
+    .reverse { width: clamp(6.5rem, 10vw, 8rem); }
+    h2 { font: 400 clamp(1.625rem, 2.7vw, 2.25rem)/1.15 var(--book); letter-spacing: -.03em; }
+    .proof p { max-width: 41ch; margin-top: .5rem; color: #414b40; }
+
+    table {
+      border-left: 1px solid #c7c3ae;
+      padding-left: clamp(1rem, 3vw, 3rem);
+      border-spacing: 0;
+      font-size: .875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th { font-weight: 500; }
+    thead th { color: #6b5434; }
+    tbody th { text-align: left; }
+    td, th { padding: .35rem .25rem; }
+    td svg { margin-inline: auto; }
+
+    @media (max-width: 51rem) {
+      .proof-inner { grid-template-columns: auto 1fr; }
+      table { grid-column: 1 / -1; border: 0; border-top: 1px solid #c7c3ae; padding: .75rem 0 0; }
+      .hero { column-gap: 1.75rem; }
+      .switch { gap: 1.3rem; }
+    }
+
+    @media (max-width: 40rem) {
+      header { padding-block: 1rem; }
+      .name { font-size: 1.15rem; }
+      header p + p { font-size: .8125rem; text-align: right; }
+      .hero { display: flex; flex-direction: column; gap: 1.25rem; padding-block: 2rem 1.3rem; }
+      .art { order: -1; width: min(68vw, 17.5rem); }
+      .intro, .switch { text-align: center; align-self: center; }
+      .category { justify-content: center; font-size: .6875rem; }
+      .category::before { display: none; }
+      h1 { font-size: clamp(4.25rem, 17vw, 6rem); }
+      .switch { margin-top: -.75rem; gap: 1.6rem; }
+      .proof-inner { gap: 1.15rem; }
+      .proof p { font-size: .9375rem; }
+      .reverse { width: clamp(4rem, 20vw, 6.5rem); }
+      footer { flex-direction: column; gap: .35rem; text-align: center; }
+    }
+
+    @media (forced-colors: active) {
+      #full:checked ~ .switch [for="full"],
+      #small:checked ~ .switch [for="small"] { text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="drawings" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="fern" fill-rule="evenodd">
+      <path d="M55 528 C97 500 111 450 101 400 C37 349 5 301 16 223 C31 281 78 298 96 365 C87 287 -4 224 69 94 C48 146 87 195 79 276 C95 203 55 93 183 29 C136 72 148 138 97 201 C158 152 133 16 317 27 C264 36 235 91 148 130 C242 111 310 -38 450 109 C398 82 344 115 267 86 C358 135 469 58 477 245 C448 186 415 183 382 146 C481 286 348 408 249 336 C190 294 214 148 291 150 C346 151 370 224 303 273 C329 224 302 177 260 208 C222 236 250 313 311 303 C362 295 402 246 386 188 C370 130 298 94 238 115 C142 149 85 236 120 340 C148 424 145 478 55 528Z M34 286 C45 302 65 313 80 366 C62 334 36 323 34 286Z M58 166 C56 200 61 225 72 260 C55 238 44 205 58 166Z M151 61 C109 96 116 153 97 180 C110 144 96 99 151 61Z M261 44 C208 65 184 85 161 115 C179 77 216 56 261 44Z M397 78 C349 60 318 67 277 79 C301 58 359 47 397 78Z M457 193 C441 154 422 138 380 124 C423 129 451 152 457 193Z M356 312 C358.21 312 360 313.79 360 316 C360 318.21 358.21 320 356 320 C353.79 320 352 318.21 352 316 C352 313.79 353.79 312 356 312Z M374 292 C377.87 292 381 295.13 381 299 C381 302.87 377.87 306 374 306 C370.13 306 367 302.87 367 299 C367 295.13 370.13 292 374 292Z M388 268 C392.97 268 397 272.03 397 277 C397 281.97 392.97 286 388 286 C383.03 286 379 281.97 379 277 C379 272.03 383.03 268 388 268Z"/>
+      <path d="M150 429 C165 373 85 294 161 202 C132 263 215 335 150 429Z"/>
+      <path d="M175 410 C226 316 125 225 243 143 C146 227 263 320 175 410Z"/>
+      <path d="M205 401 C226 373 227 341 218 319 C251 351 260 378 205 401Z"/>
+      <path d="M241 396 C259 384 263 365 256 354 C288 377 270 392 241 396Z"/>
+      <path d="M270 219 C289 210 314 247 276 277 C276 243 251 237 270 219Z"/>
+      <path d="M335 277 C367 237 367 203 339 161 C393 196 383 253 335 277Z"/>
+      </g>
+      <g id="fern-small" fill-rule="evenodd">
+      <path d="M45 529 C85 479 84 437 72 399 C20 343 1 266 26 157 C33 226 60 241 80 322 C84 217 42 66 219 29 C143 87 162 124 94 208 C178 176 202 5 378 55 C307 56 294 77 213 111 C323 101 456 26 475 225 C459 193 428 166 385 149 C496 295 356 400 253 341 C170 292 219 165 297 175 C344 181 350 231 291 269 C307 220 278 215 260 239 C236 271 272 322 324 305 C389 284 395 190 336 149 C277 108 183 141 141 209 C78 310 206 460 45 529Z"/>
+      <path d="M157 440 C184 356 105 285 182 197 C140 274 263 359 157 440Z"/>
+      <path d="M206 421 C234 405 244 381 238 354 C273 382 290 408 206 421Z"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="wrap">
+    <p class="name">Mack Morton</p>
+    <p>Self-initiated study</p>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="heading">
+      <div class="intro">
+        <p class="category">Botanical emblem</p>
+        <h1 id="heading">Frond</h1>
+        <p>The curl of a young fern, drawn at two scales.</p>
+      </div>
+      <input class="choice" id="full" type="radio" name="drawing" checked>
+      <input class="choice" id="small" type="radio" name="drawing">
+      <div class="switch">
+        <label for="full">Full detail</label>
+        <label for="small">Small size</label>
+      </div>
+      <div class="art">
+        <svg class="primary" role="img" aria-label="A curled fern with six fine veins and three dots along the inner bend" viewBox="-30 -2 540 540"><use href="#fern"/></svg>
+        <svg class="compact" role="img" aria-label="A simplified fern with an open curl and fewer leaflets" viewBox="-30 -2 540 540"><use href="#fern-small"/></svg>
+      </div>
+    </section>
+
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="proof-inner wrap">
+        <svg class="reverse" aria-hidden="true" viewBox="-30 -2 540 540"><use href="#fern-small"/></svg>
+        <div>
+          <h2 id="proof-title">At small sizes</h2>
+          <p>Six veins and three dots drop away. Wider gaps keep the curl open and the leaflets distinct.</p>
+        </div>
+        <table aria-label="Both drawings at 32 and 24 pixels">
+          <thead>
+            <tr><td></td><th scope="col">32 px</th><th scope="col">24 px</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Full detail</th>
+              <td><svg width="32" height="32" role="img" aria-label="Full detail at 32 pixels" viewBox="-30 -2 540 540"><use href="#fern"/></svg></td>
+              <td><svg width="24" height="24" role="img" aria-label="Full detail at 24 pixels" viewBox="-30 -2 540 540"><use href="#fern"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">Small size</th>
+              <td><svg width="32" height="32" role="img" aria-label="Small version at 32 pixels" viewBox="-30 -2 540 540"><use href="#fern-small"/></svg></td>
+              <td><svg width="24" height="24" role="img" aria-label="Small version at 24 pixels" viewBox="-30 -2 540 540"><use href="#fern-small"/></svg></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Made with AI-assisted SVG code.</p>
+    <p>Embroidery would need a stitch test.</p>
+  </footer>
+</body>
+</html>
