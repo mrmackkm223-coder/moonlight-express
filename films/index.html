@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf7ef">
+  <meta name="description" content="Two personal editing studies by Mack Morton. Watch How Toys Become Real and By Sun and Candlelight with English captions.">
+  <title>Two short films | Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf7ef;
+      --ink: #183a32;
+      --quiet: #55554b;
+      --rust: #8f4027;
+      --rule: #cec3ac;
+      --book: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    h1, h2, p { margin: 0; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100% - 2rem, 36rem);
+      margin-inline: auto;
+      padding-block: clamp(1.25rem, 5svh, 4.5rem) 1.5rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: clamp(1.25rem, 4svh, 3rem);
+    }
+
+    h1 {
+      font: 400 clamp(2.5rem, 5vw, 4.25rem)/1 var(--book);
+      letter-spacing: -.045em;
+    }
+
+    .rule {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .rule::after {
+      content: "";
+      display: block;
+      width: .45rem;
+      height: .45rem;
+      margin-left: auto;
+      background: var(--rust);
+      transform: translateY(-45%) rotate(45deg);
+    }
+
+    header p {
+      color: var(--rust);
+      font-size: .8125rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .films { display: grid; gap: 2rem; }
+    article { display: flex; flex-direction: column; min-width: 0; }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #171511;
+      box-shadow: 0 0 0 1px #36250821, 0 6px 20px #36250812;
+    }
+
+    .title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-block: 1rem .5rem;
+    }
+
+    h2 {
+      font: 400 clamp(1.375rem, 6.3vw, 2rem)/1.15 var(--book);
+      letter-spacing: -.028em;
+      text-wrap: balance;
+    }
+
+    em { color: var(--rust); }
+
+    time {
+      color: var(--quiet);
+      font-size: .875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    article p {
+      color: var(--quiet);
+      max-width: 48ch;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: var(--rust);
+      text-underline-offset: .25em;
+      text-decoration-thickness: .07em;
+    }
+
+    article > a {
+      align-self: flex-start;
+      margin-top: auto;
+      padding-block: .75rem;
+      font-size: .9375rem;
+      font-weight: 600;
+    }
+
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+
+    footer {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      color: var(--quiet);
+      font-size: .875rem;
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 36rem) {
+      header { display: block; }
+      header p { margin-top: .5rem; font-size: .75rem; }
+      .rule { display: none; }
+    }
+
+    @media (min-width: 52rem) {
+      main { width: min(92%, 74rem); }
+      .films { grid-template-columns: 4fr 3fr; gap: min(3.5vw, 3rem); }
+      h2 { font-size: clamp(1.5rem, 2.75vw, 2.25rem); }
+    }
+
+    @media (max-width: 51.99rem) and (orientation: landscape) and (max-height: 28rem) {
+      main { max-width: calc((100svh - 2rem) * 4 / 3); }
+      header { display: block; }
+      header p { margin-top: .5rem; }
+      .rule { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mack Morton</h1>
+      <span class="rule" aria-hidden="true"></span>
+      <p>Two personal editing studies</p>
+    </header>
+    <div class="films">
+      <article aria-labelledby="real">
+        <video width="1920" height="1080" controls playsinline preload="metadata"
+          poster="../real/poster.jpg" aria-labelledby="real" aria-describedby="real-note">
+          <source src="../real/film.mp4" type="video/mp4">
+          <track kind="captions" src="../real/real.en.vtt" srclang="en" label="English">
+          <p><a href="../real/film.mp4">Open How Toys Become Real as an MP4</a>
+            or <a href="../real/real.en.vtt">read the English captions</a>.</p>
+        </video>
+        <div class="title">
+          <h2 id="real">How Toys Become <em>Real</em></h2>
+          <time datetime="PT38S">0:38</time>
+        </div>
+        <p id="real-note">I left a second after “or bit by bit?” so we wait with the rabbit for the mother’s answer.</p>
+        <a href="../real/" aria-label="Details and credits for How Toys Become Real">Details and credits</a>
+      </article>
+      <article aria-labelledby="candlelight">
+        <video width="960" height="720" controls playsinline preload="metadata"
+          poster="../candlelight/poster.jpg" aria-labelledby="candlelight" aria-describedby="candlelight-note">
+          <source src="../candlelight/film.mp4" type="video/mp4">
+          <track kind="captions" src="../candlelight/candlelight.en.vtt" srclang="en" label="English">
+          <p><a href="../candlelight/film.mp4">Open By Sun and Candlelight as an MP4</a>
+            or <a href="../candlelight/candlelight.en.vtt">read the English captions</a>.</p>
+        </video>
+        <div class="title">
+          <h2 id="candlelight">By Sun and <em>Candlelight</em></h2>
+          <time datetime="PT36S">0:36</time>
+        </div>
+        <p id="candlelight-note">I set a silent 8mm wedding film to two readings of a poem, timing the reply to a wave.</p>
+        <a href="../candlelight/" aria-label="Details and credits for By Sun and Candlelight">Details and credits</a>
+      </article>
+    </div>
+    <footer>
+      <p>I used AI-assisted code for both edits and their original scores.</p>
+    </footer>
+  </main>
+  <script>
+    const films = document.querySelectorAll('video');
+    for (const film of films) {
+      film.addEventListener('play', () => {
+        if (film.paused) return;
+        for (const other of films) {
+          if (other !== film && !other.paused) other.pause();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
