@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf6ed">
+  <meta name="description" content="How Toys Become Real is a 38-second personal editing study by Mack Morton, drawn from two readings of The Velveteen Rabbit.">
+  <title>How Toys Become Real | Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf6ed;
+      --ink: #26382c;
+      --quiet: #625748;
+      --rust: #80351f;
+      --rule: #cfc1ab;
+      --book: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100% - 2rem, 64rem);
+      max-width: max(28rem, calc((100svh - 16rem) * 16 / 9));
+      margin-inline: auto;
+      padding-block: clamp(1.5rem, 4svh, 4rem) 2rem;
+    }
+
+    header { text-align: center; margin-bottom: 1.25rem; }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(1.8125rem, 8.3vw, min(7.5vh, 3.625rem))/1.08 var(--book);
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    h1 em { color: var(--rust); }
+
+    .byline {
+      margin: .45rem 0 0;
+      font-size: .9375rem;
+      color: var(--quiet);
+      text-wrap: balance;
+    }
+
+    .byline strong { font-weight: 600; color: var(--ink); }
+
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--ink);
+      outline: 1px solid #302b2326;
+      box-shadow: 0 6px 20px #4a331017;
+    }
+
+    #note {
+      margin: 1.125rem auto;
+      max-width: 42em;
+      text-align: center;
+      text-wrap: balance;
+      font: italic clamp(1.125rem, 2.2vw, 1.3125rem)/1.45 var(--book);
+    }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      padding-top: .35rem;
+      font-size: .9375rem;
+      color: var(--quiet);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 1.5rem;
+    }
+
+    a, summary {
+      color: var(--rust);
+      text-decoration-thickness: .07em;
+      text-underline-offset: .2em;
+    }
+
+    nav a, summary {
+      line-height: 1.5rem;
+      padding-block: .625rem;
+      font-weight: 600;
+    }
+
+    summary { cursor: pointer; width: fit-content; margin-inline: auto; }
+    details p { max-width: 43rem; margin: .65rem auto; }
+    a:hover, summary:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+
+    @media (min-width: 34rem) and (min-height: 23rem) {
+      nav { float: left; }
+      summary { margin-inline-end: 0; }
+      details p { clear: both; }
+    }
+
+    @media (max-height: 36rem) and (orientation: landscape) {
+      main {
+        max-width: max(20rem, calc((100svh - 7rem) * 16 / 9));
+        padding-block: .75rem;
+      }
+      header { margin-bottom: .75rem; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">How Toys Become <em>Real</em></h1>
+      <p class="byline">A personal editing study by <strong>Mack Morton</strong></p>
+    </header>
+    <video controls playsinline preload="metadata" poster="poster.jpg"
+      aria-labelledby="title" aria-describedby="note">
+      <source src="film.mp4" type="video/mp4">
+      <track kind="captions" src="real.en.vtt" srclang="en" label="English">
+      <p><a href="film.mp4">Open How Toys Become Real as an MP4</a>
+        or <a href="real.en.vtt">read the English captions</a>.</p>
+    </video>
+    <p id="note">A daughter asks, her mother answers, and a voice from another reading finishes the thought.</p>
+    <footer>
+      <nav aria-label="Film files">
+        <a href="film.mp4">Open MP4</a>
+        <a href="real.en.vtt" download>English captions (VTT)</a>
+      </nav>
+      <details>
+        <summary>Credits and sources</summary>
+        <p>Adapted from <a href="https://www.gutenberg.org/files/11757/11757-h/11757-h.htm"><cite>The Velveteen Rabbit</cite></a>
+          (1922) by Margery Williams, with <a href="https://archive.org/details/velveteenrabbito1900bian">illustrations by William Nicholson</a>.</p>
+        <p>The edit pairs the
+          <a href="https://librivox.org/the-velveteen-rabbit-duet-by-margery-williams/">duet by Barbara Bear and Mama Bear</a>
+          with <a href="https://librivox.org/the-velveteen-rabbit-by-margery-williams/">Marlo Dianne’s solo reading</a>, both from LibriVox.</p>
+        <p>The picture and sound were assembled with AI-assisted editing code.</p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>
