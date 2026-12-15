@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>Formula 1 cold opens · Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbfaf5;
+      --ink: #181c22;
+      --muted: #555951;
+      --line: #cccac0;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 100%/1.45 var(--sans);
+      -webkit-text-size-adjust: 100%;
+    }
+    main {
+      width: min(90%, 70rem);
+      margin: auto;
+      padding: clamp(1.25rem, 4vw, 3rem) 0 clamp(2rem, 5vw, 4rem);
+    }
+    h1, h2, h3, p, ol, ul { margin: 0; }
+    ol, ul { list-style: none; padding: 0; }
+    .byline, .event {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .35rem .75rem;
+    }
+    .byline {
+      padding-bottom: .85rem;
+      border-bottom: 2px solid var(--ink);
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    .name { display: inline-flex; align-items: center; gap: .7rem; }
+    .name::before {
+      content: "";
+      width: 1.6rem;
+      height: .85rem;
+      margin-left: .2rem;
+      transform: skew(-25deg);
+      background: repeating-linear-gradient(90deg, var(--ink) 0 24%, transparent 24% 38%);
+    }
+    .format, .event, h3 {
+      font: 600 .76rem/1.4 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .075em;
+    }
+    .format, .event time, h3, .disclosure { color: var(--muted); }
+    h1 {
+      margin: .43em 0 .17em;
+      font-size: clamp(2.75rem, 7.8vw, 5.75rem);
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+    h1 em { font: italic 400 1.03em/.99 var(--serif); letter-spacing: -.055em; }
+    .disclosure { font-size: 1rem; line-height: 1.5; }
+    .opens {
+      margin-top: clamp(1.55rem, 3.6vw, 2.75rem);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2.5rem, 6vw, 4.8rem);
+    }
+    article {
+      --accent: #00665e;
+      display: flex;
+      flex-direction: column;
+      border-top: .27rem solid var(--accent);
+      padding-top: .85rem;
+    }
+    article + article { --accent: #a23219; }
+    .event { color: var(--accent); }
+    h2 {
+      margin: .42em 0 .7em;
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -.047em;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+    .read { padding-bottom: 1.45rem; }
+    .read li {
+      display: grid;
+      grid-template-columns: 3.65rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+    .read li + li { margin-top: 1rem; }
+    .read time {
+      color: var(--accent);
+      font: 600 .84rem/1.4 var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .read p {
+      font: 400 clamp(1.2rem, 1.9vw, 1.42rem)/1.46 var(--serif);
+      text-wrap: pretty;
+    }
+    .read li:last-child p { font-style: italic; }
+    footer { margin-top: auto; border-top: 1px solid var(--line); padding-top: .9rem; }
+    footer ul { margin-top: .3rem; }
+    a {
+      display: inline-block;
+      padding: .41rem 0;
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: .22em;
+      font: 500 .98rem/1.45 var(--sans);
+    }
+    a::after { content: " ↗"; font-size: .86em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    @media (max-width: 58rem) {
+      main { max-width: 36rem; }
+      .opens { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+      h1 { font-size: clamp(2.75rem, 9.5vw, 3.65rem); }
+      a { padding-block: .7rem; }
+    }
+    @media (max-width: 32rem) {
+      h1 em { display: block; }
+      h1 { font-size: clamp(2.8rem, 13vw, 4rem); margin-bottom: .3em; }
+      .byline { font-size: .96rem; }
+      .format, .event { font-size: .71rem; }
+      .read li { grid-template-columns: 3.1rem minmax(0, 1fr); }
+      .read time { font-size: .77rem; }
+      .read p { font-size: 1.19rem; }
+    }
+    @media print {
+      @page { margin: 14mm; }
+      body { background: #fff; }
+      main { padding: 0; width: 100%; max-width: none; }
+      .opens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+      h1 { font-size: 36pt; }
+      h1 em { display: inline; }
+      h2 { font-size: 18pt; }
+      .read p { font-size: 12pt; }
+      .read li { grid-template-columns: 3rem minmax(0, 1fr); }
+      article { break-inside: avoid; }
+      a { padding-block: .2rem; font-size: 10pt; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="byline">
+      <span class="name">Mack Morton</span>
+      <span class="format">YouTube scripts</span>
+    </div>
+    <h1>Formula 1 <em>cold opens</em></h1>
+    <p class="disclosure">Two independent writing samples for long-form video. Research and writing were AI-assisted.</p>
+  </header>
+
+  <div class="opens">
+    <article aria-labelledby="sakhir">
+      <div class="event">
+        <span>01 / Sakhir Grand Prix</span>
+        <time datetime="2020-12-06">6 Dec 2020</time>
+      </div>
+      <h2 id="sakhir">The other Mercedes</h2>
+      <ol class="read" aria-label="Voiceover with estimated timings" role="list">
+        <li>
+          <time datetime="PT0S">0:00</time>
+          <p>Valtteri Bottas is waiting in the pits at Sakhir for two front tyres. They’ve already left.</p>
+        </li>
+        <li>
+          <time datetime="PT7S">0:07</time>
+          <p>They’re on the other Mercedes. George Russell came in leading the race. One lap later, he’ll have to come straight back.</p>
+        </li>
+        <li>
+          <time datetime="PT15S">0:15</time>
+          <p>Rewind to the moment the pit wall tells the crew George is coming in first. Their radios can play only one voice at a time. The people fetching his front tyres hear somebody else.</p>
+        </li>
+        <li>
+          <time datetime="PT30S">0:30</time>
+          <p>They hear George.</p>
+        </li>
+      </ol>
+      <footer>
+        <h3>Sources</h3>
+        <ul role="list">
+          <li><a href="https://www.formula1.com/en/latest/article/mercedes-handed-eur20-000-fine-for-russell-tyre-mix-up-in-sakhir-grand-prix.3PwKTGxftR3C8ACA5DcDKj" target="_blank" rel="noopener noreferrer">Formula 1 · The stewards’ findings</a></li>
+          <li><a href="https://www.youtube.com/watch?v=WG7TP1lARDM&amp;t=617s" target="_blank" rel="noopener noreferrer">Mercedes · James Allison’s debrief at 10:17</a></li>
+          <li><a href="https://www.formula1.com/en/latest/article/monday-morning-debrief-the-smoking-gun-that-cost-mercedes-and-russell-a-win.69mT5F9GNGoHSZUZzJNtVZ" target="_blank" rel="noopener noreferrer">Formula 1 · Andrew Shovlin on the radio call</a></li>
+        </ul>
+      </footer>
+    </article>
+
+    <article aria-labelledby="montreal">
+      <div class="event">
+        <span>02 / Montréal</span>
+        <time datetime="1995-06-11">11 Jun 1995</time>
+      </div>
+      <h2 id="montreal">The crowd knew first</h2>
+      <ol class="read" aria-label="Voiceover with estimated timings" role="list">
+        <li>
+          <time datetime="PT0S">0:00</time>
+          <p>The crowd in Montréal knows who’s leading the Canadian Grand Prix. The man in first place is still figuring it out.</p>
+        </li>
+        <li>
+          <time datetime="PT9S">0:09</time>
+          <p>Jean Alesi didn’t see Michael Schumacher pit with gearbox trouble. He looks for the man with his pit board. Nobody there. Then he spots the Ferrari flags going up.</p>
+        </li>
+        <li>
+          <time datetime="PT21S">0:21</time>
+          <p>Next lap, there’s the board. P one. On his thirty-first birthday, Alesi’s heading for his first win. And every time he brakes, a drop hits the inside of his visor.</p>
+        </li>
+        <li>
+          <time datetime="PT34S">0:34</time>
+          <p>Alesi’s crying.</p>
+        </li>
+      </ol>
+      <footer>
+        <h3>Sources</h3>
+        <ul role="list">
+          <li><a href="https://www.motorsportmagazine.com/articles/uncategorised/i-began-to-cry-inside-my-helmet-jean-alesi-recalls-his-only-f1-win-31-years-on/" target="_blank" rel="noopener noreferrer">Motor Sport · Alesi on the missing pit board</a></li>
+          <li><a href="https://www.formula1.com/en/latest/article/beyond-the-grid-legends-jean-alesi-looks-back-on-his-victory-at-the-1995-canadian-grand-prix.1KzvxcEZmlzxhGq7JCJRaM" target="_blank" rel="noopener noreferrer">Beyond The Grid · Jean Alesi with Tom Clarkson</a></li>
+          <li><a href="https://www.formula1.com/en/latest/article/do-you-remember-alesis-one-and-only-grand-prix-win-in-canada.3QowEmSCVJp6uGjIr6Vde2" target="_blank" rel="noopener noreferrer">Formula 1 · The visor and the finish</a></li>
+        </ul>
+      </footer>
+    </article>
+  </div>
+</main>
+</body>
+</html>
