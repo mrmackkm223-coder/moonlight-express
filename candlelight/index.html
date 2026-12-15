@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#191613">
+  <meta name="description" content="By Sun and Candlelight is a 36-second archive wedding study by Mack Morton, pairing silent 8mm footage with two readings of Sonnet 43.">
+  <title>By Sun and Candlelight | Mack Morton</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ground: #191613;
+      --light: #f6ead8;
+      --quiet: #c9beaf;
+      --gold: #e1b581;
+      --line: #57493c;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--light);
+      background: var(--ground);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      width: min(100% - 2rem, 60rem);
+      max-width: max(24rem, calc((100svh - 15rem) * 4 / 3));
+      margin-inline: auto;
+      padding-block: clamp(1.25rem, 3.5svh, 3.5rem) 1.25rem;
+    }
+
+    header { text-align: center; margin-bottom: 1.15rem; }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(1.75rem, 8.55vw, min(6vh, 3.5rem))/1.1 var(--serif);
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    h1 em { color: var(--gold); }
+
+    #format {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: .65rem 0 0;
+      color: var(--quiet);
+      font-size: .8125rem;
+      letter-spacing: .055em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #format::before, #format::after {
+      content: "";
+      width: 3rem;
+      height: 1px;
+      background: var(--line);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      background: #080706;
+      outline: 1px solid #f6ead830;
+      box-shadow: 0 8px 28px #07050452;
+    }
+
+    #edit {
+      margin: 1rem auto;
+      text-align: center;
+      color: var(--quiet);
+      font: clamp(1.0625rem, 2vw, 1.1875rem)/1.45 var(--serif);
+      text-wrap: balance;
+    }
+
+    #edit strong { font-weight: 400; color: var(--light); white-space: nowrap; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--quiet);
+      font-size: .9375rem;
+    }
+
+    nav { float: left; display: flex; gap: clamp(1rem, 4vw, 1.6rem); }
+    a, summary {
+      color: var(--gold);
+      text-underline-offset: .22em;
+      text-decoration-thickness: .07em;
+    }
+
+    nav a, summary { padding-block: .75rem; font-weight: 500; }
+    summary { cursor: pointer; width: fit-content; margin-inline-start: auto; }
+    details p { clear: both; margin: .5rem 0; }
+    a:hover, summary:hover { color: var(--light); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    @media (max-width: 22rem) {
+      footer { font-size: .875rem; }
+      #format { gap: .5rem; }
+      #format::before, #format::after { width: 1.5rem; }
+    }
+
+    @media (orientation: landscape) and (max-height: 32rem) {
+      main { max-width: calc((100svh - 1.5rem) * 4 / 3); padding-block: .75rem; }
+      video { order: -1; }
+      header { margin: 1rem 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">By Sun <em>and</em> Candlelight</h1>
+      <p id="format"><span>8mm wedding study · <time datetime="PT36S">0:36</time></span></p>
+    </header>
+    <video controls playsinline preload="metadata" poster="poster.jpg"
+      aria-labelledby="title" aria-describedby="format edit">
+      <source src="film.mp4" type="video/mp4">
+      <track kind="captions" src="candlelight.en.vtt" srclang="en" label="English">
+      <p><a href="film.mp4">Open By Sun and Candlelight as an MP4</a>
+        or <a href="candlelight.en.vtt">read the English captions</a>.</p>
+    </video>
+    <p id="edit"><strong>Mack Morton’s</strong> independent edit of a silent 1960s wedding film.</p>
+    <footer>
+      <nav aria-label="Film files">
+        <a href="film.mp4">Open MP4</a>
+        <a href="candlelight.en.vtt" download>Captions</a>
+      </nav>
+      <details>
+        <summary>Credits</summary>
+        <p>The Internet Archive lists the <a href="https://archive.org/details/2_20220720">original 8mm home movie</a>
+          (<a href="https://archive.org/metadata/2_20220720">2.mp4 metadata</a>) under
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+        <p>The voices come from two LibriVox recordings of Sonnet 43 from Elizabeth Barrett Browning’s
+          <cite>Sonnets from the Portuguese</cite>, read by
+          <a href="https://librivox.org/sonnets-from-the-portuguese-version-3-by-elizabeth-barrett-browning/">Newgatenovelist</a> and
+          <a href="https://librivox.org/sonnets-from-the-portuguese-by-elizabeth-barrett-browning/">Sam Stinson</a>.</p>
+        <p>The edit and original score were made with AI-assisted code.</p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>
