@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0c1e2c">
+  <meta name="description" content="One paper boat and a last night at the lighthouse. A short interactive story by Mack Morton.">
+  <title>Lamplight · Mack Morton</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./letter.js"></script>
+</head>
+<body data-scene="watch">
+  <main>
+    <div class="cover">
+      <h1>Lamp<i>light</i></h1>
+      <svg id="harbour" viewBox="0 0 900 800" role="img" aria-labelledby="view-title"
+           xmlns="http://www.w3.org/2000/svg">
+        <title id="view-title">A glowing paper boat floats between a bakery and a boatyard beneath the lighthouse.</title>
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#0c1e2c"/>
+            <stop offset=".42" stop-color="#1b4056"/>
+            <stop offset=".63" stop-color="#477b87"/>
+            <stop offset=".79" stop-color="#e58f74"/>
+            <stop offset="1" stop-color="#ffc87a"/>
+          </linearGradient>
+          <linearGradient id="water" x2="0" y2="1">
+            <stop stop-color="#d69567"/><stop offset=".12" stop-color="#4a8288"/>
+            <stop offset=".44" stop-color="#155365"/><stop offset=".8" stop-color="#0d3346"/>
+            <stop offset="1" stop-color="#0c1e2c"/>
+          </linearGradient>
+          <linearGradient id="beam">
+            <stop stop-color="#ffcd79" stop-opacity="0"/>
+            <stop offset=".7" stop-color="#ffe7a8" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#fff196" stop-opacity=".9"/>
+          </linearGradient>
+          <linearGradient id="stone">
+            <stop stop-color="#ffe4a2"/><stop offset=".31" stop-color="#efa96a"/>
+            <stop offset=".32" stop-color="#bc6f54"/><stop offset=".53" stop-color="#ba664e"/>
+            <stop offset=".54" stop-color="#4f4752"/><stop offset="1" stop-color="#273448"/>
+          </linearGradient>
+          <linearGradient id="paper" x2=".2" y2="1">
+            <stop stop-color="#fffbd0"/><stop offset=".6" stop-color="#ffd672"/>
+            <stop offset="1" stop-color="#ee8c3b"/>
+          </linearGradient>
+          <radialGradient id="light">
+            <stop stop-color="#fff8ba"/>
+            <stop offset=".23" stop-color="#ffcd64" stop-opacity=".8"/>
+            <stop offset=".58" stop-color="#ff9d3f" stop-opacity=".3"/>
+            <stop offset="1" stop-color="#ff8034" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="halo">
+            <stop stop-color="#ffdc9b" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#fff3bc" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="slates" width="18" height="10" patternUnits="userSpaceOnUse">
+            <path fill="#6c9193" opacity=".42" d="M0 1h8l-2 2H0zM9 6h9l-2 2H6z"/>
+          </pattern>
+          <pattern id="timber" width="9" height="8" patternUnits="userSpaceOnUse">
+            <path stroke="#172534" stroke-width="2" opacity=".48" d="M1 0v8"/>
+          </pattern>
+          <path id="star" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12" fill="#ffe6a1"/>
+          <path id="pine" fill="currentColor" d="M0-101L-8-76L-4-78L-13-58L-6-62L-18-39L-10-42L-22-15L-5-19L-3 0H3L4-19L21-14L10-44L17-38L7-65L13-55L4-82L8-78Z"/>
+          <g id="pane">
+            <rect x="-7" y="-9" width="14" height="20" fill="#102332"/>
+            <rect x="-6" y="-8" width="12" height="16" fill="currentColor"/>
+            <path stroke="#4e3c36" stroke-width="1.5" d="M0-9V9M-6-2H6"/>
+          </g>
+          <g id="house">
+            <path fill="#344655" d="M0 0V-39L25-61H71V0Z"/>
+            <path fill="#b1644c" d="M0 0V-39L22-61L43-39V0Z"/>
+            <path fill="#172e40" d="M-5-36L21-65H65L85-36H42L21-58L1-36Z"/>
+            <path fill="url(#slates)" d="M28-62H64L81-39H46Z"/>
+            <path fill="#dd9362" d="M39-56V-75H48V-56M-4-35L21-65H64L22-62Z"/>
+            <path fill="#253244" d="M42-56V-75H48V-56"/>
+            <use href="#pane" x="14" y="-22" color="#ffc267"/>
+            <use href="#pane" x="59" y="-22" color="#de8054"/>
+            <path fill="#382e39" d="M27-28H39V0H27Z"/>
+          </g>
+          <g id="post">
+            <path fill="#091d2b" d="M-6 0L-7-50L6-52L5 0Z"/>
+            <path fill="#ab7352" d="M-7-50L4-53L7-50L-4-49L-5-26Z"/>
+            <path stroke="#7a6655" stroke-width="3" d="M-8-44L8-42M-8-38L7-36"/>
+          </g>
+          <g id="lamp">
+            <circle r="34" fill="url(#light)"/>
+            <path fill="#201e2b" d="M-8-8L-2-14V-17H2V-14L8-8Z"/>
+            <path fill="#ffda6c" d="M-6-7H6L4 8H-4Z"/>
+            <path fill="#fff9bd" d="M-4-6H2L1 5H-2Z"/>
+            <path stroke="#372634" stroke-width="4" d="M-6 9H6"/>
+          </g>
+          <g id="wheat" stroke="#7b4927" fill="none" stroke-width="2" stroke-linecap="round">
+            <path d="M0 11V-10M0 5Q-5 4-6-1M0 5Q4 4 6-2M0-1Q-5-3-5-7M0-1Q4-3 5-8"/>
+          </g>
+        </defs>
+
+        <!-- Night sky, clouds and the far shore -->
+        <rect width="900" height="486" fill="url(#sky)"/>
+        <g id="stars" fill="#ffebba"></g>
+        <circle cx="526" cy="131" r="145" fill="url(#halo)"/>
+        <path fill="#ffebaf" d="M545 70A64 64 0 1 0 584 156A58 58 0 0 1 545 70"/>
+        <path fill="#fbbe74" opacity=".85" d="M471 98Q460 189 558 185A64 64 0 0 1 471 98"/>
+        <g class="glints">
+          <use href="#star" transform="translate(566 108) scale(1.2)"/>
+          <use href="#star" x="622" y="62"/>
+          <use href="#star" x="428" y="182"/>
+          <use href="#star" transform="translate(805 90) scale(1.4)"/>
+          <use href="#star" x="102" y="247"/>
+          <use href="#star" x="359" y="222"/>
+          <use href="#star" x="81" y="39"/>
+          <use href="#star" x="257" y="176"/>
+        </g>
+        <path fill="#6b9199" opacity=".42" d="M900 131L854 136Q831 112 799 144Q767 137 751 153L614 163L900 162ZM0 244L44 240Q62 214 95 229Q123 196 183 224L269 231L160 234L81 249L0 254Z"/>
+        <path fill="#e49a85" d="M0 289L34 272L95 279L185 268Q210 246 238 266L367 267L306 278L227 276L132 301L0 309ZM447 334L536 324Q575 304 604 317Q646 284 687 321L740 337Z"/>
+        <path fill="#ffc486" opacity=".83" d="M0 315L216 288L147 302L285 301L209 311L0 326ZM327 354L478 338L570 345L522 348L582 355ZM900 215L812 222L860 207L900 205Z"/>
+        <path fill="#a76e69" d="M0 402L192 343L277 384L340 377L387 399L434 391L472 404L512 397L574 369L692 391L794 333L900 293V474H0Z"/>
+        <path fill="#ffca7e" d="M278 388L348 380L381 399L423 394L358 404ZM470 407L569 366L653 384L575 374Z"/>
+        <path fill="#4f626f" d="M0 419L150 351L230 371L311 404L357 405L416 428L462 431L477 447L532 420L600 411L643 406L765 321L900 300V479H0Z"/>
+        <path fill="#285365" d="M0 362L41 314L177 374L239 380L310 421L384 448L404 465L287 467L0 471ZM444 469L496 448L573 436L674 373L714 370L827 308L900 319V476Z"/>
+        <g id="far-lights" fill="#ffcf76"></g>
+        <g fill="none" stroke="#162d40" stroke-linecap="round" stroke-width="4">
+          <path d="M352 307Q373 311 380 325Q386 309 403 305M402 334Q413 334 419 343Q426 333 438 334"/>
+          <path stroke-width="2.5" d="M316 342Q324 342 330 348Q334 339 343 338M456 312Q465 312 470 318Q475 309 484 310"/>
+        </g>
+
+        <!-- The channel and broken ribbons of reflected light -->
+        <rect y="469" width="900" height="331" fill="url(#water)"/>
+        <path fill="#275b6b" d="M0 477H226L363 492L264 499L335 503L255 515L332 525L164 547L0 533ZM900 465H599L500 490L647 495L561 519L651 525L556 542L605 548L900 551Z"/>
+        <path fill="#112e41" d="M0 511H195L309 539L156 545L278 557L109 570L317 586L217 591L266 601L167 618L0 612ZM900 510L701 528L557 566L646 574L586 583L761 595L614 615L751 631L682 651L900 666Z"/>
+        <g id="ripples"></g>
+        <g id="gold" fill="#ffc26b"></g>
+
+        <!-- Lantern tower and keeper’s cottage on the headland -->
+        <path class="ray" fill="url(#beam)" d="M716 180L127 226V358L716 201Z"/>
+        <path fill="#5b4d50" d="M535 464L568 427L597 414L622 370L652 354L683 334L744 326L771 347L874 325L900 297V475H535Z"/>
+        <path fill="#d88351" d="M550 463L576 423L598 414L625 369L676 339L659 369L628 392L606 437L615 411L581 439Z"/>
+        <path fill="#163341" d="M516 479L565 449L585 431L557 461L611 435L629 395L646 383L635 410L681 361L726 362L740 339L789 350L900 318V499Z"/>
+        <path fill="#0d2331" d="M545 467L581 451L644 433L681 395L699 382L668 435L737 416L763 368L803 370L860 320L900 306V499L532 483Z"/>
+        <path fill="#a45f41" d="M621 379L640 354L716 326L760 337L753 346L699 343Z"/>
+        <path fill="#de9760" d="M558 446L571 431L602 421L624 391L589 436ZM635 367L655 349L687 342L670 352Z"/>
+        <g id="tower">
+          <path fill="#0c2233" d="M675 352L688 211H740L754 343Z"/>
+          <path fill="url(#stone)" d="M680 342L692 215H736L750 339Z"/>
+          <path fill="#ae3d34" d="M688 257L741 241L745 279L684 298Z"/>
+          <path fill="#6b3136" d="M715 249L741 241L745 279L715 288Z"/>
+          <path fill="#f37542" d="M688 257L696 255L693 296L684 298Z"/>
+          <path fill="#ffd788" d="M693 217L695 219L684 338H680Z"/>
+          <path fill="#1b2530" d="M694 339V324Q700 310 707 324V339ZM699 239V228Q703 222 707 228V239ZM701 291V280Q705 275 709 280V291Z"/>
+          <path stroke="#ffcb75" stroke-width="3" d="M703 228V236M705 280V288M699 328V338"/>
+          <path stroke="#cb855e" stroke-width="2" d="M690 309H699M694 314H702M697 242H702M694 246H699M709 303H715M689 302H693"/>
+          <path fill="#172333" d="M677 202H750L736 220H691ZM690 207V165H737V207Z"/>
+          <path fill="#fbb647" d="M693 167H733V202H693Z"/>
+          <circle cx="710" cy="185" r="79" fill="url(#light)"/>
+          <circle cx="710" cy="185" r="35" fill="url(#light)"/>
+          <path fill="#fffcc1" d="M696 169H721V199H696Z"/>
+          <path stroke="#402c30" stroke-width="3" d="M703 165V202M721 165V202M732 165V202"/>
+          <path fill="#193043" d="M681 165L710 139L714 126L718 139L745 165Z"/>
+          <path fill="#de6c3c" d="M681 165L712 137L710 146L693 164Z"/>
+          <path stroke="#172332" stroke-width="3.5" d="M714 137V88M679 204V187H688M682 195H689M739 187H748V204M739 195H747M673 205H755"/>
+          <path fill="#f57847" d="M715 90Q736 78 766 96L748 98L758 108Q734 97 715 105Z"/>
+          <path stroke="#ffbd5a" stroke-width="2" d="M715 90Q736 78 766 96M682 205H735M683 164H731"/>
+          <circle cx="714" cy="85" r="4" fill="#ffce63"/>
+        </g>
+        <use href="#house" transform="translate(734 345) scale(.78 .86)"/>
+        <g color="#102534">
+          <use href="#pine" transform="translate(831 369) scale(1.5 1.64)"/>
+          <use href="#pine" transform="translate(871 356) scale(1.6 1.99)"/>
+          <use href="#pine" transform="translate(896 367) scale(1.8 2.48)"/>
+          <use href="#pine" transform="translate(644 390) scale(.46 .69)"/>
+          <use href="#pine" transform="translate(608 417) scale(.43 .56)"/>
+        </g>
+        <path fill="none" stroke="#996341" stroke-width="4" d="M720 343Q792 355 749 373L685 398L674 413"/>
+        <circle cx="763" cy="354" r="3" fill="#ffcc6c"/>
+        <circle cx="746" cy="375" r="3" fill="#ffcc6c"/>
+        <circle cx="690" cy="396" r="3" fill="#ffcc6c"/>
+
+        <!-- The hillside terraces and the baker’s quay -->
+        <g color="#173140">
+          <use href="#pine" transform="translate(12 369) scale(1.32 1.66)"/>
+          <use href="#pine" transform="translate(49 391) scale(1.18 1.25)"/>
+          <use href="#pine" transform="translate(81 370) scale(.6 .89)"/>
+          <use href="#pine" transform="translate(177 380) scale(.58 .77)"/>
+          <use href="#pine" transform="translate(199 393) scale(.74 .85)"/>
+          <use href="#pine" transform="translate(305 446) scale(.6 .8)"/>
+        </g>
+        <path fill="#132b3a" d="M0 334L193 392L232 388L285 430L370 468L390 483L0 510Z"/>
+        <use href="#house" transform="translate(49 369) scale(.89 .95)"/>
+        <use href="#house" transform="translate(132 387) scale(.76 .82)"/>
+        <use href="#house" transform="translate(217 407) scale(.64 .81)"/>
+        <use href="#house" transform="translate(272 446) scale(.67 .67)"/>
+        <use href="#house" transform="translate(305 473) scale(.6 .57)"/>
+        <use href="#house" transform="translate(-27 430) scale(1.2 1.23)"/>
+        <use href="#house" transform="translate(60 434) scale(1.03 1.09)"/>
+        <use href="#house" transform="translate(222 472) scale(.94 .9)"/>
+        <path fill="#0a2131" d="M0 418L127 444L214 458L305 482L365 482L377 491L276 500L260 510L134 521H0Z"/>
+        <path fill="#bb7c56" d="M0 489L262 475L292 485L105 491L0 503Z"/>
+        <g id="oven">
+          <path fill="#d28754" d="M110 486V410L168 363L240 397L244 482Z"/>
+          <path fill="#794043" d="M110 486V411L157 359L197 407V482Z"/>
+          <path fill="#1b2f3c" d="M96 411L156 351L218 348L258 404L193 409L156 364L105 416Z"/>
+          <path fill="url(#slates)" d="M164 356L216 352L250 401L199 404Z"/>
+          <path fill="#ffb563" d="M96 411L156 351L218 348L157 356L112 404ZM196 410L246 406L246 409Z"/>
+          <path fill="#1b2d39" d="M188 358V319H205V376Z"/>
+          <path fill="#cc704d" d="M200 319H205V371L200 366ZM185 316L209 315V320H185Z"/>
+          <path fill="#f2ae87" opacity=".55" d="M195 315Q178 301 197 289Q234 272 219 254Q263 281 203 301Q196 305 202 314Z"/>
+          <g class="bakery-light">
+            <ellipse cx="167" cy="430" rx="152" ry="132" fill="url(#light)"/>
+            <use href="#star" transform="translate(179 275) scale(2.4)"/>
+            <use href="#star" x="157" y="301"/>
+            <use href="#star" x="218" y="294"/>
+          </g>
+          <path fill="#422f33" d="M120 485V447Q120 426 133 426H169Q185 426 185 447V482Z"/>
+          <path fill="#ffbf56" d="M124 466V443Q124 433 134 433H170Q181 433 181 443V464Z"/>
+          <path stroke="#9d5034" stroke-width="3" d="M143 436V465M161 436V465"/>
+          <path fill="#fff0b3" d="M128 440H139V456H128ZM147 440H157V456H147ZM165 440H177V455H165Z"/>
+          <path fill="#e07745" d="M125 460Q132 452 140 460Q148 450 158 460Q168 450 178 460V463H125Z"/>
+          <path fill="#f4bb75" d="M115 417L186 412L197 437L103 442Z"/>
+          <path fill="#c54232" d="M115 417L126 416L119 441L103 442ZM136 415L148 415L145 440L131 440ZM158 414L168 413L171 438L158 439ZM177 413L186 412L197 437H184Z"/>
+          <circle cx="156" cy="394" r="13" fill="#efb464" stroke="#442532" stroke-width="3"/>
+          <use href="#wheat" x="156" y="394"/>
+          <path fill="#43313b" d="M207 482V436Q218 416 230 436V482Z"/>
+          <path fill="#ffbe62" d="M211 459V437Q218 424 226 437V459Z"/>
+          <path fill="#fff1ab" d="M213 455V438Q218 428 222 437V455Z"/>
+        </g>
+        <path fill="#0e202d" d="M0 491L228 479L302 480L303 489L0 506Z"/>
+        <use href="#post" x="90" y="520"/>
+        <use href="#post" x="248" y="515"/>
+        <use href="#post" x="293" y="509"/>
+        <path stroke="#101e2c" stroke-width="5" d="M273 480V420H255"/>
+        <use href="#lamp" x="257" y="437"/>
+        <path stroke="#d29650" stroke-width="2" d="M120 488L238 483M252 482H302"/>
+        <path fill="#081e2c" d="M0 472L62 500L61 523L148 527L115 538L0 555Z"/>
+
+        <!-- The slipway, a half-finished dinghy and a string of lights -->
+        <path fill="#102536" d="M627 499L727 443L883 388L900 395V538L823 554L760 530L674 518Z"/>
+        <path fill="#70424a" d="M709 505V427L761 382L869 412V514Z"/>
+        <path fill="#ba6344" d="M710 496V429L762 388L810 426V499Z"/>
+        <path fill="url(#timber)" d="M709 505V427L761 382L869 412V514Z"/>
+        <path fill="#152f40" d="M693 427L760 366L838 370L894 434L807 430L760 382L696 436Z"/>
+        <path fill="url(#slates)" d="M767 371L833 375L883 429L813 424Z"/>
+        <path fill="#ed9c56" d="M693 427L760 366L838 370L760 372L708 421ZM761 378L805 419L799 419Z"/>
+        <g class="yard-light">
+          <ellipse cx="752" cy="457" rx="163" ry="142" fill="url(#light)"/>
+          <use href="#star" transform="translate(817 339) scale(2.3)"/>
+          <use href="#star" x="788" y="319"/>
+          <use href="#star" x="836" y="298"/>
+        </g>
+        <use href="#pane" transform="translate(758 411) scale(1.12)" color="#ffca6c"/>
+        <use href="#pane" transform="translate(836 464) scale(1.58)" color="#ffac56"/>
+        <path fill="#19212d" d="M722 499V436H796V505Z"/>
+        <path fill="#ffb94f" d="M729 487V441H788V489Z"/>
+        <path fill="#ee6c38" d="M729 486V446L761 467L789 454V489Z"/>
+        <path fill="#142132" d="M716 464Q755 474 790 462L778 483L733 481ZM747 480L743 498H735L740 480ZM769 476L777 504H769L761 479Z"/>
+        <path stroke="#ffdf81" stroke-width="3" d="M714 462Q759 472 793 460"/>
+        <path fill="#0b1e2e" d="M590 489L900 499V526L590 500Z"/>
+        <path stroke="#ac7149" stroke-width="4" d="M592 488L900 498"/>
+        <use href="#post" x="613" y="520"/>
+        <use href="#post" x="679" y="526"/>
+        <use href="#post" x="738" y="537"/>
+        <use href="#post" x="860" y="541"/>
+        <path fill="none" stroke="#182432" stroke-width="4" d="M630 488V403Q670 449 726 420M602 488V429H587"/>
+        <use href="#lamp" x="588" y="446"/>
+        <g fill="#ffca67">
+          <circle cx="643" cy="419" r="4"/><circle cx="662" cy="429" r="4"/>
+          <circle cx="684" cy="433" r="4"/><circle cx="707" cy="432" r="4"/>
+        </g>
+
+        <!-- A foreground of wet rocks, ropes and reeds -->
+        <path fill="#091b29" d="M0 615L42 617L54 632L95 646L106 667L143 679L125 687L0 706ZM900 603L858 615L839 655L763 675L747 695L700 711L900 731Z"/>
+        <path fill="#235065" d="M0 614L42 613L57 632L43 631L34 622ZM56 634L96 645L107 665L91 651ZM846 660L874 653L857 663L798 676L770 689L767 680Z"/>
+        <path fill="none" stroke="#091d2a" stroke-width="7" d="M53 644Q57 577 38 533M60 642Q75 563 115 550M31 641Q24 594 0 582M846 681Q826 633 803 621M851 663Q845 629 853 582"/>
+        <path fill="#102734" d="M70 596Q59 538 27 523Q39 567 70 596ZM70 597Q77 558 123 548Q112 579 70 597ZM848 632Q833 598 800 590Q804 613 848 632ZM842 612Q833 589 864 557Q867 597 842 612Z"/>
+        <path fill="#cf7842" d="M80 581Q93 556 122 548Q94 563 80 581ZM843 603L864 557L854 593Z"/>
+        <g fill="none" stroke-linecap="round">
+          <path stroke="#092334" stroke-width="8" d="M734 629Q858 668 900 570M0 561Q50 677 141 654"/>
+          <path stroke="#446169" stroke-width="2" d="M734 626Q858 665 900 567M0 558Q50 674 141 651"/>
+        </g>
+        <use href="#post" transform="translate(742 693) scale(2.2 2.4)"/>
+        <use href="#post" transform="translate(142 680) scale(2.1 1.85)"/>
+        <path fill="#0c1e2c" d="M0 673L59 686L83 671L167 694L209 722L126 724L227 749L279 791L527 798L696 781L766 746L819 744L770 730L900 676V800H0Z"/>
+        <path fill="#274554" d="M47 686L83 669L168 694L113 692L84 680ZM798 746L776 731L900 682L870 705L836 718Z"/>
+
+        <!-- Reflected trail, the folded letter and the gift on its return -->
+        <g class="route" fill="none" stroke="#ffd981" stroke-linecap="round" stroke-dasharray="2 16" stroke-width="4">
+          <path class="bakery-light" d="M268 506C454 541 248 575 358 646"/>
+          <path class="yard-light" d="M628 522C470 548 633 595 539 646"/>
+        </g>
+        <g id="voyage">
+          <ellipse cx="450" cy="650" rx="199" ry="92" fill="url(#light)" opacity=".5"/>
+          <g fill="#ffcf69" class="wake">
+            <path d="M288 667L426 659L565 663L599 667L476 666L508 672L365 674L420 667Z"/>
+            <path d="M338 688L460 681L544 688L453 689L426 693ZM405 707L488 702L460 710ZM428 725L469 721L457 727Z"/>
+          </g>
+          <g id="boat">
+            <ellipse cx="450" cy="606" rx="193" ry="145" fill="url(#light)" opacity=".6"/>
+            <path fill="#b95a32" d="M310 588L448 568L588 593L452 652Z"/>
+            <path fill="#ffdd80" d="M313 588L448 568L584 592L444 574Z"/>
+            <path class="fold" fill="url(#paper)" d="M376 618L446 519L528 627Z"/>
+            <path class="fold" fill="#e8853e" d="M446 519L452 628L515 611Z"/>
+            <path class="fold" fill="#fff4a6" d="M386 610L446 519L405 595Z"/>
+
+            <g id="heel" class="gift">
+              <path fill="#be5731" stroke="#ffcc66" stroke-width="5" d="M369 605Q343 552 390 528Q438 503 508 530Q554 549 534 607L446 645Z"/>
+              <path fill="#e98b3b" d="M374 598Q354 552 399 533Q455 514 500 535Q538 551 524 595L436 623Z"/>
+              <path fill="#ffe4a0" d="M369 570Q381 533 421 529Q391 542 390 568ZM417 565Q429 530 461 527Q439 542 436 563ZM467 565Q476 539 499 537Q482 552 486 567Z"/>
+              <path fill="#ffec9f" stroke="#f2ac4d" stroke-width="4" d="M422 570L466 561L483 578L434 591Z"/>
+            </g>
+            <g id="recipe" class="gift" transform="rotate(-11 446 552)">
+              <path fill="#b86b33" d="M384 495H512V631H384Z"/>
+              <path fill="#ffe8ae" d="M379 489H492L506 505V626H379Z"/>
+              <path fill="#edb760" d="M492 489V506H506Z"/>
+              <use href="#wheat" transform="translate(445 511) scale(1.3)"/>
+              <path fill="none" stroke="#9c5e40" stroke-width="4" stroke-linecap="round" d="M397 540Q407 530 411 539L431 536L453 541L483 538M397 553L409 550L415 555L447 551L484 553M397 565L408 563L428 566L462 564M396 578L434 580L465 578L488 580"/>
+              <ellipse cx="485" cy="564" rx="11" ry="17" fill="#fffae0" opacity=".85"/>
+            </g>
+            <g id="arthur" class="gift">
+              <path fill="#d55c32" d="M445 480L489 500H445Z"/>
+              <path fill="#fff2bb" d="M442 492L371 564H442Z"/>
+              <path fill="#ffca6e" d="M456 510V563H519Z"/>
+              <path stroke="#6a392f" stroke-width="6" d="M449 479V578"/>
+              <path fill="#173b4b" stroke="#ffb45d" stroke-width="5" d="M353 571H552L517 613L400 614Z"/>
+              <text x="452" y="598" fill="#ffe39e" text-anchor="middle" font-family="serif" font-size="22" letter-spacing="4">ARTHUR</text>
+            </g>
+            <g id="brush" class="gift">
+              <path fill="#ffbe64" d="M360 591L499 521L517 554L388 618Z"/>
+              <path fill="#995134" d="M373 608L515 540L517 554L388 618Z"/>
+              <path fill="#efa060" d="M482 516L518 495L549 543L509 565Z"/>
+              <path fill="#83563c" d="M505 549L538 528L548 542L509 565Z"/>
+              <path fill="#277687" stroke="#9edac3" stroke-width="3" d="M510 495L563 458L592 515L547 547Z"/>
+              <path stroke="#8dbeb0" stroke-width="3" d="M546 489L565 475M552 509L577 495M561 523L582 507"/>
+              <path fill="#ffefb6" d="M417 552L446 542L481 603L446 622Z"/>
+              <path fill="#e68054" d="M445 564Q392 538 389 515Q435 516 445 564Q431 505 460 496Q472 520 445 564Z"/>
+            </g>
+            <path fill="#f09945" d="M310 588L449 626L588 593L527 659H374Z"/>
+            <path fill="url(#paper)" d="M310 588L448 632L374 659Z"/>
+            <path fill="#ffd66b" d="M588 593L453 633L527 659Z"/>
+            <path fill="#ffed9a" d="M374 659L450 605L527 659Z"/>
+            <path fill="#fffbd2" d="M310 588L421 614L448 605L482 615L588 593L477 623L448 610L417 622Z"/>
+            <path fill="#ec9137" d="M369 653L446 609L376 659ZM454 610L536 647L528 656Z"/>
+            <circle cx="450" cy="635" r="13" fill="#b43c33"/>
+            <path fill="#ffbd5f" d="M450 625L453 632L459 635L453 637L450 645L447 637L441 635L447 632Z"/>
+          </g>
+          <g class="glints">
+            <use href="#star" transform="translate(295 569) scale(1.3)"/>
+            <use href="#star" x="338" y="542"/>
+            <use href="#star" x="608" y="620"/>
+            <use href="#star" transform="translate(579 557) scale(1.2)"/>
+            <use href="#star" x="323" y="691"/>
+            <use href="#star" x="516" y="715"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Line illustrations for the letter choices -->
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <g id="loaf">
+          <path d="M3 23C3 12 12 7 22 7C32 7 39 14 39 23L36 31H6Z"/>
+          <path d="M9 21Q10 13 17 8M18 19Q19 12 25 8M27 18Q28 13 32 11M4 26H37"/>
+        </g>
+        <g id="sail">
+          <path d="M2 27H40L34 35H9ZM21 4V27M21 5L5 23H21M25 11L36 23H25ZM21 4L30 6L21 8"/>
+        </g>
+        <g id="page">
+          <path d="M9 3H26L33 11V37H9ZM26 3V11H33M15 17H27M15 23H27M15 29H22"/>
+        </g>
+        <g id="paint">
+          <path d="M4 33L22 14L29 21L9 38ZM20 11L29 3L39 14L31 23ZM25 8L36 19M7 33L9 31"/>
+        </g>
+        <g id="again">
+          <path d="M7 18A15 15 0 1 1 10 30M6 7V19H18"/>
+        </g>
+        <path id="arrow" d="M3 10H29M20 2L30 10L20 18"/>
+      </defs>
+    </svg>
+    <div class="sheet">
+      <section aria-labelledby="question">
+        <div class="progress">
+          <span id="chapter">Your last watch</span>
+          <span class="track" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <h2 id="question" tabindex="-1" aria-describedby="chapter detail">Who gets your letter?</h2>
+        <p id="detail">At dawn you leave the lighthouse for good. There’s just enough paper for one last boat.</p>
+        <div id="choices" hidden>
+          <button type="button">
+            <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#loaf"/></svg>
+            <span>Mum at the bakery</span>
+            <svg viewBox="0 0 33 20" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button type="button">
+            <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#sail"/></svg>
+            <span>Kit at the boatyard</span>
+            <svg viewBox="0 0 33 20" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+        <noscript>Turn on JavaScript to send the boat.</noscript>
+      </section>
+      <footer>Mack Morton <b>·</b> Original personal UI study<br>Made with AI help on the art, words and code</footer>
+    </div>
+  </main>
+</body>
+</html>

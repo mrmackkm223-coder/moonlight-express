@@ -1,0 +1,271 @@
+/* The edges of the painted harbour run into the ink of the page. */
+:root {
+  color-scheme: dark;
+  --ink: #0c1e2c;
+  --cream: #fff0c6;
+  --gold: #ffca75;
+  --quiet: #adc2c5;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, p { margin: 0; }
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: .105;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+main {
+  max-width: 96rem;
+  margin: auto;
+  min-height: 100svh;
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid;
+  align-content: center;
+}
+
+.cover {
+  position: relative;
+  width: min(100%, 40rem, 65svh);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+#harbour { width: 100%; display: block; }
+
+h1 {
+  position: absolute;
+  top: 6.3%;
+  left: 5%;
+  font: 400 10.1cqw/1 var(--serif);
+  letter-spacing: -.065em;
+  color: var(--cream);
+  z-index: 1;
+}
+
+h1 i { color: var(--gold); padding-right: .1em; }
+.symbols { position: absolute; width: 0; height: 0; }
+
+.sheet {
+  margin: 0 auto;
+  width: min(100% - 2.5rem, 29rem);
+  padding-block: .2rem 1rem;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: .72rem;
+  line-height: 1.4;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.track { display: flex; align-items: center; gap: 1rem; position: relative; }
+.track::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #a98757;
+}
+
+.track i {
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  width: .48rem;
+  height: .48rem;
+  transform: rotate(45deg);
+}
+
+.track i:first-child,
+body:not([data-scene="watch"]) .track i:nth-child(2),
+body[data-ending] .track i:last-child { background: var(--gold); }
+
+h2 {
+  margin-block: .55rem;
+  font: 400 clamp(1.8rem, 8.3vw, 2.65rem)/1.09 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+h2:focus { outline: none; }
+
+#detail {
+  color: #d3e0df;
+  font-size: clamp(.98rem, 3.95vw, 1.08rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+#choices {
+  margin-top: clamp(1.15rem, 3svh, 2rem);
+  display: grid;
+  gap: .75rem;
+}
+
+button {
+  --paper: #173749;
+  --edge: #b7925d;
+  position: relative;
+  isolation: isolate;
+  background: var(--edge);
+  color: var(--cream);
+  border: 0;
+  width: 100%;
+  min-height: 4.2rem;
+  padding: .75rem clamp(.9rem, 4.4vw, 1.45rem);
+  display: grid;
+  grid-template-columns: 1.75rem 1fr 1.4rem;
+  align-items: center;
+  gap: clamp(.7rem, 3vw, 1rem);
+  font: 400 clamp(1.14rem, 5.1vw, 1.37rem)/1.2 var(--serif);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, button::before {
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px),
+    calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 3px;
+  z-index: -1;
+  background: linear-gradient(105deg, #427e861a, transparent), var(--paper);
+}
+
+button svg {
+  display: block;
+  width: 100%;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+@media (hover: hover) {
+  button:hover { --edge: #ffd785; --paper: #235164; }
+  button:hover svg:last-child { transform: translateX(3px); }
+}
+
+button:focus-visible {
+  --edge: #fff5cb;
+  --paper: #225565;
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+button:focus-visible::before { inset: 3px; }
+button:active { transform: translateY(2px); --paper: #29616c; }
+button:active::before { inset: 2px 1px 1px; }
+
+footer {
+  margin-top: clamp(1.2rem, 4svh, 2.75rem);
+  color: var(--quiet);
+  font-size: .75rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+footer b { color: var(--gold); padding-inline: .15rem; }
+
+@media (max-width: 36rem) and (max-height: 45rem) {
+  .cover { width: min(100%, 57svh); }
+  .sheet { padding-block: 0 .55rem; }
+  h2 { margin-block: .38rem; font-size: clamp(1.66rem, 7.8vw, 2.1rem); }
+  #detail { font-size: .94rem; line-height: 1.38; }
+  #choices { margin-top: .9rem; gap: .6rem; }
+  button { min-height: 3.4rem; padding-block: .55rem; }
+  footer { margin-top: .85rem; font-size: .7rem; }
+}
+
+@media (min-width: 44rem) and (orientation: landscape), (min-width: 62rem) {
+  main {
+    grid-template-columns: 57fr 43fr;
+    align-items: center;
+    padding: 1.2rem clamp(1rem, 3vw, 3rem);
+    gap: clamp(1.4rem, 3.8vw, 4.3rem);
+  }
+  .cover { width: min(100%, 104svh); }
+  .sheet { width: min(100%, 28.5rem); padding-block: .5rem; }
+  h2 { font-size: clamp(1.9rem, 3.45vw, 3.08rem); margin-block: .9rem; }
+  #detail { font-size: clamp(1rem, 1.35vw, 1.13rem); line-height: 1.6; }
+  #choices { margin-top: clamp(1.5rem, 4.5svh, 2.7rem); }
+  button { min-height: clamp(3.85rem, 8.6svh, 5rem); font-size: clamp(1.17rem, 1.85vw, 1.5rem); }
+  footer { text-align: left; }
+}
+
+@media (min-width: 44rem) and (max-height: 33rem) {
+  main { padding-block: .6rem; }
+  h2 { margin-block: .35rem; }
+  #detail { line-height: 1.35; font-size: .92rem; }
+  #choices { margin-top: .85rem; gap: .5rem; }
+  button { min-height: 3.25rem; padding: .45rem .95rem; }
+  footer { font-size: .68rem; margin-top: .8rem; }
+}
+
+@media (min-width: 40rem), (max-height: 36rem) {
+  #harbour {
+    mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+  }
+}
+
+.bakery-light, .yard-light, .gift, [data-ending] .fold { display: none; }
+[data-route="bakery"] .bakery-light,
+[data-route="yard"] .yard-light,
+[data-scene="heel"] #heel,
+[data-scene="recipe"] #recipe,
+[data-scene="arthur"] #arthur,
+[data-scene="brush"] #brush { display: inline; }
+
+[data-scene="bakery"] #voyage { transform: translate(-95px, -22px) rotate(-4deg); }
+[data-scene="yard"] #voyage { transform: translate(95px, -22px) rotate(4deg); }
+#voyage, #boat { transform-origin: 450px 647px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #voyage { transition: transform .72s ease-in-out; }
+  #boat { animation: bob 2.35s ease-in-out 2; }
+  .glints { animation: wink 1.75s ease-in-out 2; }
+  .ray { animation: brighten 4.2s ease-in-out 1; }
+  .route path { animation: trail 1.5s linear 2; }
+  .gift { animation: reveal .5s ease-out both; }
+  button svg:last-child { transition: transform .2s; }
+
+  @keyframes bob {
+    25% { transform: translateY(-4px) rotate(-1.6deg); }
+    75% { transform: translateY(3px) rotate(1.1deg); }
+  }
+  @keyframes wink { 50% { opacity: .54; } }
+  @keyframes brighten { 50% { opacity: .65; } }
+  @keyframes trail { to { stroke-dashoffset: 36; } }
+  @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+}
+
+@media (forced-colors: active) {
+  button { border: 2px solid ButtonText; }
+  button:focus-visible { border: 4px solid Highlight; }
+  button svg { stroke: ButtonText; }
+}
