@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="306" viewBox="0 0 630 306" role="img"><title>Deck envelope and grid pitch</title><desc>Two strips through adjacent deck boxes. The centres are 2,000 mm apart and each spans 1,992 mm, leaving a nominal 8 mm between bounding boxes.</desc>
+<rect x="27.576" y="88" width="286.848" height="93" fill="#cfddd3"/>
+<path d="M27.576 92H314.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M27.576 104H314.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M27.576 116H314.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M27.576 128H314.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M27.576 140H314.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M27.576 152H314.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M27.576 164H314.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M27.576 176H314.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M27.576 88V181" fill="none" stroke="#214046" stroke-width="0.92" />
+<path d="M314.424 88V181" fill="none" stroke="#214046" stroke-width="0.92" />
+<path d="M171.0 40V183" fill="none" stroke="#214046" stroke-width="1.55" stroke-dasharray="10 5 2 5"/>
+<circle cx="171.0" cy="135" r="8" fill="#f7f3e9" stroke="#214046" stroke-width="2"/>
+<path d="M157.0 135h28M171.0 121v28" fill="none" stroke="#214046" stroke-width="1.6" />
+<path d="M164.0 64l14 -14" fill="none" stroke="#214046" stroke-width="3" />
+<rect x="315.576" y="88" width="286.848" height="93" fill="#cfddd3"/>
+<path d="M315.576 92H602.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M315.576 104H602.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M315.576 116H602.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M315.576 128H602.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M315.576 140H602.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M315.576 152H602.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M315.576 164H602.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M315.576 176H602.424" fill="none" stroke="#7e9b8e" stroke-width="0.75" />
+<path d="M315.576 88V181" fill="none" stroke="#214046" stroke-width="0.92" />
+<path d="M602.424 88V181" fill="none" stroke="#214046" stroke-width="0.92" />
+<path d="M459.0 40V183" fill="none" stroke="#214046" stroke-width="1.55" stroke-dasharray="10 5 2 5"/>
+<circle cx="459.0" cy="135" r="8" fill="#f7f3e9" stroke="#214046" stroke-width="2"/>
+<path d="M445.0 135h28M459.0 121v28" fill="none" stroke="#214046" stroke-width="1.6" />
+<path d="M452.0 64l14 -14" fill="none" stroke="#214046" stroke-width="3" />
+<path d="M171.0 57H459.0" fill="none" stroke="#214046" stroke-width="1.7" />
+<text x="315" y="37" fill="#214046" font-family="Arial,sans-serif" text-anchor="middle" font-weight="600" font-size="29" transform="rotate(0 315 37)" >2,000 mm pitch</text>
+<path d="M27.576 190V247" fill="none" stroke="#637974" stroke-width="1.4" />
+<path d="M20.576 236l14 -14" fill="none" stroke="#214046" stroke-width="3" />
+<path d="M314.424 190V247" fill="none" stroke="#637974" stroke-width="1.4" />
+<path d="M307.424 236l14 -14" fill="none" stroke="#214046" stroke-width="3" />
+<path d="M27.576 229H314.424" fill="none" stroke="#214046" stroke-width="1.7" />
+<text x="171.0" y="275" fill="#214046" font-family="Arial,sans-serif" text-anchor="middle" font-weight="600" font-size="29" transform="rotate(0 171.0 275)" >1,992 mm</text>
+<path d="M315 88V181" fill="none" stroke="#a84319" stroke-width="1.15" />
+<circle cx="315" cy="167" r="14" stroke="#a84319" fill="none" stroke-width="2.7"/>
+<path d="M325 177L382 234H584" fill="none" stroke="#a84319" stroke-width="2.3" />
+<text x="486" y="218" fill="#a84319" font-family="Arial,sans-serif" text-anchor="middle" font-weight="600" font-size="28" transform="rotate(0 486 218)" >8 mm gap</text>
+</svg>

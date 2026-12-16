@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="description" content="Two independent, fictional designs by Mack Morton in Ottawa. A mouse delivers the mail in a pair of picture puzzles, and an illustrated essay follows a spring thaw.">
+  <link rel="icon" href="data:,">
+  <title>Mack Morton | Book design and illustration</title>
+  <style>
+    :root {
+      --paper: #f8f5ed;
+      --ink: #102d39;
+      --vermilion: #a43820;
+      --night: #0c2632;
+      --sky: #bbd6d3;
+      --peach: #ffa27b;
+      --serif: Georgia, "Times New Roman", serif;
+      --side: clamp(1.2rem, 5vw, 5.5rem);
+      --gutter: clamp(2rem, 5.2vw, 4.5rem);
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, p, figure { margin: 0; }
+    a, button { color: inherit; }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: .18rem solid currentColor;
+      outline-offset: .34rem;
+    }
+    .wrap { width: min(74rem, 100% - 2 * var(--side)); margin-inline: auto; }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem 1.5rem;
+      padding-block: clamp(1.3rem, 2.4vw, 2.1rem) clamp(1.15rem, 2.2vw, 1.9rem);
+      border-bottom: 1px solid;
+    }
+    h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.02; }
+    h1 { font-size: clamp(2.4rem, 4.35vw, 3.85rem); letter-spacing: -.06em; }
+    .masthead p { text-align: right; font-size: .93rem; line-height: 1.5; }
+    .masthead em { display: block; font: italic clamp(1.25rem, 2vw, 1.8rem)/1.25 var(--serif); }
+    .project {
+      display: grid;
+      grid-template-columns: 1.56fr 1fr;
+      grid-template-areas: "intro page" "art page";
+      gap: clamp(1.4rem, 2vw, 2rem) var(--gutter);
+      padding-block: clamp(2rem, 3.4vw, 3rem) clamp(2.7rem, 5vw, 4.75rem);
+      align-items: end;
+    }
+    .intro { grid-area: intro; align-self: start; }
+    .project > *, .spread > * { min-width: 0; }
+    .page { grid-area: page; }
+    .art { grid-area: art; }
+    .eyebrow {
+      color: var(--vermilion);
+      font-weight: 650;
+      font-size: clamp(.73rem, 1vw, .84rem);
+      line-height: 1.5;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+    .eyebrow span { margin-right: .85em; font-variant-numeric: tabular-nums; }
+    h2 {
+      font-size: clamp(2.8rem, 5.3vw, 4.5rem);
+      letter-spacing: -.055em;
+      text-wrap: balance;
+      margin-block: .18em .27em;
+    }
+    .story {
+      max-width: 56ch;
+      font-size: clamp(1.04rem, 1.45vw, 1.265rem);
+      line-height: 1.48;
+      text-wrap: pretty;
+    }
+    .proof { --faint: #465a5d; display: block; text-decoration: none; cursor: zoom-in; }
+    .sheet {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: white;
+      box-shadow: 0 .1rem .2rem rgb(30 31 21 / .06), 0 .7rem 1.6rem -.55rem rgb(34 48 38 / .17);
+    }
+    .caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: .6rem;
+      padding-top: .85rem;
+      color: var(--faint);
+      line-height: 1.4;
+      font-size: .9rem;
+    }
+    .open {
+      font-weight: 600;
+      font-size: .87rem;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: .23em;
+      white-space: nowrap;
+    }
+    .proof:hover .open { text-decoration-thickness: 2px; }
+    .book { color: var(--paper); background-color: var(--night); }
+    .book .project {
+      grid-template-columns: 1fr 1.46fr;
+      grid-template-areas: "page intro" "page art";
+      padding-block: clamp(2.75rem, 6.25vw, 5.7rem);
+    }
+    .book .eyebrow { color: var(--peach); }
+    .book .page { align-self: center; }
+    .book .proof { --faint: var(--sky); }
+    .book .open { color: var(--paper); }
+    .book .sheet { box-shadow: 0 1rem 2rem -.6rem rgb(0 0 0 / .3); }
+    .spread { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+    .spread .sheet { box-shadow: none; }
+    .spread .proof:first-child .caption { padding-right: .85rem; }
+    .spread .proof:last-child .caption { padding-left: .85rem; }
+    .spread .proof { position: relative; }
+    .spread .proof:focus-visible { z-index: 1; outline: 3px solid var(--peach); }
+    footer {
+      padding-block: clamp(2rem, 4vw, 3.25rem);
+      display: flex;
+      gap: 2rem;
+      justify-content: space-between;
+      align-items: baseline;
+      line-height: 1.6;
+    }
+    footer p { max-width: 65ch; }
+    footer a { white-space: nowrap; text-underline-offset: .25rem; }
+    footer strong { display: block; font-size: 1.12rem; }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    dialog:not([open]) { display: none; }
+    dialog[open] {
+      padding: 0;
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      color: var(--paper);
+      background: #061922;
+    }
+    dialog::backdrop { background: #061922; }
+    html.viewing { overflow: hidden; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem 1rem;
+      padding: .7rem max(1.25rem, 3vw);
+      border-bottom: 1px solid #35535e;
+    }
+    .toolbar p { font: 1.21rem/1.2 var(--serif); margin-right: auto; }
+    .toolbar button {
+      border: 1px solid #698488;
+      background: transparent;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: .96rem;
+      min-height: 2.8rem;
+      min-width: 5.3rem;
+      padding: .5rem .75rem;
+      cursor: pointer;
+    }
+    .toolbar button:hover { background: #21444e; }
+    #viewport {
+      min-height: 0;
+      flex: 1;
+      overflow: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      padding: clamp(.55rem, 2vw, 1.25rem);
+    }
+    #viewport:focus-visible { outline-offset: -.2rem; }
+    #expanded {
+      display: block;
+      flex: none;
+      margin: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      width: auto;
+      height: auto;
+    }
+    #expanded.large { max-height: none; max-width: none; }
+    @media (min-width: 54rem) and (max-width: 69rem) {
+      .project { grid-template-columns: 1.32fr 1fr; }
+      .book .project { grid-template-columns: 1fr 1.32fr; }
+      .book h2 { font-size: 4.8vw; }
+      .spread .caption { flex-wrap: wrap; gap: .3rem; }
+    }
+    @media (max-width: 53.99rem) {
+      .wrap { max-width: 42rem; }
+      .project, .book .project { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+      .project { grid-template-areas: "intro" "art" "page"; }
+      .book .project { grid-template-areas: "intro" "page" "art"; }
+      .page { width: min(100%, 30rem); justify-self: center; }
+      h2 { font-size: clamp(2.75rem, 8.2vw, 3.65rem); }
+      .story { max-width: 60ch; }
+      .book .intro { margin-bottom: .2rem; }
+    }
+    @media (max-width: 37rem) {
+      .masthead, footer { align-items: flex-start; flex-direction: column; }
+      .masthead p { text-align: left; }
+      .masthead em { display: inline; font: inherit; }
+      .masthead em::after { content: ", "; }
+      .eyebrow { letter-spacing: .08em; }
+      .caption { font-size: .845rem; }
+      .spread { grid-template-columns: 1fr; gap: 1.65rem; width: min(100%,30rem); justify-self: center; }
+      .spread .proof:first-child .caption, .spread .proof:last-child .caption { padding-inline: 0; }
+      .toolbar { padding: .65rem 1rem; gap: .5rem; }
+      .toolbar p { flex-basis: 100%; font-size: 1.07rem; }
+      footer { gap: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap masthead" id="top">
+    <h1>Mack Morton</h1>
+    <p><em>Book design &amp; illustration</em> Ottawa, Canada</p>
+  </header>
+  <main>
+    <section aria-labelledby="pip" class="wrap project">
+      <div class="intro">
+        <p class="eyebrow"><span>01</span>Children’s illustration &amp; puzzles</p>
+        <h2 id="pip">Pip’s mail boat</h2>
+        <p class="story">Pip has one letter to deliver. Readers trace a route through the maze to the lighthouse, then look for five changes in two drawings of the crossing.</p>
+      </div>
+      <figure class="art">
+        <a class="proof" href="pip-scene.png">
+          <img class="sheet" src="pip-scene.png" width="1608" height="894" fetchpriority="high" alt="Pip, a mouse in a sailor’s cap, holds a letter on the way to a lighthouse. A smiling sun and a fish share the scene.">
+          <span class="caption"><span>One scene from “What changed?”</span><span class="open">Enlarge</span></span>
+        </a>
+        <figcaption class="sr">In the second activity, readers compare two pictures to find five changes. This detail shows one picture.</figcaption>
+      </figure>
+      <figure class="page">
+        <a class="proof" href="pip-maze.png">
+          <img class="sheet" src="pip-maze.png" width="1530" height="1980" alt="Activity page with Pip and the boat above a rectangular maze, and the lighthouse below. The instructions ask readers to help Pip sail through the maze.">
+          <span class="caption"><span>Maze page</span><span class="open">Enlarge</span></span>
+        </a>
+        <figcaption class="sr">The start and finish arrows sit outside the maze walls. The page uses black ink on white paper.</figcaption>
+      </figure>
+    </section>
+    <section class="book" aria-labelledby="thaw">
+      <div class="wrap project">
+        <div class="intro">
+          <p class="eyebrow"><span>02</span>Cover design &amp; typesetting</p>
+          <h2 id="thaw">The Sound of Thaw</h2>
+          <p class="story">An imagined Ottawa essay begins with snowmelt hitting a roasting pan. The red of the winter sun returns in a kettle, then in a single drop above the opening lines.</p>
+        </div>
+        <figure class="page">
+          <a class="proof" href="thaw-cover.png">
+            <img class="sheet" src="thaw-cover.png" width="1188" height="1836" loading="lazy" alt="The Sound of Thaw, Listening to an Ottawa Street. Large italic lettering above a red sun, power lines and a row of snow-covered houses.">
+            <span class="caption"><span>Front cover</span><span class="open">Enlarge</span></span>
+          </a>
+          <figcaption class="sr">The cover pairs deep blue lettering with an illustrated winter street.</figcaption>
+        </figure>
+        <div class="art spread" role="group" aria-label="Opening spread">
+          <figure>
+            <a class="proof" href="thaw-window.png">
+              <img class="sheet" src="thaw-window.png" width="1188" height="1836" loading="lazy" alt="A red kettle steams in front of a kitchen window. Outside, the sun hangs above the same rooftops.">
+              <span class="caption"><span>Frontispiece</span><span class="open">Enlarge</span></span>
+            </a>
+            <figcaption class="sr">The left page credits Mack Morton and identifies the AI-assisted independent sample.</figcaption>
+          </figure>
+          <figure>
+            <a class="proof" href="thaw-opening.png">
+              <img class="sheet" src="thaw-opening.png" width="1188" height="1836" loading="lazy" alt="The back step. Ottawa, March. A red drop falls toward blue ripples above a centred italic title and three short paragraphs.">
+              <span class="caption"><span>Opening page</span><span class="open">Enlarge</span></span>
+            </a>
+            <figcaption class="sr">The first line reads “The first drop has the whole roasting pan to itself.”</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p><strong>Independent work by Mack Morton</strong>Both projects are fictional. AI assisted with the illustrations, writing, code and page layouts.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="label">
+    <div class="toolbar">
+      <p id="label"></p>
+      <button type="button" id="zoom" aria-controls="expanded">Zoom in</button>
+      <button type="button" id="close" autofocus>Close</button>
+    </div>
+    <div id="viewport" tabindex="0" role="region" aria-label="Image detail">
+      <img id="expanded" src="pip-scene.png" alt="">
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('viewer');
+      if (typeof dialog.showModal !== 'function') return;
+      const photo = document.getElementById('expanded');
+      const area = document.getElementById('viewport');
+      const zoom = document.getElementById('zoom');
+      let origin;
+      function fit() {
+        photo.classList.remove('large');
+        photo.style.removeProperty('width');
+        area.scrollTo(0, 0);
+        zoom.textContent = 'Zoom in';
+      }
+      for (const link of document.querySelectorAll('.proof')) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+          const small = link.querySelector('img');
+          origin = link;
+          photo.src = link.href;
+          photo.alt = small.alt;
+          document.getElementById('label').textContent = link.querySelector('.caption span').textContent;
+          dialog.showModal();
+          event.preventDefault();
+          document.documentElement.classList.add('viewing');
+          fit();
+        });
+      }
+      zoom.addEventListener('click', () => {
+        if (photo.classList.contains('large')) return fit();
+        const width = photo.getBoundingClientRect().width;
+        if (!width || !photo.naturalWidth) return;
+        photo.classList.add('large');
+        photo.style.width = Math.round(width * 2.25) + 'px';
+        zoom.textContent = 'Fit image';
+        area.scrollTo((area.scrollWidth - area.clientWidth) / 2, (area.scrollHeight - area.clientHeight) / 2);
+      });
+      document.getElementById('close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => {
+        document.documentElement.classList.remove('viewing');
+        origin?.focus({ preventScroll: true });
+      });
+    })();
+  </script>
+</body>
+</html>

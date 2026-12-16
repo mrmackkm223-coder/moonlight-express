@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Mack Morton's Landing dock study. A measured isometric drawing of the deck mesh alongside the finished Godot scene and two assembly plans.">
+<title>Landing · Modular dock geometry · Mack Morton</title>
+<style>
+  :root{--paper:#f7f3e9;--ink:#15383b;--body:#42595a;--ochre:#a84218;--faint:#b9c2b6;--rule:1px solid var(--faint)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 "Segoe UI",system-ui,sans-serif}
+  main{width:min(91%,1360px);margin:auto;padding:clamp(17px,2.5vw,36px) 0 32px}
+  h1,h2,p,figure{margin:0}
+  h1,h2{font:400 1em/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.038em}
+  .mast,.heading,.credit,.tagline{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .mast{border-bottom:1.5px solid var(--ink);padding-bottom:14px}
+  .caps,.index,.credit{font:600 clamp(.68rem,1vw,.8rem)/1.45 "Cascadia Mono",Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+  .index{color:var(--ochre);white-space:nowrap;font-size:.81rem}
+  .maker{display:flex;align-items:center;gap:12px}
+  .maker svg{flex:none;width:36px;height:28px}
+  .mast .caps:last-child{color:var(--body);text-align:right}
+  .heading{padding:clamp(24px,3.4vw,50px) 0 clamp(24px,3.1vw,46px);align-items:baseline;flex-wrap:wrap}
+  h1{font-size:clamp(4.3rem,9vw,8.7rem);line-height:.91;letter-spacing:-.063em}
+  .heading p{font:italic 400 clamp(1.45rem,2.5vw,2.45rem)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.025em;color:var(--ochre)}
+  .panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,2.9vw,43px)}
+  .hero{padding-bottom:clamp(24px,3vw,45px);border-bottom:var(--rule)}
+  .visual{display:grid;place-items:center;aspect-ratio:1.48;overflow:hidden;position:relative}
+  .board{background-color:#f2eddc;background-image:radial-gradient(circle,#4863592e .72px,transparent .9px);background-size:19px 19px;outline:1px solid #c8c9b8;outline-offset:-1px}
+  img{display:block;max-width:100%;height:auto;width:100%}
+  .board img{width:96%}
+  .scene{background:#001b27}
+  .scene img{position:absolute;inset:0;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  a:hover .caption,a:focus-visible .caption{color:var(--ochre);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em}
+  a:focus-visible{outline:3px solid var(--ochre);outline-offset:5px}
+  .frame{display:block}
+  .tagline{margin:19px 0 10px;justify-content:flex-start;gap:13px}
+  .caption,h2{font:400 clamp(1.65rem,2.15vw,2.22rem)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.03em}
+  .tagline svg{flex:none;width:17px;height:17px;margin-left:auto;color:var(--ochre)}
+  .copy{font-size:clamp(.96rem,1.19vw,1.1rem);color:var(--body);text-wrap:pretty;max-width:59ch}
+  .support{padding:clamp(21px,2.6vw,37px) 0 29px}
+  .support .tagline{margin-top:0}
+  .support img{max-width:520px;margin:12px auto 18px}
+  .support figure{display:flex;flex-direction:column;align-items:stretch}
+  .support .copy{margin-top:auto}
+  strong{font-weight:650;color:var(--ink)}
+  footer{border-top:1.5px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.9vw,43px);color:var(--body);font-size:.89rem;text-wrap:pretty}
+  footer .caps{display:block;color:var(--ink);margin-bottom:4px}
+  @media(max-width:740px){
+    .panels,footer{grid-template-columns:1fr}
+    main{width:calc(100% - 36px)}
+    .heading{display:block}
+    .heading p{margin-top:12px}
+    .mast .caps{font-size:.67rem;letter-spacing:.065em}
+    .maker{gap:8px}
+    .maker svg{width:28px}
+    .panels{gap:30px}
+    .tagline{margin:15px 0 8px;gap:10px}
+    .support img{margin:8px auto 10px}
+    .board img{width:100%}
+  }
+  @media print{
+    @page{size:A4 portrait;margin:11mm}
+    body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    main{width:100%;padding:0}
+    .panels,footer{grid-template-columns:1fr 1fr;gap:7mm}
+    .heading{display:flex;padding:7mm 0 8mm}
+    .heading p{font-size:18pt;margin:0}
+    h1{font-size:56pt}
+    .caption,h2{font-size:16pt}
+    .tagline svg{display:none}
+    .copy{font-size:10.5pt}
+    footer{font-size:9.5pt}
+    figure{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mast">
+      <span class="maker caps">
+        <svg viewBox="0 0 40 30" fill="none" stroke-width="2" aria-hidden="true">
+          <path d="M3 14 20 5l17 9-17 9zM9 11l17 9M15 8l17 9M20 23v5" stroke="currentColor"/>
+          <path d="M3 19l17 9 17-9M17 2h6" stroke="#a84218"/>
+        </svg>
+        Mack Morton
+      </span>
+      <span class="caps">3D model study</span>
+    </div>
+    <div class="heading">
+      <h1>Landing</h1>
+      <p>A modular dock at dusk</p>
+    </div>
+  </header>
+  <section class="panels hero" aria-label="Geometry and finished scene">
+    <figure>
+      <a class="frame" href="deck.svg" aria-label="Open the full-size isometric drawing">
+        <div class="visual board"><img src="deck.svg" width="1080" height="730" alt="Isometric line drawing showing ten beveled planks, fasteners and the frame below. The deck measures 1,992 by 1,992 by 285 millimeters."></div>
+        <div class="tagline">
+          <span class="index">01</span><h2 class="caption">Deck geometry</h2>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+        </div>
+      </a>
+      <figcaption class="copy">Ten beveled planks sit over recessed joists. This isometric drawing follows the visible edges and material boundaries of the <strong>3,420-triangle</strong> deck mesh.</figcaption>
+    </figure>
+    <figure>
+      <a class="frame" href="fork.png" aria-label="Open the full-size Godot render">
+        <div class="visual scene"><img src="fork.png" width="1920" height="1200" alt="The finished Fork dock above dark water, with lanterns casting warm light on planks, piles and moorings."></div>
+        <div class="tagline">
+          <span class="index">02</span><h2 class="caption">The finished fork</h2>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+        </div>
+      </a>
+      <figcaption class="copy">The Godot scene repeats the deck <strong>ten times</strong>. Separate piles, lamps and moorings follow the two branches, leaving the center clear.</figcaption>
+    </figure>
+  </section>
+  <section class="panels support" aria-label="Model dimensions and placement">
+    <figure>
+      <div class="tagline"><span class="index">03</span><h2>Spacing on the grid</h2></div>
+      <img src="spacing.svg" width="630" height="306" alt="At a 2,000 mm center-to-center pitch, each 1,992 mm deck envelope leaves 8 mm between adjacent bounding boxes.">
+      <figcaption class="copy">The modeled envelope is <strong>1,992 × 1,992 mm</strong> and 285 mm deep. At a 2,000 mm pitch, neighboring deck bounding boxes sit <strong>8 mm apart</strong>.</figcaption>
+    </figure>
+    <figure>
+      <div class="tagline"><span class="index">04</span><h2>One tile, two plans</h2></div>
+      <img src="plans.svg" width="630" height="306" alt="Plans of the seven-tile Elbow and ten-tile Fork. The highlighted deck occupies the same grid location in each, with a quarter-turn between layouts.">
+      <figcaption class="copy">The ochre tile stays at the same grid position in both plans. Its planks turn <strong>90°</strong> when a straight run in the seven-tile elbow becomes a junction in the ten-tile fork.</figcaption>
+    </figure>
+  </section>
+  <footer>
+    <p><span class="caps">Process</span>AI-assisted modeling in Blender with Python. The drawing comes from the exported mesh, and the plans follow the Godot scene coordinates and rotations.</p>
+    <p><span class="caps">Scale</span>Dimensions describe the digital deck, rounded to the nearest millimeter. They provide no construction guidance or fabrication tolerances.</p>
+  </footer>
+</main>
+</body>
+</html>
