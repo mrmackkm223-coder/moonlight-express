@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How big can I print this? · Mack Morton</title>
+  <meta name="description" content="Check a logo’s pixel width against your printer’s PPI target. Find the maximum print width in inches or centimetres without uploading your image.">
+  <link rel="canonical" href="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/print-size.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How big can I print this?">
+  <meta property="og:description" content="Check your logo’s print width in inches or centimetres. All you need are three numbers.">
+  <meta property="og:url" content="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/print-size.html">
+  <meta property="og:image" content="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/print-proof.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A pixelated fox logo beside the smooth curves of a vector redraw.">
+  <style>
+    :root { --paper: #f9f7f1; --ink: #17191b; --rust: #a83913; --rule: #bdbcb5; --muted: #52524c; }
+    * { box-sizing: border-box; }
+    body {
+      width: min(90%, 64rem);
+      margin: auto;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1.0625rem/1.48 Arial, Helvetica, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, p, dl, dd { margin: 0; }
+    h1, h2 { line-height: 1.05; letter-spacing: -.05em; text-wrap: balance; }
+    h1 { margin: clamp(1.5rem, 4vw, 2.75rem) 0 .8rem; font-size: clamp(2.6rem, 7.2vw, 5rem); }
+    h1 em { color: var(--rust); font: italic 1em Georgia, serif; }
+    h2 { font-size: clamp(1.85rem, 3.3vw, 2.45rem); }
+    a, .text-button { color: inherit; text-decoration: underline; text-underline-offset: .23em; }
+    a:hover, .text-button:hover, .error { color: var(--rust); }
+    :focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+    header, footer, .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .25rem 1rem;
+    }
+    header { border-bottom: 2px solid; padding: .5rem 0; }
+    header strong { letter-spacing: -.035em; }
+    header a, footer a, .text-button { font-size: .95rem; padding: .75rem 0; }
+    .lead { max-width: 67ch; }
+    .check, .study {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+      border-top: 1px solid;
+    }
+    .check { margin-top: 1.5rem; }
+    .field { margin-bottom: 1.1rem; }
+    label { display: block; font-weight: bold; margin-bottom: .3rem; }
+    input, select, button { color: inherit; font: inherit; }
+    input, select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 3rem;
+      padding: .55rem .7rem;
+      border: 1px solid #716f69;
+      border-radius: 0;
+      background: white;
+      font-variant-numeric: tabular-nums;
+    }
+    input[aria-invalid="true"] { border: 2px solid var(--rust); }
+    .measure { display: grid; grid-template-columns: minmax(0, 1fr) 6.25rem; gap: .5rem; }
+    .hint, .error, .small, footer { font-size: .9375rem; }
+    .hint, .error { margin-top: .32rem; }
+    .hint, .small { color: var(--muted); }
+    .error { font-weight: bold; }
+    button { border: 0; cursor: pointer; background: none; font-weight: bold; }
+    .primary { padding: .8rem 1rem; background: var(--ink); color: white; }
+    .primary:hover { background: var(--rust); }
+    .result { border-top: 3px solid var(--rust); padding-top: 1rem; font-variant-numeric: tabular-nums; }
+    .tag { font: bold .8125rem/1.5 "Courier New", monospace; text-transform: uppercase; letter-spacing: .065em; color: var(--rust); }
+    .result h2 { margin: .65rem 0 .85rem; }
+    .result dl { margin: 1.15rem 0; }
+    .result dl div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .15rem .6rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--rule);
+      padding: .58rem 0;
+    }
+    dt { font-size: .975rem; }
+    dd { font-weight: bold; font-size: 1.22rem; }
+    .result .small { margin-top: .75rem; }
+    .study { align-items: center; }
+    img { width: 100%; height: auto; display: block; }
+    .study p { margin-top: .95rem; }
+    .study a { font-weight: bold; color: var(--rust); }
+    footer { border-top: 2px solid; padding: .55rem 0 1.25rem; }
+    @media (min-width: 48rem) {
+      .check, .study { grid-template-columns: minmax(0, 46fr) minmax(0, 48fr); column-gap: 6%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Mack Morton</strong>
+    <a href="./">Design studies</a>
+  </header>
+  <main>
+    <h1>How big can I <em>print this?</em></h1>
+    <p class="lead">Check whether your PNG or JPG has enough pixels for the width you want. Ask your printer for the target in pixels per inch (PPI).</p>
+    <div class="check">
+      <form id="calculator" aria-label="Check a raster logo’s print width" novalidate>
+        <div class="field">
+          <label for="pixels">Logo file width in pixels</label>
+          <input id="pixels" inputmode="numeric" required aria-describedby="crop pixels-error">
+          <p class="hint" id="crop">Use the cropped width. Leave out empty borders.</p>
+          <p class="error" id="pixels-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="width">Printed width</label>
+          <div class="measure">
+            <input id="width" inputmode="decimal" required aria-describedby="conversion width-error">
+            <select id="unit" aria-label="Printed width unit">
+              <option value="in">Inches</option>
+              <option value="cm">cm</option>
+            </select>
+          </div>
+          <p class="hint" id="conversion" hidden></p>
+          <p class="error" id="width-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="target">PPI your printer asks for</label>
+          <input id="target" inputmode="decimal" required aria-describedby="target-error">
+          <p class="error" id="target-error" hidden></p>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit" disabled>Check print size</button>
+          <button class="text-button" type="button" id="clear">Clear</button>
+        </div>
+        <p class="hint">This check runs here in your browser. No file or upload needed.</p>
+        <noscript>Turn on JavaScript to calculate print width.</noscript>
+      </form>
+      <section class="result" aria-label="Print size result">
+        <p class="tag">Width check</p>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <h2 id="verdict" tabindex="-1">How it works</h2>
+          <p id="message">I divide the pixel width by the printed width in inches to find the effective PPI.</p>
+          <dl id="numbers" hidden>
+            <div><dt>Effective PPI</dt><dd id="effective"></dd></div>
+            <div><dt>Minimum file width</dt><dd id="required"></dd></div>
+            <div><dt>Maximum print width</dt><dd id="maximum"></dd></div>
+          </dl>
+          <p class="small" id="rounding" hidden></p>
+          <p class="small" id="next">This checks raster images only. If you already have a vector logo, ask your printer which file format they prefer.</p>
+        </div>
+        <button class="text-button" type="button" id="example">Try a 600 px example</button>
+        <p class="small">I picked 2 inches and 300 PPI just for this example. Your printer sets the target for your job.</p>
+      </section>
+    </div>
+    <section class="study" aria-labelledby="redraw">
+      <img src="print-proof.png" alt="Emberfox at equal sizes. The 32-pixel original has blocky edges. The vector redraw shows smooth curves and a sharp crescent and star." width="1200" height="630" loading="lazy">
+      <div>
+        <h2 id="redraw">Only have a small logo?</h2>
+        <p>I redrew this fox from a 32 × 32 pixel PNG. Look at the curve of the tail and the little crescent.</p>
+        <p>For <strong>US$15</strong>, I redraw one simple icon with up to three solid colours and no text. <strong>US$30</strong> includes your existing wordmark and a one-colour version.</p>
+        <p><a href="https://www.fiverr.com/mackmorton1/redraw-your-pixelated-logo-as-a-vector-svg-and-pdf-for-print">See my logo redraws on Fiverr <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="./#emberfox">Back to Emberfox</a>
+    <a href="https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html">Adobe on image size and resolution</a>
+  </footer>
+  <script>
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const form = byId('calculator');
+    const fields = ['pixels', 'width', 'target'].map(byId);
+    const width = byId('width');
+    const unit = byId('unit');
+    const verdict = byId('verdict');
+    const message = byId('message');
+    const next = byId('next');
+    const idle = [verdict.textContent, message.textContent, next.textContent];
+    let checked = false;
+    let original = null;
+
+    function note(id, text) {
+      const el = byId(id);
+      el.textContent = text;
+      el.hidden = !text;
+    }
+
+    // Store each exact decimal as a numerator and denominator.
+    function decimal(raw, whole) {
+      if (raw.length > 32 || !(whole ? /^\d+$/ : /^(?:\d+|\d*\.\d+)$/).test(raw)) return null;
+      const [i, f = ''] = raw.split('.');
+      const n = BigInt(i + f);
+      return n > 0n ? {n, d: 10n ** BigInt(f.length)} : null;
+    }
+
+    function read(field) {
+      const raw = field.value.trim();
+      const whole = field.id === 'pixels';
+      // A converted width may be longer than the original input limit.
+      const value = field === width && original ? original.inches : decimal(raw, whole);
+      let error = '';
+      if (!value && (checked || raw)) {
+        if (raw.length > 32) error = 'Use at most 32 characters.';
+        else if (whole) error = 'Enter a whole number of pixels greater than zero.';
+        else error = 'Enter a number greater than zero. Use a dot for decimals.';
+      }
+      field.setAttribute('aria-invalid', String(Boolean(error)));
+      note(field.id + '-error', error);
+      return value && field === width && !original ? inches(value, unit.value) : value;
+    }
+
+    // Exactly 127/50 centimetres per inch.
+    function inches(value, from) {
+      return from === 'in' ? value : {n: value.n * 50n, d: value.d * 127n};
+    }
+
+    function displayWidth(value) {
+      return unit.value === 'in' ? value : {n: value.n * 127n, d: value.d * 50n};
+    }
+
+    // Truncate, never round up. Keep enough places to show a nonzero width.
+    function down({n, d}, places) {
+      let scale = 10n ** BigInt(places);
+      while (n * scale < d) {
+        scale *= 10n;
+        places++;
+      }
+      const digits = (n * scale / d).toString().padStart(places + 1, '0');
+      const tail = digits.slice(-places).replace(/0+$/, '');
+      return {text: digits.slice(0, -places) + (tail ? '.' + tail : ''), rounded: n * scale % d !== 0n};
+    }
+
+    function forgetEditedWidth() {
+      if (original && original.shown !== width.value) {
+        original = null;
+        note('conversion', '');
+      }
+    }
+
+    function refresh() {
+      forgetEditedWidth();
+      const [pixels, size, target] = fields.map(read);
+      byId('numbers').hidden = true;
+      note('rounding', '');
+      if (!checked || !pixels || !size || !target) {
+        for (const id of ['effective', 'required', 'maximum']) byId(id).textContent = '';
+        [verdict.textContent, message.textContent, next.textContent] = checked
+          ? ['Check your numbers', 'Complete all three fields to see the result.', ''] : idle;
+        return;
+      }
+      const divisor = size.d * target.d;
+      const minimum = (size.n * target.n + divisor - 1n) / divisor;
+      const missing = minimum - pixels.n;
+      const effective = down({n: pixels.n * size.d, d: size.n}, 3);
+      const maximum = down(displayWidth({n: pixels.n * target.d, d: target.n}), 3);
+      const enough = missing <= 0n;
+      verdict.textContent = enough ? 'Enough pixels' : 'Short by ' + missing + (missing === 1n ? ' pixel' : ' pixels');
+      message.textContent = enough
+        ? 'The pixel count meets your printer’s target at this width.'
+        : 'Try a larger original file or print at a smaller width.';
+      byId('effective').textContent = effective.text + (effective.rounded ? '*' : '');
+      byId('required').textContent = minimum + ' px';
+      byId('maximum').textContent = maximum.text + ' ' + unit.value + (maximum.rounded ? '*' : '');
+      byId('numbers').hidden = false;
+      if (effective.rounded || maximum.rounded) {
+        note('rounding', '* Rounded down for display. The check uses the exact numbers.');
+      }
+      next.textContent = enough
+        ? 'Ask your printer to confirm the edge quality and file format before printing.'
+        : 'Enlarging a small raster file adds pixels. It can’t recover lost detail.';
+    }
+
+    function check() {
+      checked = true;
+      refresh();
+      const firstError = fields.find(field => field.getAttribute('aria-invalid') === 'true');
+      (firstError || verdict).focus();
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      check();
+    });
+    for (const field of fields) field.addEventListener('input', refresh);
+
+    unit.addEventListener('change', () => {
+      forgetEditedWidth();
+      // The select now holds the new unit. Capture the old value only once.
+      const from = unit.value === 'in' ? 'cm' : 'in';
+      const raw = width.value.trim();
+      const parsed = decimal(raw, false);
+      if (!original && parsed) original = {unit: from, raw, inches: inches(parsed, from)};
+      if (original) {
+        const converted = down(displayWidth(original.inches), 6);
+        const back = original.unit === unit.value;
+        width.value = back ? original.raw : converted.text;
+        original.shown = width.value;
+        note('conversion', !back && converted.rounded
+          ? 'Shown rounded down. The check still uses exactly ' + original.raw + ' ' + original.unit + '.' : '');
+      }
+      refresh();
+    });
+
+    function loadExample(useExample) {
+      original = null;
+      checked = false;
+      note('conversion', '');
+      unit.value = 'in';
+      byId('pixels').value = useExample ? '600' : '';
+      width.value = useExample ? '2' : '';
+      byId('target').value = useExample ? '300' : '';
+      if (useExample) check();
+      else {
+        refresh();
+        fields[0].focus();
+      }
+    }
+    byId('example').addEventListener('click', () => loadExample(true));
+    byId('clear').addEventListener('click', () => loadExample(false));
+    form.querySelector('button[type="submit"]').disabled = false;
+  </script>
+</body>
+</html>
