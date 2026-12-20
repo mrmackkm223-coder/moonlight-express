@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design studies by Mack Morton</title>
+  <meta name="description" content="Four personal projects by Mack Morton. See a fox logo redrawn for print, a speaker infographic, a lighting studio logo and a captioned café demo.">
+  <link rel="canonical" href="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/">
+  <meta property="og:title" content="Design studies by Mack Morton">
+  <meta property="og:description" content="From a 32 × 32 pixel fox to a captioned café demo. A closer look at four of my personal projects.">
+  <meta property="og:image" content="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/Emberfox.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Emberfox before and after my vector redraw, with a tiny pixelated fox beside the enlarged print design.">
+  <style>
+    :root { --paper: #f9f7f1; --ink: #17191b; --rust: #a83913; --rule: #bdbcb5; }
+    * { box-sizing: border-box; }
+    body {
+      width: min(89%, 68rem);
+      margin: auto;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.5 Arial, Helvetica, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, p { margin: 0; }
+    h1, h2 { letter-spacing: -.055em; line-height: 1; text-wrap: balance; }
+    h1 { font-size: clamp(2.65rem, 8.8vw, 6.9rem); }
+    h1 em { color: var(--rust); font: italic 1em Georgia, serif; }
+    h2 { font-size: clamp(2.1rem, 4.7vw, 3.85rem); }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover, a:focus-visible { color: var(--rust); }
+    a:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+    .line, footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+    .line { padding: 1.15rem 0; border-bottom: 2px solid; }
+    .line strong { display: flex; align-items: center; gap: .65rem; letter-spacing: -.035em; }
+    .line strong::before {
+      content: "";
+      width: .5rem;
+      height: .5rem;
+      margin: 0 .65rem .65rem 0;
+      background: var(--rust);
+      box-shadow: .65rem 0, 0 .65rem, .65rem .65rem;
+    }
+    .label, .number { font: bold .8rem/1.4 "Courier New", monospace; text-transform: uppercase; letter-spacing: .07em; }
+    .number { color: var(--rust); margin-right: .5rem; }
+    .intro { display: grid; gap: 1rem; align-items: center; padding: clamp(1.5rem, 4vw, 3.25rem) 0; }
+    .intro p { max-width: 36ch; }
+    nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+    nav a { display: flex; align-items: baseline; padding: .9rem 0; text-decoration: none; font-weight: bold; font-size: 1rem; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; }
+    article {
+      border-top: 1px solid;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: 1.25rem;
+      padding: clamp(1.5rem, 4.5vw, 3.75rem) 0;
+    }
+    article:target { box-shadow: inset 0 3px var(--rust); }
+    img { display: block; width: 100%; height: auto; outline: 1px solid #17191b22; outline-offset: -1px; }
+    .copy { max-width: 41ch; }
+    .copy p { margin-top: 1rem; }
+    .gig {
+      display: inline-flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding: .8rem 1rem;
+      font-size: 1rem;
+      font-weight: bold;
+      line-height: 1.3;
+      color: white;
+      background: var(--ink);
+      text-decoration: none;
+    }
+    .gig:hover, .gig:focus-visible { background: var(--rust); color: white; }
+    .gig span { font-size: 1.25rem; }
+    footer { border-top: 2px solid; padding: 1.5rem 0 2rem; font-size: .95rem; }
+    footer a { padding: .75rem 0; }
+    @media (max-width: 22rem) {
+      nav a { font-size: .875rem; }
+      nav .number { margin-right: .25rem; }
+    }
+    @media (min-width: 46rem) {
+      nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      article { grid-template-columns: 46% 46%; grid-template-rows: auto auto; column-gap: 8%; }
+      article .label { align-self: end; }
+      .copy { align-self: start; }
+      img { grid-area: 1 / 1 / 3 / 2; }
+      article:nth-child(even) img { grid-column: 2; }
+    }
+    @media (min-width: 60rem) {
+      .intro { grid-template-columns: 61% 1fr; }
+      article:nth-child(even) .label, article:nth-child(even) .copy { margin-left: 8%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="line"><strong>Mack Morton</strong><span class="label">Portfolio</span></div>
+    <div class="intro">
+      <h1>Design <em>studies</em></h1>
+      <p>These are four of my personal projects. Pick one to see how I made it and what I’d need to get started on yours.</p>
+    </div>
+    <nav aria-label="Jump to a study">
+      <a href="#emberfox"><span class="number">01</span>Logo redraw</a>
+      <a href="#speaker"><span class="number">02</span>Amazon images</a>
+      <a href="#solfold"><span class="number">03</span>Logo design</a>
+      <a href="#shorts"><span class="number">04</span>Shorts &amp; Reels</a>
+    </nav>
+  </header>
+  <main>
+    <article id="emberfox" aria-labelledby="fox-title">
+      <p class="label"><span class="number">01</span>Vector logo redraw</p>
+      <img src="Emberfox.png" width="1200" height="1500" alt="A tiny, pixelated orange fox beside the smooth vector redraw. A cream crescent and star sit inside the curled tail.">
+      <div class="copy">
+        <h2 id="fox-title">Emberfox</h2>
+        <p>I started with a 32 × 32 pixel PNG and redrew the fox for print. I traced the curve of the tail and the little crescent as vector paths so both stay sharp at any size.</p>
+        <p><strong>For your print job,</strong> send me the clearest copy of your logo, what you’re printing and any file requirements from your printer.</p>
+        <a class="gig" href="https://www.fiverr.com/mackmorton1/redraw-your-pixelated-logo-as-a-vector-svg-and-pdf-for-print">Logo redraws on Fiverr <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article id="speaker" aria-labelledby="speaker-title">
+      <p class="label"><span class="number">02</span>Amazon listing images</p>
+      <img src="Speaker.png" loading="lazy" width="1200" height="1500" alt="A teal speaker shown in separate layers. Two yellow lines point to the round drivers just behind the grille.">
+      <div class="copy">
+        <h2 id="speaker-title">Behind the grille</h2>
+        <p>How many drivers are in that speaker? I pulled apart my own 3D concept and used a yellow line for each of the two drivers so shoppers can spot them at a glance.</p>
+        <p><strong>For your listing,</strong> I work from photos you supply. Send all the angles you want to show, including any inside views, plus the product facts and a question shoppers ask.</p>
+        <a class="gig" href="https://www.fiverr.com/mackmorton1/design-amazon-product-listing-images-and-feature-infographics">Amazon images on Fiverr <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article id="solfold" aria-labelledby="solfold-title">
+      <p class="label"><span class="number">03</span>Custom logo design</p>
+      <img src="Solfold.png" loading="lazy" width="1200" height="1500" alt="A pleated cream lampshade over an orange circle. Arcs of light spread out above the lowercase Solfold name.">
+      <div class="copy">
+        <h2 id="solfold-title">Solfold</h2>
+        <p>Solfold is a fictional lighting studio. I designed its logo to fit on a tiny label. The small mark in the top corner shows how the folded shade and circle of light work without the name.</p>
+        <p><strong>For your logo,</strong> send me your business name, who you work with and where people will see the design first.</p>
+        <a class="gig" href="https://www.fiverr.com/mackmorton1/design-a-custom-minimalist-logo-for-your-small-business">Logo design on Fiverr <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article id="shorts" aria-labelledby="shorts-title">
+      <p class="label"><span class="number">04</span>Shorts &amp; Reels editing</p>
+      <img src="Shorts.png" loading="lazy" width="1200" height="1500" alt="Café stand assembly captions at 19.2, 21.0, 22.8 and 24.6 seconds. Unfold the feet, fit the uprights, hang the banner, lock the rail.">
+      <div class="copy">
+        <h2 id="shorts-title">The café stand</h2>
+        <p>I wanted my café stand demo to make sense on mute. I timed each English caption to the next step, from unfolding the feet at 19.2 seconds to locking the rail at 24.6.</p>
+        <p><strong>For your edit,</strong> send me your footage, the start and end times and the moment you want to keep. I’ll cut your clip vertically and time the English captions.</p>
+        <a class="gig" href="https://www.fiverr.com/mackmorton1/edit-youtube-shorts-and-instagram-reels-with-english-captions">Video editing on Fiverr <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <span>Message me through the matching gig on Fiverr.</span>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
