@@ -96,6 +96,28 @@
       .intro { grid-template-columns: 61% 1fr; }
       article:nth-child(even) .label, article:nth-child(even) .copy { margin-left: 8%; }
     }
+    .second-look {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: .3rem .75rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--rule);
+      text-decoration: none;
+    }
+    .second-look strong { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1; letter-spacing: -.055em; }
+    .second-look em { color: var(--rust); font: italic 1em Georgia, serif; }
+    .second-look .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; grid-column: 1 / -1; margin-bottom: .55rem; }
+    .second-look img { grid-area: auto; }
+    .second-look .note { grid-column: 1 / -1; font-size: .95rem; text-wrap: balance; }
+    .second-look .view { font-size: .95rem; font-weight: bold; text-decoration: underline; }
+    @media (min-width: 46rem) {
+      .second-look { grid-template-columns: 1fr 42% auto; column-gap: 3%; }
+      .second-look strong { align-self: end; }
+      .second-look .strip { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+      .second-look .view { grid-area: 1 / 3 / 3 / 4; }
+      .second-look .note { grid-column: 1; align-self: start; }
+    }
   </style>
 </head>
 <body>
@@ -111,6 +133,16 @@
       <a href="#solfold"><span class="number">03</span>Logo design</a>
       <a href="#shorts"><span class="number">04</span>Shorts &amp; Reels</a>
     </nav>
+    <a class="second-look" href="pictures/">
+      <span class="strip">
+        <img src="pictures/thumbs/switchback.webp" width="800" height="533" alt="">
+        <img src="pictures/thumbs/shelter.webp" width="800" height="533" alt="">
+        <img src="pictures/thumbs/moonwash.webp" width="800" height="533" alt="">
+      </span>
+      <strong>Second <em>Look</em></strong>
+      <span class="view">View gallery <span aria-hidden="true">→</span></span>
+      <span class="note">30 personal Blender scenes in six chapters.</span>
+    </a>
   </header>
   <main>
     <article id="emberfox" aria-labelledby="fox-title">

@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Second Look — Mack Morton</title>
+  <meta name="author" content="Mack Morton">
+  <meta name="description" content="30 imagined scenes in 6 chapters. A personal collection of Blender artwork by Mack Morton.">
+  <meta name="theme-color" content="#f9f7f1">
+  <link rel="canonical" href="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/pictures/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Second Look — Mack Morton">
+  <meta property="og:description" content="30 imagined scenes in 6 chapters. A personal collection of Blender artwork by Mack Morton.">
+  <meta property="og:url" content="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/pictures/">
+  <meta property="og:image" content="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/pictures/images/switchback.webp">
+  <meta property="og:image:alt" content="A golden jet chases a dark rival along a cliffside waterway as waterfalls pour from white arches.">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1280">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+:root {
+  --paper: #f9f7f1;
+  --ink: #17191b;
+  --rust: #a83913;
+  --gutter: clamp(18px, 4vw, 74px);
+  --serif: Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 100%/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, p, h1, h2 { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; padding: 0; font: inherit; color: inherit; background: none; }
+button, summary { cursor: pointer; }
+svg { display: block; width: 1em; height: 1em; stroke: currentColor; stroke-width: 1.6; fill: none; }
+img { display: block; width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+[tabindex="-1"]:focus { outline: 0; }
+::selection { background: var(--rust); color: var(--paper); }
+.book { max-width: 1560px; margin-inline: auto; width: calc(100% - 2 * var(--gutter)); }
+.masthead, footer, .running-head, .opening, .intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.masthead { border-bottom: 1px solid; min-height: clamp(60px, 5.1vw, 82px); }
+.masthead > *, footer a, summary, .source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 9px;
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: -.022em;
+}
+.name { font-size: 1.2rem; letter-spacing: -.05em; }
+.name::before {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  margin: 0 .65rem .65rem 0;
+  background: var(--rust);
+  box-shadow: .65rem 0, 0 .65rem, .65rem .65rem;
+}
+.opening {
+  padding-block: clamp(26px, 2.9vw, 46px) clamp(24px, 2.6vw, 40px);
+  align-items: baseline;
+}
+h1 {
+  margin-left: -.045em;
+  font-size: clamp(3rem, 9.8vw, 10.4rem);
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+h1 em {
+  color: var(--rust);
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+.opening p, b, .counter {
+  font: 500 clamp(.75rem, .92vw, .875rem)/1.4 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  letter-spacing: .015em;
+}
+.opening p { text-transform: uppercase; }
+.opening p span { color: var(--rust); padding-inline: .25em; }
+b { color: var(--rust); }
+.index {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.15vw, 20px);
+  margin-bottom: clamp(30px, 3.3vw, 56px);
+}
+.index a { display: block; }
+.index img, .print { background: #ece9df; }
+.index span {
+  display: flex;
+  align-items: baseline;
+  gap: .6em;
+  margin-top: .62em;
+  font-size: clamp(.875rem, 1.13vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: -.028em;
+}
+.index b { font-size: .82em; }
+section { padding-bottom: clamp(52px, 6vw, 106px); }
+.running-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  gap: 12px;
+  background: var(--paper);
+  padding-block: clamp(6px, .85vw, 16px);
+  border-top: 1px solid;
+  border-bottom: 1px solid #ccc9c0;
+}
+.running-head:has(details[open]) { z-index: 2; }
+.running-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(10px, 1.2vw, 22px);
+  font-size: clamp(1.7rem, 3.2vw, 3.3rem);
+  letter-spacing: -.055em;
+  line-height: 1.13;
+}
+.running-head b { font-size: clamp(.8rem, 1.1vw, 1.05rem); }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary svg { color: var(--rust); }
+details[open] summary svg { transform: rotate(180deg); }
+details nav {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: min(252px, 100%);
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border: 1px solid;
+  padding: 6px 18px;
+  box-shadow: 0 10px 25px #17191b1f;
+}
+details a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 46px;
+  font-size: .94rem;
+  letter-spacing: -.02em;
+}
+details a + a { border-top: 1px solid #d9d5cb; }
+details [aria-current] { color: var(--rust); font-weight: 700; }
+.intro {
+  gap: .7em 2em;
+  align-items: baseline;
+  padding-block: clamp(14px, 1.35vw, 24px);
+}
+.intro p:first-child {
+  font: italic clamp(1.35rem, 2vw, 2.125rem)/1.15 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.intro p + p {
+  font-size: clamp(.95rem, 1.12vw, 1.12rem);
+  letter-spacing: -.012em;
+  color: #52514c;
+  text-align: right;
+  text-wrap: pretty;
+}
+.prints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.75vw, 32px); }
+.print { display: block; scroll-margin-top: 100px; }
+.enhanced .print { cursor: zoom-in; }
+footer { border-top: 1px solid; padding: 14px 0 34px; flex-wrap: wrap; }
+.compare { color: var(--rust); text-decoration: underline; text-underline-offset: 4px; }
+
+/* The full-bleed viewer keeps controls and text outside the artwork. */
+dialog:not([open]) { display: none; }
+html:has(dialog[open]) { overflow: hidden; }
+dialog::backdrop { background: #111213; }
+dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0 clamp(16px, 3vw, 58px);
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: #111213;
+  color: var(--paper);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(120px, 1fr) auto;
+  gap: 0 16px;
+  overscroll-behavior: contain;
+}
+dialog :focus-visible { outline: 2px solid; outline-offset: 1px; }
+.viewer-bar, .controls { display: flex; gap: clamp(8px, 1.5vw, 24px); align-items: center; }
+.viewer-bar { grid-column: 1 / -1; min-height: clamp(56px, 8vh, 80px); flex-wrap: wrap; }
+.counter { margin-right: auto; }
+.source { font-size: .875rem; font-weight: normal; }
+.source svg { width: .85em; }
+button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #ffffff66;
+  font-size: 1.42rem;
+}
+.close { border-color: transparent; }
+.clay { width: auto; padding-inline: 14px; border-radius: 99px; font-size: .875rem; }
+.clay[aria-disabled] { cursor: progress; }
+.stage { grid-column: 1 / -1; min-height: 0; touch-action: pan-y pinch-zoom; }
+.stage img { height: 100%; object-fit: contain; }
+.viewer-info { padding-block: clamp(14px, 2.1vh, 32px); align-self: center; }
+.viewer-info h2 { font: italic clamp(1.45rem, 2.2vw, 2.25rem)/1.14 var(--serif); letter-spacing: -.03em; }
+.viewer-info p { font-size: clamp(.875rem, 1.05vw, 1.05rem); color: #d5d2ca; }
+.viewer-info p:not(:empty) { margin-top: 5px; }
+@media (hover: hover) {
+  .book a:hover, summary:hover { color: var(--rust); }
+  .index a:hover img { outline: 2px solid var(--rust); outline-offset: 2px; }
+  button:hover { background: var(--paper); color: var(--ink); }
+  .source:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button, .book a, summary { transition: color .16s, background-color .16s; }
+}
+@media (max-width: 980px) {
+  .index { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
+  .index span { font-size: .95rem; }
+  .intro { display: block; }
+  .intro p + p { text-align: left; margin-top: 5px; }
+}
+@media (max-width: 740px) {
+  :root { --gutter: clamp(15px, 4.6vw, 30px); }
+  .name { font-size: 1.03rem; gap: 7px; }
+  .masthead a, footer a, summary { font-size: .83rem; gap: 6px; }
+  .opening { display: block; padding-block: 25px 19px; }
+  h1 { font-size: 15vw; }
+  .opening p { margin-top: 13px; }
+  .index { gap: 14px 9px; }
+  .index span { margin-top: 6px; font-size: clamp(.79rem, 2.6vw, .95rem); line-height: 1.18; }
+  .index b { display: none; }
+  .prints { grid-template-columns: 1fr; gap: 14px; }
+  .running-head h2 { font-size: clamp(1.35rem, 6.3vw, 1.85rem); }
+  .compare { order: -1; width: 100%; justify-content: center; text-align: center; }
+  .viewer-bar { gap: 8px; }
+  .controls { gap: 6px; }
+  button { width: 44px; height: 44px; }
+  .counter { font-size: .72rem; }
+}
+@media (max-width: 380px) {
+  .viewer-bar { gap: 5px; }
+  .clay { padding-inline: 9px; font-size: .8rem; }
+  .source { gap: 5px; font-size: .8rem; }
+}
+@media (max-aspect-ratio: 5/6) {
+  dialog[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; }
+  .viewer-bar { align-self: start; }
+  .stage { width: 100%; aspect-ratio: 3 / 2; }
+  .controls { align-self: end; justify-content: space-between; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+}
+@media (max-height: 500px) {
+  .viewer-bar { min-height: 46px; }
+  .viewer-info { padding-block: 8px; }
+  .viewer-info h2 { font-size: 1.25rem; }
+  .viewer-info p:not(:empty) { margin-top: 1px; font-size: .8rem; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="book">
+    <header class="masthead">
+      <span class="name">Mack Morton</span>
+      <a href="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 8H1m6-6L1 8l6 6"/></svg> Design studies</a>
+    </header>
+    <main>
+      <div class="opening" id="index" tabindex="-1">
+        <h1>Second <em>Look</em></h1>
+        <p>30 Blender scenes <span>·</span> 6 chapters</p>
+      </div>
+      <nav class="index" aria-label="Picture index">
+        <a href="#video-games">
+          <img src="thumbs/orchard-heist.webp" width="1920" height="1280" alt="">
+          <span><b>01</b>Video games</span>
+        </a>
+        <a href="#real-life">
+          <img src="thumbs/flower-market.webp" width="1920" height="1280" alt="">
+          <span><b>02</b>Real life</span>
+        </a>
+        <a href="#fiction">
+          <img src="thumbs/lunch-break.webp" width="1920" height="1280" alt="">
+          <span><b>03</b>Fiction</span>
+        </a>
+        <a href="#wildlife">
+          <img src="thumbs/shelter.webp" width="1920" height="1280" alt="">
+          <span><b>04</b>Wildlife</span>
+        </a>
+        <a href="#soft-architecture">
+          <img src="thumbs/departure-hall.webp" width="1920" height="1280" alt="">
+          <span><b>05</b>Soft architecture</span>
+        </a>
+        <a href="#places">
+          <img src="thumbs/after-the-gale.webp" width="1920" height="1280" alt="">
+          <span><b>06</b>Places</span>
+        </a>
+      </nav>
+      <section id="video-games" aria-label="Video games" tabindex="-1">
+        <header class="running-head">
+          <h2><b>01</b><span>Video games</span></h2>
+          <details>
+            <summary>Chapters <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg></summary>
+            <nav aria-label="Jump to chapter">
+              <a href="#index">Picture index ↑</a>
+              <a href="#video-games" aria-current="location"><b>01</b>Video games</a><a href="#real-life"><b>02</b>Real life</a><a href="#fiction"><b>03</b>Fiction</a><a href="#wildlife"><b>04</b>Wildlife</a><a href="#soft-architecture"><b>05</b>Soft architecture</a><a href="#places"><b>06</b>Places</a>
+            </nav>
+          </details>
+        </header>
+        <div class="intro">
+          <p>One move left</p>
+          <p>Ten game concepts caught just before a turn, a theft or a narrow escape.</p>
+        </div>
+        <div class="prints">
+          <a class="print" id="switchback" href="images/switchback.webp"
+             data-title="Switchback" data-caption="There’s room to pass if you take the spray head-on." aria-label="View Switchback. A golden jet chases a dark rival along a cliffside waterway as waterfalls pour from white arches.">
+            <img src="thumbs/switchback.webp" alt="A golden jet chases a dark rival along a cliffside waterway as waterfalls pour from white arches." width="1920" height="1280"
+                 loading="eager" decoding="async"
+                 srcset="thumbs/switchback.webp 800w, images/switchback.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="bell-diver" href="images/bell-diver.webp"
+             data-title="Bell Diver" data-caption="The pilot has just enough cable to clear the last rib." aria-label="View Bell Diver. A pilot sits inside a copper diving bell as a school of fish slips between enormous ribs.">
+            <img src="thumbs/bell-diver.webp" alt="A pilot sits inside a copper diving bell as a school of fish slips between enormous ribs." width="1920" height="1280"
+                 loading="eager" decoding="async"
+                 srcset="thumbs/bell-diver.webp 800w, images/bell-diver.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="orchard-heist" href="images/orchard-heist.webp" data-clay="clay/orchard-heist.webp" data-clay-alt="Clay view. A mechanical beetle holds a faceted jewel with a leafy stem in its jaws."
+             data-title="Orchard Heist" data-caption="With the ruby in its jaws, the beetle has to back out." aria-label="View Orchard Heist. A mechanical beetle carries a ruby with a leafy stem between red laser beams.">
+            <img src="thumbs/orchard-heist.webp" alt="A mechanical beetle carries a ruby with a leafy stem between red laser beams." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/orchard-heist.webp 800w, images/orchard-heist.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="spore-ferry" href="images/spore-ferry.webp"
+             data-title="Spore Ferry" data-caption="The mail has to reach the lead ferry before the wind changes." aria-label="View Spore Ferry. A hare pilots a lantern-lit basket beneath a pink mushroom cap, with three more ferries in the distance.">
+            <img src="thumbs/spore-ferry.webp" alt="A hare pilots a lantern-lit basket beneath a pink mushroom cap, with three more ferries in the distance." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/spore-ferry.webp 800w, images/spore-ferry.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="salt-run" href="images/salt-run.webp"
+             data-title="Salt Run" data-caption="One turn of the key buys six more steps." aria-label="View Salt Run. A ship with striped sails, jointed legs and a winding key strides between flags on a pink salt flat.">
+            <img src="thumbs/salt-run.webp" alt="A ship with striped sails, jointed legs and a winding key strides between flags on a pink salt flat." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/salt-run.webp 800w, images/salt-run.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="split-circuit" href="images/split-circuit.webp"
+             data-title="Split Circuit" data-caption="Halfway round the bend, the ceiling becomes the fast lane." aria-label="View Split Circuit. A red sprinter races along a glowing rail while a white rival runs upside down overhead.">
+            <img src="thumbs/split-circuit.webp" alt="A red sprinter races along a glowing rail while a white rival runs upside down overhead." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/split-circuit.webp 800w, images/split-circuit.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="rootpost" href="images/rootpost.webp"
+             data-title="Rootpost" data-caption="The queen’s letter is on its way to the wrong floor." aria-label="View Rootpost. Ants carry letters and parcels through two levels of tunnels beneath a red mailbox.">
+            <img src="thumbs/rootpost.webp" alt="Ants carry letters and parcels through two levels of tunnels beneath a red mailbox." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/rootpost.webp 800w, images/rootpost.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="porcelain-siege" href="images/porcelain-siege.webp"
+             data-title="Porcelain Siege" data-caption="The fleet has until the next pour to board." aria-label="View Porcelain Siege. Tiny sailboats surround a blue and white teapot with turrets and cannons on a sea of tea.">
+            <img src="thumbs/porcelain-siege.webp" alt="Tiny sailboats surround a blue and white teapot with turrets and cannons on a sea of tea." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/porcelain-siege.webp 800w, images/porcelain-siege.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="kite-vault" href="images/kite-vault.webp"
+             data-title="Kite Vault" data-caption="One clean dive will thread all three rings." aria-label="View Kite Vault. A courier on a patterned kite dives towards three red and gold hoops between stone towers.">
+            <img src="thumbs/kite-vault.webp" alt="A courier on a patterned kite dives towards three red and gold hoops between stone towers." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/kite-vault.webp 800w, images/kite-vault.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="umbra-gate" href="images/umbra-gate.webp"
+             data-title="Umbra Gate" data-caption="Turn the last crescent and the floor unlocks." aria-label="View Umbra Gate. A small figure stands at the edge of a circular stone dial where beams of light link golden crescents.">
+            <img src="thumbs/umbra-gate.webp" alt="A small figure stands at the edge of a circular stone dial where beams of light link golden crescents." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/umbra-gate.webp 800w, images/umbra-gate.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+        </div>
+      </section>
+      <section id="real-life" aria-label="Real life" tabindex="-1">
+        <header class="running-head">
+          <h2><b>02</b><span>Real life</span></h2>
+          <details>
+            <summary>Chapters <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg></summary>
+            <nav aria-label="Jump to chapter">
+              <a href="#index">Picture index ↑</a>
+              <a href="#video-games"><b>01</b>Video games</a><a href="#real-life" aria-current="location"><b>02</b>Real life</a><a href="#fiction"><b>03</b>Fiction</a><a href="#wildlife"><b>04</b>Wildlife</a><a href="#soft-architecture"><b>05</b>Soft architecture</a><a href="#places"><b>06</b>Places</a>
+            </nav>
+          </details>
+        </header>
+        <div class="intro">
+          <p>Before opening</p>
+          <p>The lights are on and there’s still time to hear the bread crackle.</p>
+        </div>
+        <div class="prints">
+          <a class="print" id="house-lights" href="images/house-lights.webp"
+             data-title="House Lights" data-caption="From the wings, you can hear the first coat hangers slide." aria-label="View House Lights. A single lamp stands between red stage curtains facing empty seats and two gilded balconies.">
+            <img src="thumbs/house-lights.webp" alt="A single lamp stands between red stage curtains facing empty seats and two gilded balconies." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/house-lights.webp 800w, images/house-lights.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="first-batch" href="images/first-batch.webp"
+             data-title="First Batch" data-caption="The baker saves the one with the wheat stalk for a neighbour." aria-label="View First Batch. Two flour-dusted loaves, one scored with a wheat stalk, sit beside a woven basket and a blade.">
+            <img src="thumbs/first-batch.webp" alt="Two flour-dusted loaves, one scored with a wheat stalk, sit beside a woven basket and a blade." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/first-batch.webp 800w, images/first-batch.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="flower-market" href="images/flower-market.webp"
+             data-title="Flower Market" data-caption="The loose one will ride home in a bicycle basket." aria-label="View Flower Market. A single red tulip lies on wet paving stones in front of three metal pails of tulips.">
+            <img src="thumbs/flower-market.webp" alt="A single red tulip lies on wet paving stones in front of three metal pails of tulips." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/flower-market.webp 800w, images/flower-market.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="first-chair" href="images/first-chair.webp" data-clay="clay/first-chair.webp" data-clay-alt="Clay view. An empty barber chair stands beside a pole and a wall of mirrors."
+             data-title="First Chair" data-caption="At seven fifty the barber will hear the same two knocks." aria-label="View First Chair. An empty burgundy barber chair stands beside a striped pole and a wall of mirrors.">
+            <img src="thumbs/first-chair.webp" alt="An empty burgundy barber chair stands beside a striped pole and a wall of mirrors." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/first-chair.webp 800w, images/first-chair.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+        </div>
+      </section>
+      <section id="fiction" aria-label="Fiction" tabindex="-1">
+        <header class="running-head">
+          <h2><b>03</b><span>Fiction</span></h2>
+          <details>
+            <summary>Chapters <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg></summary>
+            <nav aria-label="Jump to chapter">
+              <a href="#index">Picture index ↑</a>
+              <a href="#video-games"><b>01</b>Video games</a><a href="#real-life"><b>02</b>Real life</a><a href="#fiction" aria-current="location"><b>03</b>Fiction</a><a href="#wildlife"><b>04</b>Wildlife</a><a href="#soft-architecture"><b>05</b>Soft architecture</a><a href="#places"><b>06</b>Places</a>
+            </nav>
+          </details>
+        </header>
+        <div class="intro">
+          <p>Weather bureau</p>
+          <p>Someone has to wind the sun up in the morning.</p>
+        </div>
+        <div class="prints">
+          <a class="print" id="day-winder" href="images/day-winder.webp"
+             data-title="Day Winder" data-caption="A snag in the cloth gives the town six extra minutes of sunrise." aria-label="View Day Winder. A sunrise over purple hills stretches between brass rollers on a table with sewing supplies.">
+            <img src="thumbs/day-winder.webp" alt="A sunrise over purple hills stretches between brass rollers on a table with sewing supplies." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/day-winder.webp 800w, images/day-winder.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="coat-check" href="images/coat-check.webp"
+             data-title="Coat Check" data-caption="Whoever checked the thunderstorm has lost their ticket." aria-label="View Coat Check. Three clouds on brass hooks drop snow, lightning and golden stars into separate trays.">
+            <img src="thumbs/coat-check.webp" alt="Three clouds on brass hooks drop snow, lightning and golden stars into separate trays." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/coat-check.webp 800w, images/coat-check.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="lunch-break" href="images/lunch-break.webp" data-clay="clay/lunch-break.webp" data-clay-alt="Clay view. A case beside a mug holds a miniature cabin, fir trees and a winding stream."
+             data-title="Lunch Break" data-caption="There’s time to walk to the cabin before the coffee cools." aria-label="View Lunch Break. An open case beside a red mug holds a tiny snowbound cabin, fir trees and a winding stream.">
+            <img src="thumbs/lunch-break.webp" alt="An open case beside a red mug holds a tiny snowbound cabin, fir trees and a winding stream." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/lunch-break.webp 800w, images/lunch-break.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="moonwash" href="images/moonwash.webp"
+             data-title="Moonwash" data-caption="The night shift left a thumbprint on the full moon." aria-label="View Moonwash. A black cat watches seven phases of the moon glow on a clothesline above a rain-soaked courtyard.">
+            <img src="thumbs/moonwash.webp" alt="A black cat watches seven phases of the moon glow on a clothesline above a rain-soaked courtyard." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/moonwash.webp 800w, images/moonwash.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+        </div>
+      </section>
+      <section id="wildlife" aria-label="Wildlife" tabindex="-1">
+        <header class="running-head">
+          <h2><b>04</b><span>Wildlife</span></h2>
+          <details>
+            <summary>Chapters <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg></summary>
+            <nav aria-label="Jump to chapter">
+              <a href="#index">Picture index ↑</a>
+              <a href="#video-games"><b>01</b>Video games</a><a href="#real-life"><b>02</b>Real life</a><a href="#fiction"><b>03</b>Fiction</a><a href="#wildlife" aria-current="location"><b>04</b>Wildlife</a><a href="#soft-architecture"><b>05</b>Soft architecture</a><a href="#places"><b>06</b>Places</a>
+            </nav>
+          </details>
+        </header>
+        <div class="intro">
+          <p>Waterline</p>
+          <p>A beak above the surface, six feet on it and a shadow below.</p>
+        </div>
+        <div class="prints">
+          <a class="print" id="the-watch" href="images/the-watch.webp" data-clay="clay/the-watch.webp" data-clay-alt="Clay view. A kingfisher perches on a branch in front of reeds."
+             data-title="The Watch" data-caption="One flash of silver below will empty the branch." aria-label="View The Watch. A blue and orange kingfisher perches on a lichen-covered branch against blurred reeds.">
+            <img src="thumbs/the-watch.webp" alt="A blue and orange kingfisher perches on a lichen-covered branch against blurred reeds." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/the-watch.webp 800w, images/the-watch.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="surface-tension" href="images/surface-tension.webp"
+             data-title="Surface Tension" data-caption="By the time the rings meet, the strider is gone." aria-label="View Surface Tension. A water strider rests on a blue and peach reflection, its long legs surrounded by ripples.">
+            <img src="thumbs/surface-tension.webp" alt="A water strider rests on a blue and peach reflection, its long legs surrounded by ripples." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/surface-tension.webp 800w, images/surface-tension.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="shelter" href="images/shelter.webp"
+             data-title="Shelter" data-caption="The smallest fish keeps pace with each pulse of the bell." aria-label="View Shelter. Small orange fish swim inside the translucent pink bell of a jellyfish trailing long tentacles.">
+            <img src="thumbs/shelter.webp" alt="Small orange fish swim inside the translucent pink bell of a jellyfish trailing long tentacles." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/shelter.webp 800w, images/shelter.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="passing-shadow" href="images/passing-shadow.webp"
+             data-title="Passing Shadow" data-caption="For a moment the little fish swim in shade." aria-label="View Passing Shadow. Seen from above, a spotted eagle ray and several small fish cast shadows on the pale seabed.">
+            <img src="thumbs/passing-shadow.webp" alt="Seen from above, a spotted eagle ray and several small fish cast shadows on the pale seabed." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/passing-shadow.webp 800w, images/passing-shadow.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+        </div>
+      </section>
+      <section id="soft-architecture" aria-label="Soft architecture" tabindex="-1">
+        <header class="running-head">
+          <h2><b>05</b><span>Soft architecture</span></h2>
+          <details>
+            <summary>Chapters <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg></summary>
+            <nav aria-label="Jump to chapter">
+              <a href="#index">Picture index ↑</a>
+              <a href="#video-games"><b>01</b>Video games</a><a href="#real-life"><b>02</b>Real life</a><a href="#fiction"><b>03</b>Fiction</a><a href="#wildlife"><b>04</b>Wildlife</a><a href="#soft-architecture" aria-current="location"><b>05</b>Soft architecture</a><a href="#places"><b>06</b>Places</a>
+            </nav>
+          </details>
+        </header>
+        <div class="intro">
+          <p>Rooms by the metre</p>
+          <p>I gave the station a lace roof and the foundry a ladle of molten yarn.</p>
+        </div>
+        <div class="prints">
+          <a class="print" id="night-train" href="images/night-train.webp"
+             data-title="Night Train" data-caption="The rabbit stays up to count the tunnels." aria-label="View Night Train. A plush rabbit in a red scarf sits on a lower bunk across from train windows framing moonlit peaks.">
+            <img src="thumbs/night-train.webp" alt="A plush rabbit in a red scarf sits on a lower bunk across from train windows framing moonlit peaks." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/night-train.webp 800w, images/night-train.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="reading-room" href="images/reading-room.webp"
+             data-title="Reading Room" data-caption="The bookmark is making a break for the lamp." aria-label="View Reading Room. Fabric moths rise above an open book of stitched flowers beside a lamp and a ball of red yarn.">
+            <img src="thumbs/reading-room.webp" alt="Fabric moths rise above an open book of stitched flowers beside a lamp and a ball of red yarn." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/reading-room.webp 800w, images/reading-room.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="departure-hall" href="images/departure-hall.webp" data-clay="clay/departure-hall.webp" data-clay-alt="Clay view. Three suitcases sit beneath an intricate station roof beside a train."
+             data-title="Departure Hall" data-caption="One case is packed for a much shorter trip." aria-label="View Departure Hall. Three plaid suitcases sit beneath the lace roof of a station beside a green train.">
+            <img src="thumbs/departure-hall.webp" alt="Three plaid suitcases sit beneath the lace roof of a station beside a green train." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/departure-hall.webp 800w, images/departure-hall.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="the-mill" href="images/the-mill.webp"
+             data-title="The Mill" data-caption="The night crew has a whole spool to fill before dawn." aria-label="View The Mill. A suspended ladle pours glowing yarn onto a spool beneath knitted smokestacks.">
+            <img src="thumbs/the-mill.webp" alt="A suspended ladle pours glowing yarn onto a spool beneath knitted smokestacks." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/the-mill.webp 800w, images/the-mill.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+        </div>
+      </section>
+      <section id="places" aria-label="Places" tabindex="-1">
+        <header class="running-head">
+          <h2><b>06</b><span>Places</span></h2>
+          <details>
+            <summary>Chapters <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg></summary>
+            <nav aria-label="Jump to chapter">
+              <a href="#index">Picture index ↑</a>
+              <a href="#video-games"><b>01</b>Video games</a><a href="#real-life"><b>02</b>Real life</a><a href="#fiction"><b>03</b>Fiction</a><a href="#wildlife"><b>04</b>Wildlife</a><a href="#soft-architecture"><b>05</b>Soft architecture</a><a href="#places" aria-current="location"><b>06</b>Places</a>
+            </nav>
+          </details>
+        </header>
+        <div class="intro">
+          <p>Wind maps</p>
+          <p>Follow the hems, the treetops and the tail of a torn kite.</p>
+        </div>
+        <div class="prints">
+          <a class="print" id="washday" href="images/washday.webp" data-clay="clay/washday.webp" data-clay-alt="Clay view. Sheets billow on lines between buildings with shuttered windows."
+             data-title="Washday" data-caption="The neighbours can tell when the sheets are dry by the sound." aria-label="View Washday. White laundry billows between ochre buildings with dark green shutters under a deep blue sky.">
+            <img src="thumbs/washday.webp" alt="White laundry billows between ochre buildings with dark green shutters under a deep blue sky." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/washday.webp 800w, images/washday.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="headland" href="images/headland.webp"
+             data-title="Headland" data-caption="Even on a still day the cypresses point out to sea." aria-label="View Headland. A path winds past leaning cypresses and low stone walls to a red-roofed building above the sea.">
+            <img src="thumbs/headland.webp" alt="A path winds past leaning cypresses and low stone walls to a red-roofed building above the sea." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/headland.webp 800w, images/headland.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="after-the-gale" href="images/after-the-gale.webp"
+             data-title="After the Gale" data-caption="Someone has been back twice with a longer stick." aria-label="View After the Gale. A torn red kite hangs from a bare branch above a snowy park lined with lamps.">
+            <img src="thumbs/after-the-gale.webp" alt="A torn red kite hangs from a bare branch above a snowy park lined with lamps." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/after-the-gale.webp 800w, images/after-the-gale.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+          <a class="print" id="black-beach" href="images/black-beach.webp"
+             data-title="Black Beach" data-caption="The wind drew waves where the tide couldn’t reach." aria-label="View Black Beach. Seen from above, a winding wooden fence casts long shadows across rippled black sand beside the surf.">
+            <img src="thumbs/black-beach.webp" alt="Seen from above, a winding wooden fence casts long shadows across rippled black sand beside the surf." width="1920" height="1280"
+                 loading="lazy" decoding="async"
+                 srcset="thumbs/black-beach.webp 800w, images/black-beach.webp 1920w"
+                 sizes="(max-width: 740px) 94vw, (min-width: 1700px) 770px, 46vw">
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://mrmackkm223-coder.github.io/moonlight-express/design-studies/">← Design studies</a>
+      <a class="compare" href="#orchard-heist" hidden>Compare the clay model and render in Orchard Heist</a>
+      <a href="#index">Picture index ↑</a>
+    </footer>
+  </div>
+  <dialog id="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
+    <div class="viewer-bar">
+      <span class="counter"></span>
+      <button type="button" class="clay" hidden>Show clay</button>
+      <a class="source" target="_blank" rel="noopener" aria-label="Open full size in a new tab">Full size
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
+      </a>
+      <button class="close" type="button" aria-label="Close viewer" autofocus>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg>
+      </button>
+    </div>
+    <div class="stage"></div>
+    <div class="viewer-info" aria-live="polite" aria-atomic="true">
+      <h2 id="viewer-title"></h2>
+      <p id="viewer-caption"></p>
+      <p class="clay-status"></p>
+    </div>
+    <div class="controls">
+      <button type="button" aria-label="Previous picture" class="prev">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m9-9-9 9 9 9"/></svg>
+      </button>
+      <button type="button" aria-label="Next picture" class="next">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-9-9 9 9-9 9"/></svg>
+      </button>
+    </div>
+  </dialog>
+  <script>
+(() => {
+  const menus = [...document.querySelectorAll('details')];
+  function collapseMenus(event) {
+    menus.forEach(menu => {
+      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    });
+  }
+  document.addEventListener('click', collapseMenus);
+  document.addEventListener('focusin', event => {
+    menus.forEach(menu => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const menu = menus.find(item => item.open);
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+
+  const viewer = document.getElementById('viewer');
+  if (typeof viewer.showModal !== 'function') return;
+  const prints = [...document.querySelectorAll('.print')];
+  const stage = viewer.querySelector('.stage');
+  const source = viewer.querySelector('.source');
+  const title = viewer.querySelector('h2');
+  const caption = viewer.querySelector('p');
+  const counter = viewer.querySelector('.counter');
+  const clay = viewer.querySelector('.clay');
+  const status = viewer.querySelector('.clay-status');
+  let current = -1;
+  let opener;
+  let finished;
+  let pending;
+
+  function showImage(image) {
+    pending = null;
+    clay.removeAttribute('aria-disabled');
+    status.textContent = '';
+    stage.replaceChildren(image);
+    source.href = image.src;
+    clay.textContent = image === finished ? 'Show clay' : 'Show finished';
+  }
+
+  clay.addEventListener('click', () => {
+    const print = prints[current];
+    if (pending || !print?.dataset.clay) return;
+    if (stage.firstElementChild !== finished) return showImage(finished);
+    const image = new Image();
+    pending = image;
+    clay.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Loading clay view…';
+    image.alt = print.dataset.clayAlt;
+    image.onload = () => {
+      if (image === pending) showImage(image);
+    };
+    image.onerror = () => {
+      if (image !== pending) return;
+      pending = null;
+      clay.removeAttribute('aria-disabled');
+      status.textContent = 'Couldn’t load the clay view. Try again.';
+    };
+    image.src = print.dataset.clay;
+  });
+
+  function display(index) {
+    if (index === current) return;
+    current = index;
+    const print = prints[index];
+    if (!print.dataset.clay && document.activeElement === clay) viewer.querySelector('.close').focus();
+    clay.hidden = !print.dataset.clay;
+    finished = new Image();
+    finished.alt = print.querySelector('img').alt;
+    finished.src = print.href;
+    showImage(finished);
+    title.textContent = print.dataset.title;
+    caption.textContent = print.dataset.caption;
+    counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + prints.length;
+    if (!viewer.open) viewer.showModal();
+  }
+
+  function syncLocation() {
+    const index = prints.findIndex(print => print.id === location.hash.slice(1));
+    if (index >= 0) {
+      display(index);
+    } else if (viewer.open) {
+      const returnTo = opener || prints[current];
+      const hash = location.hash;
+      viewer.close();
+      stage.replaceChildren();
+      pending = finished = null;
+      current = -1;
+      if (!opener) returnTo.scrollIntoView({block: 'center'});
+      returnTo.focus({preventScroll: true});
+      // History traversal can focus the chapter anchor after popstate.
+      requestAnimationFrame(() => {
+        if (!viewer.open && location.hash === hash &&
+            document.activeElement === document.getElementById(hash.slice(1))) {
+          returnTo.focus({preventScroll: true});
+        }
+      });
+      opener = null;
+    }
+  }
+
+  // One history entry per visit. A direct picture link has no gallery to go back to.
+  function closeViewer() {
+    if (history.state?.secondLook) {
+      history.back();
+    } else {
+      history.replaceState(null, '', '#' + prints[current].closest('section').id);
+      syncLocation();
+    }
+  }
+  function move(delta) {
+    const index = (current + delta + prints.length) % prints.length;
+    history.replaceState(history.state, '', '#' + prints[index].id);
+    display(index);
+  }
+  function enableViewer(link, index) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      history.pushState({secondLook: true}, '', '#' + prints[index].id);
+      event.preventDefault();
+      opener = link;
+      display(index);
+    });
+  }
+  prints.forEach(enableViewer);
+  const compare = document.querySelector('.compare');
+  const example = prints.findIndex(print => print.dataset.clay && '#' + print.id === compare.hash);
+  if (example >= 0) {
+    enableViewer(compare, example);
+    compare.hidden = false;
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && viewer.open) showImage(finished);
+  });
+  viewer.querySelector('.close').addEventListener('click', closeViewer);
+  viewer.querySelector('.prev').addEventListener('click', () => move(-1));
+  viewer.querySelector('.next').addEventListener('click', () => move(1));
+  viewer.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeViewer();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      move(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  let start;
+  stage.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive: true});
+  stage.addEventListener('touchcancel', () => { start = null; });
+  stage.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(45, 1.5 * Math.abs(dy))) move(dx < 0 ? 1 : -1);
+  }, {passive: true});
+  window.addEventListener('popstate', syncLocation);
+  window.addEventListener('hashchange', syncLocation);
+  document.documentElement.classList.add('enhanced');
+  syncLocation();
+})();
+
+  </script>
+</body>
+</html>
