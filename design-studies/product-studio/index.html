@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="See a coffee maker come apart, a record turn and light travel across a perfume bottle. 3D product renders and short animations by Mack Morton in Ottawa, working remotely.">
+  <title>3D product renders and animation | FWG Studio</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header class="mantle page">
+    <div class="name"><img width="42" height="36" src="mark.svg" alt="">FWG Studio</div>
+    <p class="place">Ottawa, Canada <span aria-hidden="true">/</span> Remote</p>
+  </header>
+
+  <main>
+    <section class="lead page" aria-labelledby="hero">
+      <div class="opening">
+        <p class="label">3D product renders &amp; animation</p>
+        <h1 id="hero">Show how<br>it <em>works.</em></h1>
+        <p class="pitch">I’m Mack Morton. I make stills and short films that show how your product fits together, moves or catches the light.</p>
+        <a class="quote" href="https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform">Request a quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+      </div>
+
+      <figure class="study hero" data-study="Daybreak">
+        <div class="frame">
+          <picture data-view="assembled">
+            <source media="(max-width: 490px)" srcset="media/daybreak-s.webp">
+            <img src="media/daybreak.webp" width="1800" height="1350" fetchpriority="high" alt="Daybreak, a polished metal coffee maker with an orange handle and matching lid knob.">
+          </picture>
+          <img data-view="exploded" loading="lazy" src="media/daybreak-exploded.webp" width="1800" height="1350" alt="Daybreak opened along a diagonal, with the seal between the filter plate and the basket." hidden>
+          <video data-view="film" playsinline controls preload="none" muted hidden aria-label="Daybreak animation, 7 seconds" aria-describedby="detail-one" src="media/daybreak.mp4"></video>
+        </div>
+        <div class="views" role="group" aria-label="Daybreak view" hidden>
+          <button type="button" data-mode="assembled" aria-pressed="true">Assembled</button>
+          <button type="button" data-mode="exploded" aria-pressed="false">Exploded</button>
+          <button type="button" data-mode="film"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6Z"/></svg><span>Play 7s</span></button>
+        </div>
+        <figcaption>
+          <h2><span class="folio" aria-hidden="true">01</span>Daybreak</h2>
+          <p id="detail-one">Watch the filter basket lift out of the coffee maker to see where the seal sits.</p>
+        </figcaption>
+        <p class="error" role="status" hidden></p>
+        <noscript><video controls muted playsinline preload="none" poster="media/daybreak-exploded.webp" aria-label="Daybreak coming apart" aria-describedby="detail-one" src="media/daybreak.mp4"></video></noscript>
+      </figure>
+    </section>
+
+    <section class="other page" aria-labelledby="studies">
+      <h2 id="studies" class="label">More studio studies</h2>
+      <div class="pair">
+        <figure class="study" data-study="Side A">
+          <div class="frame">
+            <img data-view="still" loading="lazy" src="media/sidea-s.webp" width="960" height="600" alt="A black record with an orange label on a teal and walnut turntable.">
+            <video data-view="film" controls muted playsinline preload="none" hidden src="media/sidea.mp4" aria-label="Side A animation, 5 seconds" aria-describedby="detail-two"></video>
+          </div>
+          <figcaption>
+            <div class="caption-line">
+              <h3><span class="folio" aria-hidden="true">02</span>Side A</h3>
+              <button type="button" data-mode="film" hidden><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6Z"/></svg><span>Play 5s</span></button>
+            </div>
+            <p id="detail-two">Follow the orange label through three turns. The camera stays still so the last frame loops back to the first.</p>
+          </figcaption>
+          <p class="error" role="status" hidden></p>
+          <noscript><video controls muted playsinline preload="none" poster="media/sidea-s.webp" aria-label="Side A vinyl loop" aria-describedby="detail-two" src="media/sidea.mp4"></video></noscript>
+        </figure>
+
+        <figure class="study" data-study="Sillage">
+          <div class="frame">
+            <img data-view="still" loading="lazy" src="media/perfume-s.webp" width="752" height="940" alt="Sillage N° 07 perfume in a square glass bottle with a ribbed metal cap.">
+            <video data-view="film" controls muted playsinline preload="none" hidden src="media/perfume.mp4" aria-label="Sillage animation, 6 seconds" aria-describedby="detail-three"></video>
+          </div>
+          <figcaption>
+            <div class="caption-line">
+              <h3><span class="folio" aria-hidden="true">03</span>Sillage N° 07</h3>
+              <button type="button" data-mode="film" hidden><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6Z"/></svg><span>Play 6s</span></button>
+            </div>
+            <p id="detail-three">A stripe of light travels from the glass shoulders to the grooves in the cap. Unmute to hear the soundtrack.</p>
+          </figcaption>
+          <p class="error" role="status" hidden></p>
+          <noscript><video controls muted playsinline preload="none" poster="media/perfume-s.webp" aria-label="Sillage light study" aria-describedby="detail-three" src="media/perfume.mp4"></video></noscript>
+        </figure>
+      </div>
+    </section>
+
+    <section class="rates" aria-labelledby="scope">
+      <div class="page details">
+        <div>
+          <p class="label">Working together</p>
+          <h2 id="scope">What will<br>it <em>cost?</em></h2>
+        </div>
+        <div class="list">
+          <div>
+            <h3>Product renders <span>By quote</span></h3>
+            <p>Tell me which angles you need, how many stills you want and where you’ll use them.</p>
+          </div>
+          <div>
+            <h3>Short animation <span>From US$150</span></h3>
+            <p>Up to 15 seconds with your ready-to-animate 3D model. You get one MP4 and one revision.</p>
+            <p>If you have photos or drawings, I’ll quote the modelling separately.</p>
+          </div>
+        </div>
+        <div class="close">
+          <h3>What should the viewer notice first?</h3>
+          <div>
+            <p>Include that detail, what files you have, where the work will appear and your target date. I’ll confirm the scope, timing and price before we start.</p>
+            <a class="quote" href="https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform">Request a quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="page">
+    <span class="name"><img width="42" height="36" src="mark.svg" alt="">FWG Studio</span>
+    <span>Mack Morton</span>
+  </footer>
+</body>
+</html>
