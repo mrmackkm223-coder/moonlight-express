@@ -8,7 +8,7 @@
   <title>3D product renders and animation | FWG Studio</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="studio.css">
-  <script defer src="viewer.js"></script>
+  <script defer src="viewer.js?v=2"></script>
 </head>
 <body>
   <header class="mantle page">
@@ -32,7 +32,7 @@
             <img src="media/daybreak.webp" width="1800" height="1350" fetchpriority="high" alt="Daybreak, a polished metal coffee maker with an orange handle and matching lid knob.">
           </picture>
           <img data-view="exploded" loading="lazy" src="media/daybreak-exploded.webp" width="1800" height="1350" alt="Daybreak opened along a diagonal, with the seal between the filter plate and the basket." hidden>
-          <video data-view="film" playsinline controls preload="none" muted hidden aria-label="Daybreak animation, 7 seconds" aria-describedby="detail-one" src="media/daybreak.mp4"></video>
+          <video data-view="film" playsinline controls preload="none" muted hidden aria-label="Daybreak animation, 7 seconds" aria-describedby="detail-one"><source media="(max-width: 640px)" src="media/daybreak-phone.mp4" type="video/mp4"><source src="media/daybreak-720.mp4" type="video/mp4"></video>
         </div>
         <div class="views" role="group" aria-label="Daybreak view" hidden>
           <button type="button" data-mode="assembled" aria-pressed="true">Assembled</button>
@@ -44,7 +44,7 @@
           <p id="detail-one">Watch the filter basket lift out of the coffee maker to see where the seal sits.</p>
         </figcaption>
         <p class="error" role="status" hidden></p>
-        <noscript><video controls muted playsinline preload="none" poster="media/daybreak-exploded.webp" aria-label="Daybreak coming apart" aria-describedby="detail-one" src="media/daybreak.mp4"></video></noscript>
+        <noscript><video controls muted playsinline preload="none" poster="media/daybreak-exploded.webp" aria-label="Daybreak coming apart" aria-describedby="detail-one"><source media="(max-width: 640px)" src="media/daybreak-phone.mp4" type="video/mp4"><source src="media/daybreak-720.mp4" type="video/mp4"></video></noscript>
       </figure>
     </section>
 
@@ -54,7 +54,7 @@
         <figure class="study" data-study="Side A">
           <div class="frame">
             <img data-view="still" loading="lazy" src="media/sidea-s.webp" width="960" height="600" alt="A black record with an orange label on a teal and walnut turntable.">
-            <video data-view="film" controls muted playsinline preload="none" hidden src="media/sidea.mp4" aria-label="Side A animation, 5 seconds" aria-describedby="detail-two"></video>
+            <video data-view="film" controls muted playsinline preload="none" hidden aria-label="Side A animation, 5 seconds" aria-describedby="detail-two"><source media="(max-width: 640px)" src="media/sidea-phone.mp4" type="video/mp4"><source src="media/sidea-720.mp4" type="video/mp4"></video>
           </div>
           <figcaption>
             <div class="caption-line">
@@ -64,13 +64,13 @@
             <p id="detail-two">Follow the orange label through three turns. The camera stays still so the last frame loops back to the first.</p>
           </figcaption>
           <p class="error" role="status" hidden></p>
-          <noscript><video controls muted playsinline preload="none" poster="media/sidea-s.webp" aria-label="Side A vinyl loop" aria-describedby="detail-two" src="media/sidea.mp4"></video></noscript>
+          <noscript><video controls muted playsinline preload="none" poster="media/sidea-s.webp" aria-label="Side A vinyl loop" aria-describedby="detail-two"><source media="(max-width: 640px)" src="media/sidea-phone.mp4" type="video/mp4"><source src="media/sidea-720.mp4" type="video/mp4"></video></noscript>
         </figure>
 
         <figure class="study" data-study="Sillage">
           <div class="frame">
             <img data-view="still" loading="lazy" src="media/perfume-s.webp" width="752" height="940" alt="Sillage N° 07 perfume in a square glass bottle with a ribbed metal cap.">
-            <video data-view="film" controls muted playsinline preload="none" hidden src="media/perfume.mp4" aria-label="Sillage animation, 6 seconds" aria-describedby="detail-three"></video>
+            <video data-view="film" controls muted playsinline preload="none" hidden aria-label="Sillage animation, 6 seconds" aria-describedby="detail-three"><source media="(max-width: 640px)" src="media/perfume-phone.mp4" type="video/mp4"><source src="media/perfume-720.mp4" type="video/mp4"></video>
           </div>
           <figcaption>
             <div class="caption-line">
@@ -80,7 +80,7 @@
             <p id="detail-three">A stripe of light travels from the glass shoulders to the grooves in the cap. Unmute to hear the soundtrack.</p>
           </figcaption>
           <p class="error" role="status" hidden></p>
-          <noscript><video controls muted playsinline preload="none" poster="media/perfume-s.webp" aria-label="Sillage light study" aria-describedby="detail-three" src="media/perfume.mp4"></video></noscript>
+          <noscript><video controls muted playsinline preload="none" poster="media/perfume-s.webp" aria-label="Sillage light study" aria-describedby="detail-three"><source media="(max-width: 640px)" src="media/perfume-phone.mp4" type="video/mp4"><source src="media/perfume-720.mp4" type="video/mp4"></video></noscript>
         </figure>
       </div>
     </section>

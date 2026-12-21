@@ -72,7 +72,7 @@ for (const figure of document.querySelectorAll('[data-study]')) {
     const request = ++version;
     show('film');
     if (film.ended) film.currentTime = 0;
-    if (film.error) film.load();
+    if (film.error || film.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) film.load();
     film.play().catch(reason => {
       if (request === version && reason.name !== 'AbortError') problem();
     });
@@ -83,6 +83,7 @@ for (const figure of document.querySelectorAll('[data-study]')) {
   });
   for (const event of ['pause', 'ended', 'seeked']) film.addEventListener(event, sync);
   film.addEventListener('error', problem);
+  film.querySelector('source:last-of-type')?.addEventListener('error', problem);
   sync();
   if (bar) bar.hidden = false;
   play.hidden = false;
