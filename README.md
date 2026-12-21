@@ -20,8 +20,10 @@ Download `index.html` and open it in a modern browser. The game runs from the lo
 
 The single HTML file includes the CSS, JavaScript, Canvas 2D pixel art, and Web Audio effects. The game uses no external assets or packages.
 
-Moonlight Express is an original personal project by Mack Morton, made with AI-assisted coding.
+Moonlight Express is a personal project by Mack Morton.
 
-## Want a game for your event?
+## Gameplay editing
 
-At a food festival, guests could scan a QR code while waiting in line and spend 30 seconds collecting ingredients for the featured recipe. Share your theme, deadline, and target device when you [message me on Fiverr](https://www.fiverr.com/s/mmzNgZz).
+Try one run. Pick up three gold parcels in a row, then hit a pink drone. The multiplier drops back to ×1, but you keep your points. That’s the moment I’d build the edit around.
+
+Want a Short from your game? Mark the moment in your footage and [order a captioned edit on Fiverr](https://www.fiverr.com/mackmorton1/edit-youtube-shorts-and-instagram-reels-with-english-captions).
