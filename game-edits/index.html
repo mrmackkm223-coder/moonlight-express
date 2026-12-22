@@ -54,6 +54,14 @@
       text-transform: uppercase;
     }
     .studio { color: #d8d7da; text-align: right }
+    .portfolio { display: flex; gap: 1.4rem; align-items: center }
+    .travel { color: #91e6d7; font-size: .96rem; font-weight: 600; text-decoration: none; padding-block: .55rem }
+    .travel:hover, .travel:focus-visible { text-decoration: underline; text-underline-offset: .26em }
+    .travel:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+    @media (max-width: 36rem) {
+      .portfolio { flex-direction: column-reverse; gap: 0; align-items: flex-end }
+      .travel { font-size: .875rem; padding-block: .4rem; margin-bottom: -.4rem }
+    }
     .reel {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -234,7 +242,10 @@
         </svg>
         Mack Morton<span class="sr"> — Gaming edits</span>
       </h1>
-      <p class="studio">FWG Studio</p>
+      <nav class="portfolio" aria-label="Portfolio">
+        <a class="travel" href="../travel-edits/">Travel edits <span aria-hidden="true">↗</span></a>
+        <span class="studio">FWG Studio</span>
+      </nav>
     </header>
     <a class="feature" href="relay-13/" aria-label="Watch The Sixth Call, a gameplay story and two Shorts from Relay 13">
       <img src="relay-13/dish.jpg" alt="" width="1680" height="380" fetchpriority="high">
