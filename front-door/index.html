@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#080a0d">
+<meta name="color-scheme" content="dark">
+<title>Front door</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+<script defer src="page.js"></script>
+</head>
+<body>
+<main>
+  <section class="copy" aria-labelledby="question">
+    <h1 id="question">Mara’s pass is at the door, <span>but is she?</span></h1>
+    <div class="tools" role="group" aria-label="Scene controls">
+      <div class="modes">
+        <button id="act" aria-pressed="true" aria-controls="phone" title="Tap through the scene">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 12.7V7a1.8 1.8 0 1 1 3.6 0v5.4-1.7a1.7 1.7 0 0 1 3.4 0v1.7-.8a1.7 1.7 0 0 1 3.4 0v1.6a1.55 1.55 0 0 1 3.1 0V16a6 6 0 0 1-6 6h-2.2a6 6 0 0 1-4.6-2l-5-5.6a1.85 1.85 0 0 1 2.6-2.6l1.7 1.5zM4.5 7a5.8 5.8 0 1 1 11.6 0"/></svg>
+          Tap through
+        </button>
+        <button id="watch" aria-pressed="false" aria-controls="film" title="Play the 22-second video">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.6C5 3 6.4 2.4 7.7 3.1L21 10.5a1.7 1.7 0 0 1 0 3L7.7 20.9c-1.3.7-2.7.1-2.7-1.5z"/></svg>
+          Watch <span>0:22</span>
+        </button>
+      </div>
+      <button id="restart" aria-label="Reset scene" title="Reset scene (R)" aria-keyshortcuts="R">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.9 10a8.35 8.35 0 1 1 1.6 7.2M4 4.5V10h5.5"/></svg>
+      </button>
+      <button id="expand" aria-label="Expand actor screen" title="Expand actor screen" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
+      </button>
+    </div>
+  </section>
+  <div class="stage">
+    <iframe id="phone" src="scene.html" title="Front door, tap through the scene" allow="fullscreen"></iframe>
+    <video id="film" hidden playsinline muted controls preload="none" poster="door.png" src="front-door.mp4" aria-label="Front door, 22 seconds, silent"></video>
+  </div>
+</main>
+</body>
+</html>
