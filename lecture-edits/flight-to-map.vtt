@@ -1,0 +1,95 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.800
+<v Jeff Sloan>Flying the drone is one thing,</v>
+
+2
+00:00:01.833 --> 00:00:03.533
+<v Jeff Sloan>but how do you make that all work</v>
+
+3
+00:00:03.533 --> 00:00:06.733
+<v Jeff Sloan>and put it into scientific data
+that we can actually use?</v>
+
+4
+00:00:07.000 --> 00:00:09.433
+<v Leslie Gordon>Please join me in welcoming Jeff Sloan.</v>
+
+5
+00:00:09.500 --> 00:00:11.333
+[Applause]
+
+6
+00:00:11.400 --> 00:00:13.400
+<v Jeff Sloan>For an example, we’ll fly
+for a half hour.</v>
+
+7
+00:00:13.400 --> 00:00:15.133
+<v Jeff Sloan>We’ll get about 500 photos</v>
+
+8
+00:00:15.133 --> 00:00:17.233
+<v Jeff Sloan>that it’s automatically taking for us.</v>
+
+9
+00:00:17.233 --> 00:00:19.033
+<v Jeff Sloan>And we’ll run it
+through the software,</v>
+
+10
+00:00:19.033 --> 00:00:21.367
+<v Jeff Sloan>and we’re generating
+this massive point cloud</v>
+
+11
+00:00:21.400 --> 00:00:23.367
+<v Jeff Sloan>of several hundred million points.</v>
+
+12
+00:00:23.633 --> 00:00:25.167
+<v Jeff Sloan>And the more points we can get,</v>
+
+13
+00:00:25.167 --> 00:00:28.333
+<v Jeff Sloan>the more accurate the elevation model
+that we can derive from that.</v>
+
+14
+00:00:28.333 --> 00:00:29.667
+<v Jeff Sloan>So this is that landslide.</v>
+
+15
+00:00:29.667 --> 00:00:31.133
+<v Jeff Sloan>Now, this isn’t a video.</v>
+
+16
+00:00:31.133 --> 00:00:33.700
+<v Jeff Sloan>This isn’t just an image
+that we took.</v>
+
+17
+00:00:33.767 --> 00:00:35.967
+<v Jeff Sloan>It’s stitching all those photos together</v>
+
+18
+00:00:35.967 --> 00:00:39.200
+<v Jeff Sloan>and then draping them over
+an elevation model that we created.</v>
+
+19
+00:00:39.267 --> 00:00:41.533
+<v Jeff Sloan>But as we zoom in here,
+you can start to see</v>
+
+20
+00:00:41.533 --> 00:00:44.433
+<v Jeff Sloan>the accuracies we’re getting
+down to the individual rocks.</v>
+
+21
+00:00:44.467 --> 00:00:48.200
+[Applause]
+
